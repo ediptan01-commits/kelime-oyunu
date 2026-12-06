@@ -3,7 +3,7 @@
 Yeni bir bölüm için genelde yalnızca KONU'yu değiştirmek yeterlidir.
 """
 
-KONU = "Bilinç kazanan bir yapay zekâyı kapatmak cinayet mi?"
+KONU = "Yapay zekâ insanlığı ele geçirecek mi?"
 
 # Tartışma uzunluğu: moderatörün soru sorduğu tur sayısı. 5 tur ≈ 5-6 dakika.
 TUR_SAYISI = 5

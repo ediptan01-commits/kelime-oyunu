@@ -132,7 +132,7 @@ def zaman_cizelgesi(senaryo, klasor: Path):
     zaman = {
         "konu": senaryo["konu"], "fps": ayarlar.FPS, "sure": sure,
         "genislik": ayarlar.GENISLIK, "yukseklik": ayarlar.YUKSEKLIK, "olcek": ayarlar.SAHNE_OLCEGI,
-        "ajanlar": ajanlar, "bolumler": bolumler, "parcalar": parcalar,
+        "ajanlar": ajanlar, "moderator": ayarlar.AJANLAR[0]["ad"], "bolumler": bolumler, "parcalar": parcalar,
         "genlik": genlik_zarfi(ses, ayarlar.FPS),
     }
     (klasor / "zaman.json").write_text(json.dumps(zaman, ensure_ascii=False))

@@ -95,7 +95,7 @@ const izgara = new THREE.PolarGridHelper(16, 24, 12, 96, '#0e7490', '#0b3b4d');
 izgara.material.transparent = true; izgara.material.opacity = 0.28; izgara.position.y = 0.005; scene.add(izgara);
 
 // yuvarlak masa
-const MASA_R = DIKEY ? 2.2 : 3.0, MASA_Y = 0.82;
+const MASA_R = 3.0, MASA_Y = 0.82;
 const masa = new THREE.Mesh(new THREE.CylinderGeometry(MASA_R, MASA_R * 0.96, 0.09, 128),
   new THREE.MeshStandardMaterial({ color: '#060b18', roughness: 0.38, metalness: 0.8 }));
 masa.position.y = MASA_Y; scene.add(masa);
@@ -126,12 +126,12 @@ scene.add(parcaciklar);
 
 // ---------- ajanlar ----------
 const n = Z.ajanlar.length;
-const YAY = DIKEY ? 112 : 130;
+const YAY = DIKEY ? 150 : 140;  // ajanların masa etrafındaki yayı (derece)
 const ajanlar = Z.ajanlar.map((a, i) => {
   const renk = new THREE.Color(a.renk);
   const g = new THREE.Group();
   const aci = THREE.MathUtils.degToRad(-YAY / 2 + YAY * i / (n - 1));
-  const R = MASA_R + 0.65;
+  const R = MASA_R + 0.8;
   g.position.set(Math.sin(aci) * R, 0, -Math.cos(aci) * R);
   g.lookAt(0, 0, 0);
   scene.add(g);
@@ -183,14 +183,19 @@ const ajanlar = Z.ajanlar.map((a, i) => {
     for (let k = 0; k <= 60; k++) { const px = w * 0.3 + k * w * 0.4 / 60; const py = h * 0.88 + Math.sin(k * 0.6) * 10; k ? x.lineTo(px, py) : x.moveTo(px, py); }
     x.stroke();
   });
-  tabela.add(new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.49), ekle(new THREE.MeshBasicMaterial({ map: tabelaDoku, transparent: true, depthWrite: false }), 1)));
+  tabela.add(new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.57), ekle(new THREE.MeshBasicMaterial({ map: tabelaDoku, transparent: true, depthWrite: false }), 1)));
 
   // konuşurken: ışık hüzmesi + ses halkaları + ışık
   const isik = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.75, 3.2, 48, 1, true), parlak(renk, 0)); isik.position.y = 1.6; g.add(isik);
   const dalgalar = [0, 1, 2].map(() => { const d = new THREE.Mesh(new THREE.RingGeometry(0.4, 0.42, 64), parlak(renk, 0)); bas.add(d); return d; });
   const lamba = new THREE.PointLight(renk, 0, 6, 1.6); lamba.position.set(0, MASA_Y + 0.6, 1.2); g.add(lamba);
 
-  return { ...a, renk, g, bas, mats, tabela, isik, dalgalar, lamba, agiz };
+  // yakın plan: kamera masanın karşı kenarından konuşana bakar, komşular kadrajın kenarında kalır
+  const yon = new THREE.Vector3(Math.sin(aci), 0, -Math.cos(aci));
+  const yakinHedef = yon.clone().multiplyScalar(R).setY(1.8);
+  const yakinPoz = yon.clone().multiplyScalar(-(DIKEY ? 3.4 : 3.8)).setY(DIKEY ? 2.8 : 2.6);
+  const yakinlik = a.ad === Z.moderator ? 0.55 : 1;  // moderatörde yarı geniş plan
+  return { ...a, renk, g, bas, mats, tabela, isik, dalgalar, lamba, agiz, yakinHedef, yakinPoz, yakinlik };
 });
 
 // ---------- zaman çizelgesi ----------
@@ -236,13 +241,14 @@ function altyazi(t) {
 }
 
 // ---------- kare çiz ----------
-const merkez = new THREE.Vector3(0, 1.55, -MASA_R * 0.6);
-const odak = new THREE.Vector3(), kamPoz = new THREE.Vector3(), tmp = new THREE.Vector3();
+const genisPoz = new THREE.Vector3(0, DIKEY ? 6.4 : 4.8, DIKEY ? 13.5 : 10.5);
+const genisHedef = new THREE.Vector3(0, 1.3, -0.9);
+const yPoz = new THREE.Vector3(), yHedef = new THREE.Vector3();
 window.ciz = (t) => {
   const amp = genlik(t);
   // ajanlar
   let kureRenk = new THREE.Color(0, 0, 0), toplam = 0;
-  odak.set(0, 0, 0); let kamToplam = 0;
+  yPoz.set(0, 0, 0); yHedef.set(0, 0, 0); let kamToplam = 0, yakinlik = 0;
   for (const a of ajanlar) {
     const e = etkinlik(a.ad, t, 0.3, 0.45);
     const ke = etkinlik(a.ad, t, 1.1, 1.4);
@@ -256,10 +262,9 @@ window.ciz = (t) => {
     a.isik.material.opacity = 0.05 * e;
     a.lamba.intensity = 1.6 * e;
     a.dalgalar.forEach((d, k) => { const f = (t * 0.9 + k / 3) % 1; d.scale.setScalar(1 + f * 1.4); d.material.opacity = (1 - f) * 0.7 * e * (0.4 + amp); });
-    a.tabela.lookAt(camera.position);
     a.tabela.scale.setScalar(1 + e * 0.1);
     kureRenk.add(a.renk.clone().multiplyScalar(e)); toplam += e;
-    a.g.getWorldPosition(tmp); odak.addScaledVector(tmp, ke); kamToplam += ke;
+    yPoz.addScaledVector(a.yakinPoz, ke); yHedef.addScaledVector(a.yakinHedef, ke); yakinlik += a.yakinlik * ke; kamToplam += ke;
   }
   const kr = toplam > 0.01 ? kureRenk.multiplyScalar(1 / toplam).lerp(new THREE.Color('#22d3ee'), 1 - kumele(toplam)) : new THREE.Color('#22d3ee');
   kure.material.color.copy(kr); kureIc.material.color.copy(kr); hüzme.material.color.copy(kr);
@@ -272,16 +277,18 @@ window.ciz = (t) => {
   for (let i = 0; i < PN; i++) pa[i * 3 + 1] = (pBas[i * 3 + 1] + t * pHiz[i]) % 7;
   pGeo.attributes.position.needsUpdate = true;
 
-  // kamera: geniş plan, konuşana doğru yavaşça kayar
-  const kamE = kumele(kamToplam);
-  if (kamToplam > 0.001) odak.multiplyScalar(1 / kamToplam);
-  const hedef = merkez.clone().lerp(odak.setY(1.9), (DIKEY ? 0.15 : 0.4) * kamE);
-  const acilis = 1 - yumusak(0, 4, t);
-  const uzak = (DIKEY ? 11.2 : 8.2) + acilis * 4 - kamE * 0.7;
-  const yukari = (DIKEY ? 3.4 : 3.0) + acilis * 1.5;
-  kamPoz.set(Math.sin(t * 0.09) * (DIKEY ? 0.5 : 1.1) + hedef.x * 0.3, yukari, uzak - MASA_R * 0.55 + hedef.z * 0.2);
-  camera.position.copy(kamPoz);
-  camera.lookAt(hedef.x, DIKEY ? hedef.y + 0.05 : hedef.y - 0.05, hedef.z);
+  // kamera: açılış ve kapanışta geniş plan; konuşma sırasında konuşana döner ve yaklaşır
+  if (kamToplam > 0.001) { yPoz.multiplyScalar(1 / kamToplam); yHedef.multiplyScalar(1 / kamToplam); yakinlik /= kamToplam; }
+  const kamE = kumele(kamToplam) * yakinlik * yumusak(0.4, 4.2, t);
+  camera.position.copy(genisPoz).lerp(yPoz, kamE);
+  camera.position.x += Math.sin(t * 0.13) * 0.35;
+  camera.position.y += Math.sin(t * 0.21) * 0.12;
+  const bak = genisHedef.clone().lerp(yHedef, kamE);
+  camera.lookAt(bak.x, bak.y + (DIKEY ? 0.1 : 0), bak.z);
+  for (const a of ajanlar) a.tabela.lookAt(camera.position);
+  // yakın planda masadaki küre konuşanın önüne geçmesin
+  const kureGorunur = 1 - 0.9 * kamE;
+  kure.material.opacity = 0.45 * kureGorunur; kureIc.material.opacity *= kureGorunur; hüzme.material.opacity = 0.06 * kureGorunur;
 
   // katmanlar
   altyazi(t);
