@@ -2,65 +2,194 @@
  {
   "name": "Sultanahmet Camii",
   "fact": "1609–1616 yılları arasında Sedefkâr Mehmed Ağa tarafından yapıldı. İç mekânındaki mavi İznik çinileri nedeniyle dünyada \"Mavi Cami\" olarak da tanınır.",
-  "unsplash": [
-   "photo-1793904468830-7bdc0b8717d3",
-   "kxJXRI5i-vU"
+  "wiki": [
+   "Sultan Ahmed Mosque",
+   "Blue Mosque"
+  ],
+  "match": [
+   "sultan ahmed",
+   "sultanahmet",
+   "blue mosque",
+   "sultan_ahmed"
+  ],
+  "exclude": [
+   "interior",
+   "inside",
+   "içi",
+   "ceiling",
+   "dome from",
+   "mihrab",
+   "mosaic",
+   "room"
   ]
  },
  {
   "name": "Ayasofya",
   "fact": "537 yılında tamamlanan yapı, yaklaşık bin yıl boyunca dünyanın en büyük kapalı mekânlarından biri oldu. Dev kubbesi mimarlık tarihinin dönüm noktalarındandır.",
-  "unsplash": [
-   "photo-1777985329881-d2240f085bca",
-   "Tlq23akfSOc"
+  "wiki": [
+   "Hagia Sophia"
+  ],
+  "match": [
+   "hagia sophia",
+   "ayasofya",
+   "aya sofya",
+   "hagia_sophia",
+   "agia sofia"
+  ],
+  "exclude": [
+   "interior",
+   "inside",
+   "içi",
+   "ceiling",
+   "dome from",
+   "mihrab",
+   "mosaic",
+   "room"
   ]
  },
  {
   "name": "Topkapı Sarayı",
   "fact": "Fatih Sultan Mehmed'in yaptırdığı saray, yaklaşık 400 yıl boyunca Osmanlı padişahlarının yaşadığı ve devletin yönetildiği merkezdi.",
-  "unsplash": [
-   "photo-1794086977622-330a483146e8",
-   "yWu2CV5WlBc"
+  "wiki": [
+   "Topkapı Palace"
+  ],
+  "match": [
+   "topkap"
+  ],
+  "exclude": [
+   "interior",
+   "inside",
+   "içi",
+   "ceiling",
+   "dome from",
+   "mihrab",
+   "mosaic",
+   "room"
   ]
  },
  {
   "name": "Süleymaniye Camii",
   "fact": "Mimar Sinan'ın Kanuni Sultan Süleyman için 1550–1557 yıllarında inşa ettiği külliye, Haliç'e bakan tepesiyle İstanbul siluetinin simgelerindendir.",
-  "unsplash": [
-   "photo-1789111212624-075efc7e8dc2",
-   "B2lgGJ3l_rA"
+  "wiki": [
+   "Süleymaniye Mosque"
+  ],
+  "match": [
+   "süleymaniye",
+   "suleymaniye",
+   "süleymaniye"
+  ],
+  "exclude": [
+   "interior",
+   "inside",
+   "içi",
+   "ceiling",
+   "dome from",
+   "mihrab",
+   "mosaic",
+   "room"
   ]
  },
  {
   "name": "Galata Kulesi",
   "fact": "Cenevizliler tarafından 1348'de inşa edilen kule, yüzyıllar boyunca yangın gözetleme kulesi olarak kullanıldı ve bugün eşsiz bir şehir manzarası sunar.",
-  "unsplash": [
-   "photo-1793296600506-c7155e843e6e",
-   "knh6-CMHs5M"
+  "wiki": [
+   "Galata Tower"
+  ],
+  "match": [
+   "galata tower",
+   "galata kulesi",
+   "galata_tower",
+   "galata"
+  ],
+  "exclude": [
+   "interior",
+   "inside",
+   "içi",
+   "ceiling",
+   "dome from",
+   "mihrab",
+   "mosaic",
+   "room",
+   "window",
+   "floor",
+   "pencere",
+   "detail",
+   "door",
+   "plaque"
   ]
  },
  {
-  "name": "Dolmabahçe Sarayı",
-  "fact": "Sultan Abdülmecid döneminde 1843–1856 yıllarında yapıldı. Atatürk, 10 Kasım 1938'de bu sarayda hayata gözlerini yumdu.",
-  "unsplash": [
-   "photo-1665465651786-988659be475c",
-   "QLLZhLf27QE"
+  "name": "Beylerbeyi Sarayı",
+  "fact": "Sultan Abdülaziz'in 1861–1865 yıllarında Boğaz'ın Anadolu yakasına yaptırdığı yazlık saray, deniz kıyısındaki zarif köşkleri ve bahçeleriyle bilinir.",
+  "wiki": [
+   "Beylerbeyi Palace"
+  ],
+  "match": [
+   "beylerbeyi"
+  ],
+  "exclude": [
+   "interior",
+   "inside",
+   "room",
+   "hall",
+   "ceiling",
+   "atatürk",
+   "ataturk"
   ]
  },
  {
   "name": "Kız Kulesi",
   "fact": "Üsküdar açıklarındaki küçük bir adacık üzerinde yükselen kule, tarih boyunca deniz feneri ve gözetleme kulesi olarak kullanıldı. Pek çok efsaneye konu olmuştur.",
-  "unsplash": [
-   "photo-1766826236680-dc2f5529bac5",
-   "oX244DoPdb4"
+  "wiki": [
+   "Maiden's Tower"
+  ],
+  "match": [
+   "maiden",
+   "kız kulesi",
+   "kiz kulesi",
+   "kızkulesi",
+   "kizkulesi",
+   "leander"
+  ],
+  "exclude": [
+   "interior",
+   "inside",
+   "içi",
+   "ceiling",
+   "dome from",
+   "mihrab",
+   "mosaic",
+   "room"
   ]
  },
  {
   "name": "Ortaköy Camii",
   "fact": "Sultan Abdülmecid'in yaptırdığı cami 1856'da tamamlandı. Boğaz kıyısındaki zarif barok çizgileriyle şehrin en çok fotoğraflanan yapılarındandır.",
-  "unsplash": [
-   "photo-1778083403279-9332011e1a7e",
-   "gXdZ87dK254"
+  "wiki": [
+   "Ortaköy Mosque"
+  ],
+  "match": [
+   "ortaköy",
+   "ortakoy",
+   "mecidiye"
+  ],
+  "exclude": [
+   "interior",
+   "inside",
+   "içi",
+   "ceiling",
+   "dome from",
+   "mihrab",
+   "mosaic",
+   "room",
+   "rp-f",
+   "gezicht",
+   "rijks",
+   "18",
+   "19th",
+   "abdullah",
+   "sebah",
+   "photochrom"
   ]
  },
  {
@@ -245,10 +374,24 @@
   ]
  },
  {
-  "name": "Anıtkabir",
-  "fact": "Ankara'daki Anıtkabir, Türkiye Cumhuriyeti'nin kurucusu Mustafa Kemal Atatürk'ün anıt mezarıdır ve 1953'te tamamlandı.",
+  "name": "Ankara Kalesi",
+  "fact": "Ankara'nın tarihi merkezindeki kale, eski şehrin kurulduğu tepede yükselir ve surlarından başkentin dört bir yanı görülür.",
   "wiki": [
-   "Anıtkabir"
+   "Ankara Castle"
+  ],
+  "match": [
+   "ankara castle",
+   "ankara kalesi",
+   "ankara_castle",
+   "citadel",
+   "hisar"
+  ],
+  "exclude": [
+   "anıtkabir",
+   "anitkabir",
+   "atatürk",
+   "ataturk",
+   "mausoleum"
   ]
  },
  {
@@ -294,15 +437,15 @@
   ]
  },
  {
-  "name": "Meryem Ana Evi",
-  "fact": "Efes yakınlarındaki Bülbül Dağı'nda bulunan ev, hem Hristiyanların hem de Müslümanların ziyaret ettiği bir hac yeridir.",
+  "name": "İzmir Saat Kulesi",
+  "fact": "Konak Meydanı'ndaki saat kulesi 1901'de yapıldı ve zarif Osmanlı süslemeleriyle İzmir'in simgesi olmuştur.",
   "wiki": [
-   "House of the Virgin Mary"
+   "İzmir Clock Tower",
+   "Izmir Clock Tower"
   ],
   "match": [
-   "virgin",
-   "meryem",
-   "mary"
+   "clock",
+   "saat"
   ]
  },
  {
@@ -416,18 +559,13 @@
   ]
  },
  {
-  "name": "Atatürk Barajı",
-  "fact": "Fırat Nehri üzerindeki baraj, Güneydoğu Anadolu Projesi'nin (GAP) kalbidir ve Türkiye'nin en büyük barajıdır.",
+  "name": "Karakaya Barajı",
+  "fact": "Fırat Nehri üzerinde 1987'de tamamlanan baraj, Keban'ın ardından Fırat üzerinde kurulan büyük hidroelektrik santrallerindendir.",
   "wiki": [
-   "Atatürk Dam"
+   "Karakaya Dam"
   ],
   "match": [
-   "atatürk dam",
-   "ataturk dam",
-   "atatürk baraj",
-   "ataturk baraj",
-   "atatürk-staudamm",
-   "atatürk staudamm"
+   "karakaya"
   ]
  },
  {
@@ -450,17 +588,23 @@
   ]
  },
  {
-  "name": "Akdamar Adası",
-  "fact": "Van Gölü'ndeki adada 10. yüzyıldan kalma Surp Haç (Kutsal Haç) Kilisesi bulunur; dış duvarları kabartmalarla süslüdür.",
+  "name": "Nemrut Krater Gölü",
+  "fact": "Bitlis'teki sönmüş Nemrut volkanının kraterinde oluşan göl, dünyanın en büyük krater göllerinden biridir; kıyısında sıcak su kaynakları bulunur.",
   "wiki": [
-   "Cathedral of the Holy Cross, Aghtamar",
-   "Akdamar Island"
+   "Lake Nemrut",
+   "Nemrut Lake",
+   "Nemrut (volcano)"
   ],
   "match": [
+   "nemrut",
+   "crater",
+   "krater"
+  ],
+  "exclude": [
+   "church",
+   "kilise",
    "akdamar",
-   "aghtamar",
-   "holy cross",
-   "santa croce"
+   "aghtamar"
   ]
  },
  {
@@ -544,14 +688,22 @@
   ]
  },
  {
-  "name": "Sümela Manastırı",
-  "fact": "Trabzon'da Karadağ'ın sarp kayalıklarına kurulan manastır, yaklaşık 1200 metre yükseklikte ormanlarla çevrilidir.",
+  "name": "Kaçkar Dağları",
+  "fact": "Karadeniz'in en yüksek sıradağlarıdır. Yaklaşık 3.937 metrelik Kaçkar Dağı zirvesi ve buzul gölleriyle doğaseverlerin gözdesidir.",
   "wiki": [
-   "Sumela Monastery"
+   "Kaçkar Mountains"
   ],
   "match": [
+   "kaçkar",
+   "kackar",
+   "kaçkar"
+  ],
+  "exclude": [
    "sumela",
-   "sümela"
+   "sümela",
+   "monastery",
+   "manastır",
+   "church"
   ]
  }
 ]
