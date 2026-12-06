@@ -328,7 +328,7 @@ class _DailyCard extends StatelessWidget {
                   Text(
                     done
                         ? 'Bugün tamamlandı · yarın yenisi gelecek'
-                        : '+${Economy.dailyReward} altın ve seri ödülü seni bekliyor',
+                        : '+${Economy.dailyReward} TL ve seri ödülü seni bekliyor',
                     style: const TextStyle(color: Colors.white70, fontSize: 12, fontWeight: FontWeight.w600),
                   ),
                 ]),
@@ -420,7 +420,7 @@ void showSettings(BuildContext context) {
             title: const Text('İlerlemeyi sıfırla', style: TextStyle(color: Palette.red)),
             onTap: () async {
               final ok = await confirm(ctx, 'İlerleme sıfırlansın mı?',
-                  'Bölümler, yıldızlar, altınlar ve kartpostallar silinir. Bu işlem geri alınamaz.', 'Sıfırla');
+                  'Bölümler, yıldızlar, paran ve kartpostallar silinir. Bu işlem geri alınamaz.', 'Sıfırla');
               if (ok) progress.reset();
             },
           ),
@@ -441,7 +441,7 @@ void _howToPlay(BuildContext context) {
           '• Parmağını çarktaki harflerin üzerinde gezdir; parmağını kaldırınca kelime denenir. '
           'İstersen harflere tek tek dokunup ortadaki ✓ ile onaylayabilirsin.\n\n'
           '• Bulmacadaki tüm kelimeleri bulunca bölüm biter. İpucu kullanmazsan 3 yıldız kazanırsın.\n\n'
-          '• Bulmacada olmayan ama sözlükte bulunan kelimeler bonus sayılır ve altın kazandırır. '
+          '• Bulmacada olmayan ama sözlükte bulunan kelimeler bonus sayılır ve TL kazandırır. '
           '${Economy.bonusJarSize} bonus kelimede kavanoz dolar.\n\n'
           '• 💡 ilk boş harfi açar, 🎯 seçtiğin kutuyu açar.\n\n'
           '• Türkiye\'nin 50 güzel durağında 16\'şar bölüm var; bir durağı bitirince o yerin kartpostalını kazanırsın. Her gün yeni bir günlük bulmaca açılır; '
@@ -475,7 +475,7 @@ void _credits(BuildContext context) {
           builder: (ctx, snap) => ListView(shrinkWrap: true, children: [
             const Text(
               'Kelime Bul tamamen çevrimdışı çalışır. Üyelik, reklam veya analiz aracı yoktur. '
-              'İlerlemen, altınların ve ayarların yalnızca bu cihazda saklanır ve kimseye gönderilmez. '
+              'İlerlemen, paran ve ayarların yalnızca bu cihazda saklanır ve kimseye gönderilmez. '
               'Uygulamayı kaldırmak bu kayıtları siler.\n\n'
               'Sözlük: Kelime listesi Vikisözlük (CC BY-SA) madde başlıklarından, kelime sıklıkları '
               'hermitdave/FrequencyWords (OpenSubtitles, CC BY-SA 4.0) verisinden türetilmiştir.\n\n'

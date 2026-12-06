@@ -12,7 +12,7 @@ Kelime Bul ile harf çarkında parmağını gezdir, Türkçe kelimeleri bul ve k
 • 800 bölüm: kolaydan zora, 4 harften 7 harfe
 • 50 durak: tarihi yapılar, dev köprü ve barajlar, eşsiz doğal güzellikler; her durakta fotoğraflı kartpostal
 • Her gün yeni günlük bulmaca, seri ödülleri ve paylaşılabilir sonuç
-• 28.000 kelimelik sözlük: bulmacada olmayan kelimeler de bonus altın kazandırır
+• 28.000 kelimelik sözlük: bulmacada olmayan kelimeler de bonus TL kazandırır
 • İki tür ipucu ve karıştırma; ipucusuz bitir, 3 yıldız kazan
 • Başarı rozetleri ve istatistikler
 • Ses ve titreşim efektleri, açıp kapatılabilir

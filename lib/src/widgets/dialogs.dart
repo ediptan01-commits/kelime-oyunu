@@ -40,9 +40,9 @@ Widget _reward(int coins) => coins <= 0
           border: Border.all(color: Palette.gold),
         ),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
-          const Icon(Icons.monetization_on, color: Palette.gold),
+          const Icon(Icons.currency_lira, color: Palette.gold),
           const SizedBox(width: 6),
-          Text('+$coins altın', style: const TextStyle(color: Palette.gold, fontSize: 18, fontWeight: FontWeight.w900)),
+          Text('+$coins TL', style: const TextStyle(color: Palette.gold, fontSize: 18, fontWeight: FontWeight.w900)),
         ]),
       );
 

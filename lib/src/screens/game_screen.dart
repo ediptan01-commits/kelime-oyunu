@@ -157,8 +157,8 @@ class _GameScreenState extends State<GameScreen> {
         progress.save();
         showPill(word, _Pill.bonus);
         showToast(paid
-            ? 'Bonus kavanozu doldu! +${Economy.bonusJarReward + Economy.bonusWord} altın'
-            : 'Bonus kelime! +${Economy.bonusWord} altın');
+            ? 'Bonus kavanozu doldu! +${Economy.bonusJarReward + Economy.bonusWord} TL'
+            : 'Bonus kelime! +${Economy.bonusWord} TL');
       case GuessResult.alreadyBonus:
         fb.play('button');
         showPill(word, _Pill.repeat);
@@ -214,7 +214,7 @@ class _GameScreenState extends State<GameScreen> {
 
   void _noCoins() {
     scope.feedback.error();
-    showToast('Yeterli altının yok. Bonus kelimeler altın kazandırır!');
+    showToast('Yeterli paran yok. Bonus kelimeler TL kazandırır!');
   }
 
   Future<void> _finish() async {
@@ -288,8 +288,8 @@ class _GameScreenState extends State<GameScreen> {
             const SizedBox(height: 6),
             Text(
               'Bulmacada olmayan ama sözlükte bulunan kelimeler bonus sayılır. '
-              'Her biri ${Economy.bonusWord} altın; her ${Economy.bonusJarSize} bonusta kavanoz dolar ve '
-              '${Economy.bonusJarReward} altın daha kazanırsın.',
+              'Her biri ${Economy.bonusWord} TL; her ${Economy.bonusJarSize} bonusta kavanoz dolar ve '
+              '${Economy.bonusJarReward} TL daha kazanırsın.',
               textAlign: TextAlign.center,
               style: const TextStyle(color: Colors.black54),
             ),
@@ -360,14 +360,14 @@ class _GameScreenState extends State<GameScreen> {
                     Column(mainAxisSize: MainAxisSize.min, children: [
                       RoundButton(
                         icon: Icons.lightbulb_rounded,
-                        tooltip: 'Harf aç (${Economy.letterHint} altın)',
+                        tooltip: 'Harf aç (${Economy.letterHint} TL)',
                         badge: '${Economy.letterHint}',
                         onTap: letterHint,
                       ),
                       const SizedBox(height: 22),
                       RoundButton(
                         icon: Icons.ads_click_rounded,
-                        tooltip: 'Seçtiğin kutuyu aç (${Economy.targetHint} altın)',
+                        tooltip: 'Seçtiğin kutuyu aç (${Economy.targetHint} TL)',
                         badge: '${Economy.targetHint}',
                         active: targeting,
                         onTap: toggleTarget,

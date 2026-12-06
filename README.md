@@ -4,7 +4,7 @@ Harf çarkında parmağını gezdirerek Türkçe kelimeler oluşturduğun, kesi�
 
 ## Oyunda neler var?
 - **800 bölüm, 50 durak.** Ayasofya'dan Selimiye'ye tarihi yapılar; 1915 Çanakkale Köprüsü, Marmaray, Keban Barajı gibi dev projeler; Kapadokya, Pamukkale, Ölüdeniz, Uzungöl gibi doğal güzellikler. 4 harfli kolay bulmacalarla başlar, 7 harfli büyük bulmacalara kadar zorlaşır.
-- **Bonus kelimeler.** Bulmacada olmayan ama sözlükte bulunan her kelime (≈28.000 kelimelik çevrimdışı sözlük) altın kazandırır. 10 bonus kelimede kavanoz dolar ve ek altın verir.
+- **Bonus kelimeler.** Bulmacada olmayan ama sözlükte bulunan her kelime (≈28.000 kelimelik çevrimdışı sözlük) TL kazandırır. 10 bonus kelimede kavanoz dolar ve ek TL verir.
 - **Günlük bulmaca.** Her gün herkes için aynı yeni bulmaca; üst üste çözülen günler seriyi ve ödülü büyütür, sonuç panoya kopyalanıp paylaşılabilir.
 - **İki tür ipucu.** 💡 sıradaki boş harfi açar, 🎯 seçilen kutuyu açar. İpucusuz bitirilen bölüm 3 yıldız verir.
 - **Kartpostal albümü.** Her durağın 16 bölümü bitince o yerin fotoğraflı kartpostalı ve kısa bilgisi kazanılır.
@@ -17,7 +17,7 @@ Harf çarkında parmağını gezdirerek Türkçe kelimeler oluşturduğun, kesi�
 | `lib/main.dart` | Uygulamanın başlangıcı |
 | `lib/src/models.dart` | Bulmaca, durak ve oyun verisinin okunması |
 | `lib/src/game_session.dart` | Bir bulmacanın kuralları (kelime, bonus, ipucu, yıldız) |
-| `lib/src/progress.dart` | İlerleme, altın ekonomisi, günlük seri ve kayıt |
+| `lib/src/progress.dart` | İlerleme, TL ekonomisi, günlük seri ve kayıt |
 | `lib/src/screens/` | Ana sayfa, oyun, bölümler, albüm, başarılar |
 | `lib/src/widgets/` | Harf çarkı, bulmaca tahtası, iletişim kutuları |
 | `assets/data/` | Üretilmiş sözlük, bölümler ve günlük bulmacalar |

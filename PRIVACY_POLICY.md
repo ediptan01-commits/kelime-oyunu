@@ -11,7 +11,7 @@ Kelime Bul, çevrimdışı oynanabilen bir Türkçe kelime bulmaca oyunudur.
 Mevcut sürümde hesap oluşturma, reklam gösterimi ve analitik hizmeti bulunmamaktadır. Uygulama, ad, e-posta adresi, iletişim bilgileri, hassas konum, rehber ve fotoğraf gibi kişisel verilerinizi geliştirici sunucularına toplamaz veya göndermez.
 
 ## Cihazda saklanan bilgiler
-Oyunda ulaşılan bölüm, yıldızlar, bulunan kelimeler, açılan harfler, puan, altın miktarı, günlük bulmaca serisi, kartpostallar ve ses/titreşim tercihleri cihazınızda yerel olarak kaydedilir (SharedPreferences). Bu kayıtlar geliştiriciye aktarılmaz. Uygulamanın silinmesi, işletim sisteminin yedekleme davranışına göre yerel oyun kayıtlarını silebilir.
+Oyunda ulaşılan bölüm, yıldızlar, bulunan kelimeler, açılan harfler, puan, oyun içi para (TL) miktarı, günlük bulmaca serisi, kartpostallar ve ses/titreşim tercihleri cihazınızda yerel olarak kaydedilir (SharedPreferences). Bu kayıtlar geliştiriciye aktarılmaz. Uygulamanın silinmesi, işletim sisteminin yedekleme davranışına göre yerel oyun kayıtlarını silebilir.
 
 ## İnternet ve üçüncü taraf hizmetleri
 Mevcut sürüm, oynanış esnasında internet erişimi gerektirmez. Mekân fotoğrafları, sözlük, bulmacalar ve ses efektleri uygulama paketinde yer alır. "Sonucu kopyala" düğmesi yalnızca günlük bulmaca sonucunu cihazın panosuna kopyalar; hiçbir şey otomatik olarak paylaşılmaz. Kullanıcı oturumu, reklam SDK'sı, ödeme sistemi veya bulut veritabanı kullanılmaz.

@@ -88,7 +88,7 @@ class CoinChip extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: royalBox(radius: 18),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
-        const Icon(Icons.monetization_on, color: Palette.gold, size: 20),
+        const Icon(Icons.currency_lira, color: Palette.gold, size: 20),
         const SizedBox(width: 6),
         AnimatedSwitcher(
           duration: const Duration(milliseconds: 300),
