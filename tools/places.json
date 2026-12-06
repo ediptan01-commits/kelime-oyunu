@@ -40,11 +40,22 @@
   ]
  },
  {
-  "name": "Dolmabahçe Sarayı",
-  "fact": "Sultan Abdülmecid döneminde 1843–1856 yıllarında yapıldı. 285 odası ve dev kristal avizesiyle Osmanlı'nın en görkemli saraylarındandır.",
-  "unsplash": [
-   "photo-1665465651786-988659be475c",
-   "QLLZhLf27QE"
+  "name": "Beylerbeyi Sarayı",
+  "fact": "Sultan Abdülaziz'in 1861–1865 yıllarında Boğaz'ın Anadolu yakasına yaptırdığı yazlık saray, deniz kıyısındaki zarif köşkleri ve bahçeleriyle bilinir.",
+  "wiki": [
+   "Beylerbeyi Palace"
+  ],
+  "match": [
+   "beylerbeyi"
+  ],
+  "exclude": [
+   "interior",
+   "inside",
+   "room",
+   "hall",
+   "ceiling",
+   "atatürk",
+   "ataturk"
   ]
  },
  {
