@@ -92,7 +92,7 @@ class Reminders {
   }
 
   static const _messages = [
-    'Yeni kelimeler seni bekliyor. Bugünün bulmacasını çözüp TL kazan!',
+    'Yeni kelimeler seni bekliyor. Bugünün bulmacasını çözüp altın kazan!',
     'Günlük görevlerin yenilendi. Hadi bir tur atalım!',
     'Şans çarkın bugün bedava. Çevir ve ödülünü al!',
     'Türkiye turunda bir sonraki durak seni bekliyor.',

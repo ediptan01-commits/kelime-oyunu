@@ -535,7 +535,7 @@ class _DailyCard extends StatelessWidget {
                   Text(
                     done
                         ? 'Bugün tamamlandı · yarın yenisi gelecek'
-                        : '+${Economy.dailyReward} TL ve seri ödülü seni bekliyor',
+                        : '+${Economy.dailyReward} altın ve seri ödülü seni bekliyor',
                     style: const TextStyle(color: Colors.white70, fontSize: 12, fontWeight: FontWeight.w600),
                   ),
                 ]),
@@ -649,7 +649,7 @@ void showSettings(BuildContext context) {
             title: const Text('İlerlemeyi sıfırla', style: TextStyle(color: Palette.red)),
             onTap: () async {
               final ok = await confirm(ctx, 'İlerleme sıfırlansın mı?',
-                  'Bölümler, yıldızlar, paran ve kartpostallar silinir. Bu işlem geri alınamaz.', 'Sıfırla');
+                  'Bölümler, yıldızlar, altınlar ve kartpostallar silinir. Bu işlem geri alınamaz.', 'Sıfırla');
               if (ok) progress.reset();
             },
           ),
@@ -670,16 +670,16 @@ void _howToPlay(BuildContext context) {
           '• Parmağını çarktaki harflerin üzerinde gezdir; parmağını kaldırınca kelime denenir. '
           'İstersen harflere tek tek dokunup ortadaki ✓ ile onaylayabilirsin.\n\n'
           '• Bulmacadaki tüm kelimeleri bulunca bölüm biter. İpucu kullanmazsan 3 yıldız kazanırsın.\n\n'
-          '• Bulmacada olmayan ama sözlükte bulunan kelimeler bonus sayılır ve TL kazandırır. '
+          '• Bulmacada olmayan ama sözlükte bulunan kelimeler bonus sayılır ve altın kazandırır. '
           '${Economy.bonusJarSize} bonus kelimede kavanoz dolar.\n\n'
-          '• Kelimeleri ${Economy.comboWindowSeconds} saniye içinde art arda bulursan kombo yaparsın ve ekstra TL kazanırsın.\n\n'
+          '• Kelimeleri ${Economy.comboWindowSeconds} saniye içinde art arda bulursan kombo yaparsın ve ekstra altın kazanırsın.\n\n'
           '• İpuçları: 💡 ilk boş harfi, 🎯 seçtiğin kutuyu, 🚀 ${Economy.rocketLetters} rastgele harfi, '
           '🔤 bütün bir kelimeyi açar. Ücretsiz ipucun varsa önce o kullanılır.\n\n'
           '• Türkiye\'nin 50 güzel durağında 16\'şar bölüm var; bir durağı bitirince o yerin kartpostalını kazanır, '
           '"Biliyor muydun?" sorusunu cevaplarsın. Haritada rotanı izleyebilirsin.\n\n'
           '• Her gün: günlük bulmaca, 3 görev, giriş ödülü ve bir bedava şans çarkı. Zamana karşı modda '
           '$timeAttackSeconds saniyede rekor kırmaya çalış.\n\n'
-          '• Puan topladıkça seviye atlar, yeni unvanlar kazanırsın. TL ile mağazadan harf temaları alabilirsin.',
+          '• Puan topladıkça seviye atlar, yeni unvanlar kazanırsın. Altınla mağazadan harf temaları alabilirsin.',
         ),
       ),
       actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Anladım'))],
@@ -709,7 +709,7 @@ void _credits(BuildContext context) {
           builder: (ctx, snap) => ListView(shrinkWrap: true, children: [
             const Text(
               'Kelime Bul tamamen çevrimdışı çalışır. Üyelik, reklam veya analiz aracı yoktur. '
-              'İlerlemen, paran ve ayarların yalnızca bu cihazda saklanır ve kimseye gönderilmez. Hatırlatma bildirimleri de cihazda oluşturulur. '
+              'İlerlemen, altınların ve ayarların yalnızca bu cihazda saklanır ve kimseye gönderilmez. Hatırlatma bildirimleri de cihazda oluşturulur. '
               'Uygulamayı kaldırmak bu kayıtları siler.\n\n'
               'Sözlük: Kelime listesi Vikisözlük (CC BY-SA) madde başlıklarından, kelime sıklıkları '
               'hermitdave/FrequencyWords (OpenSubtitles, CC BY-SA 4.0) verisinden türetilmiştir.\n\n'

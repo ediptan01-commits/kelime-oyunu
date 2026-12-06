@@ -85,7 +85,7 @@ class _LoginCalendarState extends State<_LoginCalendar> {
                         setState(() => claimed = p.claimLogin());
                       },
                       child: Text(
-                        can ? 'Ödülü al: ${loginRewards[today]} TL' : (claimed > 0 ? '+$claimed TL alındı!' : 'Yarın tekrar gel'),
+                        can ? 'Ödülü al: ${loginRewards[today]} altın' : (claimed > 0 ? '+$claimed altın alındı!' : 'Yarın tekrar gel'),
                         style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
                       ),
                     ),
@@ -140,12 +140,15 @@ class _Day extends StatelessWidget {
             style: TextStyle(
                 color: today ? Palette.ink : Colors.white70, fontSize: 11.5, fontWeight: FontWeight.w800)),
         const SizedBox(height: 2),
-        Icon(
-          state == _DayState.taken ? Icons.check_circle_rounded : (big ? Icons.card_giftcard_rounded : Icons.currency_lira),
-          color: today ? Palette.ink : Palette.gold,
-          size: 24,
-        ),
-        Text(big ? '$coins TL + $hints ipucu' : '$coins TL',
+        if (state != _DayState.taken && !big)
+          const GoldCoin(size: 24)
+        else
+          Icon(
+            state == _DayState.taken ? Icons.check_circle_rounded : Icons.card_giftcard_rounded,
+            color: today ? Palette.ink : Palette.gold,
+            size: 24,
+          ),
+        Text(big ? '$coins altın + $hints ipucu' : '$coins altın',
             style: TextStyle(
                 color: today ? Palette.ink : Colors.white, fontSize: 12.5, fontWeight: FontWeight.w900)),
       ]),
@@ -183,7 +186,7 @@ void showQuests(BuildContext context) {
                   title: quests[i].title,
                   value: p.questValue(quests[i].kind).clamp(0, quests[i].target),
                   target: quests[i].target,
-                  reward: '${quests[i].reward} TL',
+                  reward: '${quests[i].reward} altın',
                   done: p.questDone(i),
                   claimed: p.questClaimed(i),
                   onClaim: () {
@@ -196,7 +199,7 @@ void showQuests(BuildContext context) {
                 title: 'Üç görevi de tamamla',
                 value: [for (var i = 0; i < 3; i++) p.questClaimed(i)].where((c) => c).length,
                 target: 3,
-                reward: '$questChestCoins TL + $questChestHints ipucu',
+                reward: '$questChestCoins altın + $questChestHints ipucu',
                 done: chestReady || p.chestClaimed,
                 claimed: p.chestClaimed,
                 chest: true,

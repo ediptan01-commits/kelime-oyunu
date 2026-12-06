@@ -4,17 +4,17 @@ Harf çarkında parmağını gezdirerek Türkçe kelimeler oluşturduğun, kesi�
 
 ## Oyunda neler var?
 - **800 bölüm, 50 durak.** Ayasofya'dan Selimiye'ye tarihi yapılar; 1915 Çanakkale Köprüsü, Marmaray, Keban Barajı gibi dev projeler; Kapadokya, Pamukkale, Ölüdeniz, Uzungöl gibi doğal güzellikler. 4 harfli kolay bulmacalarla başlar, 7 harfli büyük bulmacalara kadar zorlaşır.
-- **Bonus kelimeler.** Bulmacada olmayan ama sözlükte bulunan her kelime (≈28.000 kelimelik çevrimdışı sözlük) TL kazandırır. 10 bonus kelimede kavanoz dolar ve ek TL verir.
+- **Bonus kelimeler.** Bulmacada olmayan ama sözlükte bulunan her kelime (≈28.000 kelimelik çevrimdışı sözlük) altın kazandırır. 10 bonus kelimede kavanoz dolar ve ek altın verir.
 - **Günlük bulmaca.** Her gün herkes için aynı yeni bulmaca; üst üste çözülen günler seriyi ve ödülü büyütür, sonuç telefonun paylaşma menüsüyle paylaşılabilir.
 - **Günlük görevler.** Her gün 3 görev (kelime bul, bölüm bitir, kombo yap…); üçü bitince ekstra sandık ödülü.
-- **Giriş takvimi ve şans çarkı.** 7 günlük, giderek büyüyen giriş ödülü; günde bir bedava çark çevirme (TL veya ücretsiz ipucu).
+- **Giriş takvimi ve şans çarkı.** 7 günlük, giderek büyüyen giriş ödülü; günde bir bedava çark çevirme (altın veya ücretsiz ipucu).
 - **Dört tür ipucu.** 💡 sıradaki boş harf, 🎯 seçilen kutu, 🚀 4 rastgele harf, 🔤 bütün bir kelime. Ücretsiz ipuçları önce kullanılır. İpucusuz bitirilen bölüm 3 yıldız verir.
-- **Kombo.** 10 saniye içinde art arda bulunan kelimeler kombo yapar ve ekstra TL kazandırır.
+- **Kombo.** 10 saniye içinde art arda bulunan kelimeler kombo yapar ve ekstra altın kazandırır.
 - **Zamana karşı modu.** 60 saniyede bulabildiğin kadar kelime; her kelime +3 saniye, rekor kaydı.
 - **Kartpostal albümü ve bilgi yarışması.** Her durağın 16 bölümü bitince o yerin fotoğraflı kartpostalı kazanılır ve "Bu yer hangi ilimizde?" sorusu sorulur.
 - **Türkiye haritası.** Tamamlanan duraklar, şu anki durak ve gezilen rota harita üzerinde.
-- **Seviye ve unvanlar.** Puan biriktikçe oyuncu seviyesi yükselir (Çaylak → Kelime Sultanı), her seviye TL kazandırır.
-- **Mağaza.** Oyun içi TL ile harf ve kutu temaları.
+- **Seviye ve unvanlar.** Puan biriktikçe oyuncu seviyesi yükselir (Çaylak → Kelime Sultanı), her seviye altın kazandırır.
+- **Mağaza.** Oyun içi altınla harf ve kutu temaları.
 - **İlk açılış eğitimi**, animasyonlu harf uçuşları, konfeti, başarılar ve istatistikler, ses/titreşim ayarları.
 - **Günlük hatırlatma (isteğe bağlı).** Akşam 19:30'da cihazda oluşturulan yerel bildirim; Ayarlar'dan kapatılabilir.
 - Hesap, reklam, satın alma veya analiz yoktur; ilerleme yalnızca cihazda saklanır, oyun internetsiz oynanır.
@@ -25,7 +25,7 @@ Harf çarkında parmağını gezdirerek Türkçe kelimeler oluşturduğun, kesi�
 | `lib/main.dart` | Uygulamanın başlangıcı |
 | `lib/src/models.dart` | Bulmaca, durak ve oyun verisinin okunması |
 | `lib/src/game_session.dart` | Bir bulmacanın kuralları (kelime, bonus, ipucu, yıldız) |
-| `lib/src/progress.dart` | İlerleme, TL ekonomisi, günlük seri, görevler, takvim, çark, seviye ve kayıt |
+| `lib/src/progress.dart` | İlerleme, altın ekonomisi, günlük seri, görevler, takvim, çark, seviye ve kayıt |
 | `lib/src/meta.dart` | Görevler, giriş ödülleri, çark dilimleri, seviye ve unvanlar, durak sorusu |
 | `lib/src/board_theme.dart` | Mağazadaki harf temaları |
 | `lib/src/reminders.dart` | Yerel günlük hatırlatma bildirimleri |

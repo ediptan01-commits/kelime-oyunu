@@ -163,8 +163,8 @@ class _GameScreenState extends State<GameScreen> {
         progress.save();
         showPill(word, _Pill.bonus);
         showToast(paid
-            ? 'Bonus kavanozu doldu! +${Economy.bonusJarReward + Economy.bonusWord} TL'
-            : 'Bonus kelime! +${Economy.bonusWord} TL');
+            ? 'Bonus kavanozu doldu! +${Economy.bonusJarReward + Economy.bonusWord} altın'
+            : 'Bonus kelime! +${Economy.bonusWord} altın');
       case GuessResult.alreadyBonus:
         fb.play('button');
         showPill(word, _Pill.repeat);
@@ -192,7 +192,7 @@ class _GameScreenState extends State<GameScreen> {
     final bonus = progress.recordCombo(combo);
     if (bonus > 0) {
       scope.feedback.play('bonus');
-      showToast('Kombo x$combo! +$bonus TL');
+      showToast('Kombo x$combo! +$bonus altın');
     }
   }
 
@@ -263,7 +263,7 @@ class _GameScreenState extends State<GameScreen> {
 
   void _noCoins() {
     scope.feedback.error();
-    showToast('Yeterli paran yok. Bonus kelimeler TL kazandırır!');
+    showToast('Yeterli altının yok. Bonus kelimeler altın kazandırır!');
   }
 
   Future<void> _finish() async {
@@ -355,8 +355,8 @@ class _GameScreenState extends State<GameScreen> {
             const SizedBox(height: 6),
             Text(
               'Bulmacada olmayan ama sözlükte bulunan kelimeler bonus sayılır. '
-              'Her biri ${Economy.bonusWord} TL; her ${Economy.bonusJarSize} bonusta kavanoz dolar ve '
-              '${Economy.bonusJarReward} TL daha kazanırsın.',
+              'Her biri ${Economy.bonusWord} altın; her ${Economy.bonusJarSize} bonusta kavanoz dolar ve '
+              '${Economy.bonusJarReward} altın daha kazanırsın.',
               textAlign: TextAlign.center,
               style: const TextStyle(color: Colors.black54),
             ),
@@ -592,7 +592,7 @@ class _GameScreenState extends State<GameScreen> {
     final free = progress.freeHints;
     return RoundButton(
       icon: icon,
-      tooltip: free > 0 ? '$what (ücretsiz ipucu)' : '$what ($price TL)',
+      tooltip: free > 0 ? '$what (ücretsiz ipucu)' : '$what ($price altın)',
       badge: free > 0 ? '🎁$free' : '$price',
       badgeColor: free > 0 ? const Color(0xffb6f5c8) : null,
       size: size,

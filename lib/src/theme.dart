@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 /// Colours and shared decorations of the navy-and-gold look.
@@ -77,6 +79,58 @@ class PhotoBackground extends StatelessWidget {
   }
 }
 
+/// A drawn gold coin with a rim and a shine; no currency sign.
+class GoldCoin extends StatelessWidget {
+  final double size;
+  const GoldCoin({super.key, this.size = 20});
+
+  @override
+  Widget build(BuildContext context) => SizedBox(width: size, height: size, child: CustomPaint(painter: _CoinPainter()));
+}
+
+class _CoinPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final c = size.center(Offset.zero);
+    final r = size.width / 2;
+    canvas.drawCircle(c, r, Paint()..color = const Color(0xffb8770f));
+    canvas.drawCircle(
+        c,
+        r * .86,
+        Paint()
+          ..shader = const RadialGradient(
+            center: Alignment(-.35, -.4),
+            colors: [Color(0xfffff3b0), Color(0xffffcf3f), Color(0xffe39a12)],
+            stops: [0, .55, 1],
+          ).createShader(Rect.fromCircle(center: c, radius: r)));
+    canvas.drawCircle(
+        c,
+        r * .6,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = r * .12
+          ..color = const Color(0x99b8770f));
+    // A small star in the middle, like the stamp on an old coin.
+    final star = Path();
+    for (var i = 0; i < 10; i++) {
+      final a = -math.pi / 2 + i * math.pi / 5;
+      final d = (i.isEven ? .36 : .16) * r;
+      final p = c + Offset(math.cos(a), math.sin(a)) * d;
+      i == 0 ? star.moveTo(p.dx, p.dy) : star.lineTo(p.dx, p.dy);
+    }
+    canvas.drawPath(star..close(), Paint()..color = const Color(0xffb8770f));
+    canvas.drawArc(Rect.fromCircle(center: c, radius: r * .72), math.pi * 1.1, math.pi * .45, false,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = r * .1
+          ..strokeCap = StrokeCap.round
+          ..color = const Color(0xccffffff));
+  }
+
+  @override
+  bool shouldRepaint(_CoinPainter old) => false;
+}
+
 /// Coin counter chip.
 class CoinChip extends StatelessWidget {
   final int coins;
@@ -88,7 +142,7 @@ class CoinChip extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: royalBox(radius: 18),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
-        const Icon(Icons.currency_lira, color: Palette.gold, size: 20),
+        const GoldCoin(size: 20),
         const SizedBox(width: 6),
         AnimatedSwitcher(
           duration: const Duration(milliseconds: 300),

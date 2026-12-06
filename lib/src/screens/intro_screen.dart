@@ -70,8 +70,8 @@ class _IntroScreenState extends State<IntroScreen> {
                     child: _WheelDemo(),
                   ),
                   _Page(
-                    title: 'TL kazan, ipucu kullan',
-                    text: 'Bulmacada olmayan kelimeler bonus sayılır ve TL kazandırır. Hızlı bulduğun kelimeler kombo yapar. '
+                    title: 'Altın kazan, ipucu kullan',
+                    text: 'Bulmacada olmayan kelimeler bonus sayılır ve altın kazandırır. Hızlı bulduğun kelimeler kombo yapar. '
                         'Takılırsan ipuçlarıyla harf, kutu ya da bütün bir kelime açabilirsin.',
                     child: _Icons(),
                   ),
@@ -177,7 +177,7 @@ class _Icons extends StatelessWidget {
         ]);
     return Wrap(alignment: WrapAlignment.center, spacing: 18, runSpacing: 14, children: [
       bubble(Icons.diamond_rounded, const Color(0xff8fd0ff), 'Bonus'),
-      bubble(Icons.currency_lira, Palette.gold, 'TL'),
+      const Column(mainAxisSize: MainAxisSize.min, children: [SizedBox(width: 70, height: 70, child: Center(child: GoldCoin(size: 54))), SizedBox(height: 6), Text('Altın', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800))]),
       bubble(Icons.bolt_rounded, const Color(0xffff9f1c), 'Kombo'),
       bubble(Icons.lightbulb_rounded, Palette.gold, 'İpucu'),
     ]);

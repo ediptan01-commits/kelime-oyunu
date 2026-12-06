@@ -266,7 +266,7 @@ void main() {
       expect(p.bestCombo, 20);
     });
 
-    test('time attack pays one TL per word up to the daily cap', () {
+    test('time attack pays one gold per word up to the daily cap', () {
       final p = Progress()
         ..coins = 0
         ..clock = () => DateTime(2026, 12, 6);
