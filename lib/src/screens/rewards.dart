@@ -148,9 +148,16 @@ class _Day extends StatelessWidget {
             color: today ? Palette.ink : Palette.gold,
             size: 24,
           ),
-        Text(big ? '$coins altın + $hints ipucu' : '$coins altın',
-            style: TextStyle(
-                color: today ? Palette.ink : Colors.white, fontSize: 12.5, fontWeight: FontWeight.w900)),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 4),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(big ? '$coins altın + $hints ipucu' : '$coins altın',
+                maxLines: 1,
+                style: TextStyle(
+                    color: today ? Palette.ink : Colors.white, fontSize: 12.5, fontWeight: FontWeight.w900)),
+          ),
+        ),
       ]),
     );
   }
