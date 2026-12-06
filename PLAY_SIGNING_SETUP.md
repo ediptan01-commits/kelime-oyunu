@@ -1,6 +1,6 @@
 # Kelime Bul için Google Play paketi
 
-Paket adı `com.teknolojix.kelime_rotalari`. Sürüm adı ve kodu `pubspec.yaml` dosyasındaki `version` alanından gelir. Yeni yüklemeden önce Play Console'da kullanılan en yüksek sürüm kodunu kontrol edin.
+Google Play paket kimliği `com.teknolojix.kelime_rotalari` olarak korunur (oyuncuya görünmez; değişirse mevcut oyunculara güncelleme gidemez). Flutter proje adı `kelime_bul`'dur ve kimliği `scripts/configure_android.py` ayarlar. Sürüm adı ve kodu `pubspec.yaml` dosyasındaki `version` alanından gelir. Yeni yüklemeden önce Play Console'da kullanılan en yüksek sürüm kodunu kontrol edin.
 
 GitHub Actions repository secrets bölümünde mevcut kalıcı yükleme anahtarına ait dört değeri kullanın:
 

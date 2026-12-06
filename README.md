@@ -1,31 +1,54 @@
 # Kelime Bul 🧭
 
-WOW tarzı dairesel harf çarkı ile sürükleyerek kelime oluşturup kesişen bulmacaları tamamladığın özgün Türkçe Flutter mobil oyunu.
+Harf çarkında parmağını gezdirerek Türkçe kelimeler oluşturduğun, kesişen bulmacaları tamamlayarak İstanbul'un 18 durağını gezdiğin çevrimdışı bir Flutter mobil oyunu.
 
-- 18 bölüm, Türkçe harfler, kesişen bulmacalar
-- Sürükleme ve dokunarak harf seçme, kontrol, karıştırma, ipucu
-- Manzara temaları, puan/altın, ilerleme kaydetme ve harita
-- Çevrimdışı oynanış
+## Oyunda neler var?
+- **288 bölüm, 18 durak.** 4 harfli kolay bulmacalarla başlar, 7 harfli büyük bulmacalara kadar zorlaşır. Her durak bir İstanbul fotoğrafıyla oynanır.
+- **Bonus kelimeler.** Bulmacada olmayan ama sözlükte bulunan her kelime (≈28.000 kelimelik çevrimdışı sözlük) altın kazandırır. 10 bonus kelimede kavanoz dolar ve ek altın verir.
+- **Günlük bulmaca.** Her gün herkes için aynı yeni bulmaca; üst üste çözülen günler seriyi ve ödülü büyütür, sonuç panoya kopyalanıp paylaşılabilir.
+- **İki tür ipucu.** 💡 sıradaki boş harfi açar, 🎯 seçilen kutuyu açar. İpucusuz bitirilen bölüm 3 yıldız verir.
+- **Kartpostal albümü.** Her durağın 16 bölümü bitince o yerin fotoğraflı kartpostalı ve kısa bilgisi kazanılır.
+- **Başarılar ve istatistikler**, ses ve titreşim ayarları, nasıl oynanır rehberi, ilerlemeyi sıfırlama.
+- İnternet, hesap, reklam veya analiz yoktur; ilerleme yalnızca cihazda saklanır.
 
-## Android APK ve AAB
+## Proje yapısı
+| Yol | İçerik |
+| --- | --- |
+| `lib/main.dart` | Uygulamanın başlangıcı |
+| `lib/src/models.dart` | Bulmaca, durak ve oyun verisinin okunması |
+| `lib/src/game_session.dart` | Bir bulmacanın kuralları (kelime, bonus, ipucu, yıldız) |
+| `lib/src/progress.dart` | İlerleme, altın ekonomisi, günlük seri ve kayıt |
+| `lib/src/screens/` | Ana sayfa, oyun, bölümler, albüm, başarılar |
+| `lib/src/widgets/` | Harf çarkı, bulmaca tahtası, iletişim kutuları |
+| `assets/data/` | Üretilmiş sözlük, bölümler ve günlük bulmacalar |
+| `tools/wordgen/` | Bölüm üretici ve kaynak kelime listeleri |
+| `test/` | Kural, veri ve ekran testleri |
 
-**Android test APK** test paketini üretir. Google Play AAB için [kalıcı anahtarla imzalama adımlarını](PLAY_SIGNING_SETUP.md) izleyin.
-
-Yerelde Flutter SDK ile:
-
+## Bölümleri yeniden üretmek
 ```sh
-flutter create --platforms=android --org com.teknolojix --project-name kelime_rotalari .
+python3 tools/wordgen/build_word_data.py
+```
+Üretici her çalıştırmada aynı sonucu verir. Her bulmacayı denetler: kelimeler çarktaki harflerle yazılabilmeli, sözlükte bulunmalı ve tahta tek parça, çakışmasız bir çapraz bulmaca olmalıdır. Uygunsuz kelimeler, zamir/ek almış biçimler ve çok nadir kısa kelimeler cevap olarak seçilmez. CI, `assets/data` klasörünün üreticiyle uyumlu olduğunu kontrol eder.
+
+## Yerelde çalıştırma ve test
+```sh
 flutter pub get
+flutter analyze
+flutter test
+flutter create --platforms=android --org com.teknolojix --project-name kelime_bul .
+python3 scripts/configure_android.py
+python3 scripts/download_istanbul_backgrounds.py
 flutter run
 ```
+`configure_android.py`, uygulama adını "Kelime Bul" yapar ve Google Play'de yayımlanmış uygulamanın paket kimliğini (`com.teknolojix.kelime_rotalari`) korur. Bu kimlik oyuncuya görünmez; değiştirilirse Play mevcut oyunculara güncelleme gönderemez.
 
-**Not:** Bu ilk deneme sürümünde kelimeler yalnızca bölüm havuzlarından kabul edilir. Google Play üretim sürümü öncesinde kalıcı upload keystore imzası, simge, gizlilik politikası ve geniş Türkçe sözlük ayrıca hazırlanmalıdır. WOW'a ait görseller, logo ve içerik kullanılmaz.
+## Android APK ve AAB
+- **Android test APK** iş akışı her `main` güncellemesinde (veya Actions → Run workflow ile) analiz ve testleri çalıştırır, ardından `kelime-bul-test-apk` arşivinde APK üretir.
+- Google Play için kalıcı anahtarla imzalı AAB: [imzalama adımları](PLAY_SIGNING_SETUP.md).
 
-> Mağaza adı: Kelime Bul. Aynı adı kullanan başka oyunlar bulunabilir; yayımlamadan önce marka/mağaza karışıklığı ayrıca değerlendirilmelidir.
+## Kaynaklar ve lisanslar
+- **Fotoğraflar:** 18 İstanbul fotoğrafı [Unsplash Lisansı](https://unsplash.com/license) ile kullanılır. Derleme sırasında `scripts/download_istanbul_backgrounds.py` ile indirilir; her fotoğrafın kaynak sayfası `assets/backgrounds/credits.json` dosyasına yazılır.
+- **Sözlük:** Madde başlıkları [Vikisözlük](https://tr.wiktionary.org) kaynaklı [mertemin/turkish-word-list](https://github.com/mertemin/turkish-word-list) listesinden (CC BY-SA), kelime sıklıkları [hermitdave/FrequencyWords](https://github.com/hermitdave/FrequencyWords) (OpenSubtitles, CC BY-SA 4.0) verisinden türetilmiştir. Türetilmiş sözlük ve bulmacalar aynı lisansla paylaşılır.
+- **Ses efektleri:** `scripts/generate_sounds.py` ile özgün olarak üretilir.
 
-
-## Fotoğraf kaynakları ve lisanslar
-- **Kâbe:** [Al-Kaaba in Mecca.jpg](https://commons.wikimedia.org/wiki/File:Al-Kaaba_in_Mecca.jpg), Farazbinyusuf, **CC0 1.0** (2025).
-- **Cami:** [Sultan Ahmed Mosque - Istanbul.jpg](https://commons.wikimedia.org/wiki/File:Sultan_Ahmed_Mosque_-_Istanbul.jpg), neverbutterfly, **CC BY 2.0**. Lisans: https://creativecommons.org/licenses/by/2.0/ . Oyunda görüntü ölçeklendirilip üstüne şeffaf karartma uygulanır.
-
-Fotoğraflar GitHub Actions derlemesi sırasında Wikimedia Commons'tan alınarak APK ve AAB içerisine gömülür; oyun oynanırken internete ihtiyaç yoktur.
+Oyun, kelime çarkı türünün genel mekaniğini kullanan özgün bir yapımdır; başka oyunlara ait görsel, logo veya içerik kullanılmaz.
