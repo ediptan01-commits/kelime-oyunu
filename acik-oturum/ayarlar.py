@@ -5,8 +5,8 @@ Yeni bir bölüm için genelde yalnızca KONU'yu değiştirmek yeterlidir.
 
 KONU = "Yapay zekâ öğretmenlerin yerini alacak mı?"
 
-# Tartışma uzunluğu: moderatörün soru sorduğu tur sayısı. 2 tur ≈ 2-3 dakika.
-TUR_SAYISI = 2
+# Tartışma uzunluğu: moderatörün soru sorduğu tur sayısı. 3 tur ≈ 2,5 dakika.
+TUR_SAYISI = 3
 
 # Her konuşmanın uzunluk sınırı (videonun süresini belirler).
 KONUSMA_SINIRI = "En fazla 2 kısa cümle kur; toplamda 30 kelimeyi asla geçme."

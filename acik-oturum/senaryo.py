@@ -78,7 +78,12 @@ def panelist_konussun(ajan, gecmis, talimat):
 def yanit_verecek_sec(gecmis, son_konusan):
     """Son konuşmaya en çok kimin itiraz edeceğine karar verir (yönetmen)."""
     adaylar = [a for a in ADLAR if a != son_konusan]
-    kisiler = "\n".join(f'- {p["ad"]}: {p["kisilik"]}' for p in PANELISTLER if p["ad"] in adaylar)
+    sayac = {a: sum(s["konusmaci"] == a for s in gecmis) for a in adaylar}
+    hic_konusmayan = [a for a in adaylar if sayac[a] == 0]
+    if hic_konusmayan:  # herkes söz alsın diye önce hiç konuşmamış olanlar
+        adaylar = hic_konusmayan
+    kisiler = "\n".join(f'- {p["ad"]} ({sayac[p["ad"]]} kez konuştu): {p["kisilik"]}'
+                        for p in PANELISTLER if p["ad"] in adaylar)
     kullanici = (
         f"Bir açık oturumun yönetmenisin. Tartışma:\n{_dokum(gecmis)}\n\n"
         f"Adaylar:\n{kisiler}\n\n"
