@@ -1,23 +1,27 @@
-name: kelime_rotalari
-description: Turkish crossword word wheel puzzle.
+name: kelime_bul
+description: Kelime Bul - Türkçe kelime çarkı ve çapraz bulmaca oyunu.
 publish_to: none
-version: 1.1.2+6
+version: 1.2.0+7
 
 environment:
-  sdk: ">=3.4.0 <4.0.0"
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
 
 dependencies:
   flutter:
     sdk: flutter
+  material_ui: ^1.12.0
   shared_preferences: ^2.3.5
   audioplayers: ^6.5.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  flutter_lints: ^6.0.0
 
 flutter:
   uses-material-design: true
   assets:
+    - assets/data/
     - assets/backgrounds/
     - assets/sounds/
