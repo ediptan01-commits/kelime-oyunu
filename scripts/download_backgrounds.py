@@ -29,7 +29,8 @@ PLACES = json.loads((ROOT / "tools" / "places.json").read_text(encoding="utf8"))
 HEADERS = {"User-Agent": "KelimeBulAssetBuilder/1.2 (offline word game build script)"}
 SIZE = (900, 1200)
 BAD_NAME = re.compile(r"map|plan|karte|harita|locator|logo|flag|coat|seal|icon|diagram|drawing|engraving|"
-                      r"canon|cannon|mosaic|coin|statue|bust|inscription|sarcophag|portrait|painting", re.I)
+                      r"canon|cannon|mosaic|coin|statue|bust|inscription|sarcophag|portrait|painting|stamp|postage|banknote|"
+                      r"jewel|grave goods|museum_|artifact|artefact", re.I)
 USED = set()  # never give two stops the same photo
 
 
@@ -93,9 +94,11 @@ def commons_file(name):
     }
 
 
-def usable(name, match):
+def usable(name, match, exclude=()):
     lower = name.lower()
     if not lower.endswith((".jpg", ".jpeg")) or BAD_NAME.search(name) or name in USED:
+        return False
+    if any(e in lower for e in exclude):
         return False
     return not match or any(m in lower for m in match)
 
@@ -118,14 +121,14 @@ def commons_search(query):
     return [hit["title"].split(":", 1)[1] for hit in data["query"]["search"]]
 
 
-def from_wikipedia(titles, match):
+def from_wikipedia(titles, match, exclude=()):
     tried = set()
     sources = [lambda t=t: wiki_candidates(t) for t in titles]
     sources += [lambda t=t: commons_search(t + " Turkey") for t in titles]
     for source in sources:
         checked = 0
         for name in source():
-            if name in tried or not usable(name, match):
+            if name in tried or not usable(name, match, exclude):
                 continue
             tried.add(name)
             checked += 1
@@ -160,7 +163,7 @@ def main():
     credits, failed = [], []
     for i, place in enumerate(PLACES, 1):
         try:
-            source = from_unsplash(*place["unsplash"]) if "unsplash" in place else from_wikipedia(place["wiki"], place.get("match"))
+            source = from_unsplash(*place["unsplash"]) if "unsplash" in place else from_wikipedia(place["wiki"], place.get("match"), place.get("exclude", ()))
             if not source:
                 raise RuntimeError("no free-licensed JPEG photo found")
             blob = get(source.pop("url"), binary=True)

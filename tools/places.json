@@ -81,6 +81,10 @@
    "rumeli",
    "hisar",
    "fortress"
+  ],
+  "exclude": [
+   "mosque",
+   "camii"
   ]
  },
  {
@@ -175,6 +179,11 @@
   ],
   "match": [
    "selimiye"
+  ],
+  "exclude": [
+   "interior",
+   "inside",
+   "mihrab"
   ]
  },
  {
@@ -422,6 +431,13 @@
    "ilisu",
    "ılısu",
    "ilısu"
+  ],
+  "exclude": [
+   "museum",
+   "grave",
+   "jewel",
+   "boncuklu",
+   "hasankeyf"
   ]
  },
  {
@@ -465,6 +481,14 @@
    "ararat",
    "ağrı",
    "agri"
+  ],
+  "exclude": [
+   "yerevan",
+   "armenia",
+   "khor",
+   "virap",
+   "erevan",
+   "from armenia"
   ]
  },
  {
@@ -483,6 +507,9 @@
   ],
   "match": [
    "deriner"
+  ],
+  "exclude": [
+   "construction"
   ]
  },
  {
