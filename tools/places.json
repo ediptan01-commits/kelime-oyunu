@@ -21,7 +21,11 @@
    "mihrab",
    "mosaic",
    "room"
-  ]
+  ],
+  "city": "İstanbul",
+  "also": [],
+  "lat": 41.0054,
+  "lon": 28.9768
  },
  {
   "name": "Ayasofya",
@@ -45,7 +49,11 @@
    "mihrab",
    "mosaic",
    "room"
-  ]
+  ],
+  "city": "İstanbul",
+  "also": [],
+  "lat": 41.0086,
+  "lon": 28.9802
  },
  {
   "name": "Topkapı Sarayı",
@@ -65,7 +73,11 @@
    "mihrab",
    "mosaic",
    "room"
-  ]
+  ],
+  "city": "İstanbul",
+  "also": [],
+  "lat": 41.0115,
+  "lon": 28.9834
  },
  {
   "name": "Süleymaniye Camii",
@@ -87,7 +99,11 @@
    "mihrab",
    "mosaic",
    "room"
-  ]
+  ],
+  "city": "İstanbul",
+  "also": [],
+  "lat": 41.0162,
+  "lon": 28.9639
  },
  {
   "name": "Galata Kulesi",
@@ -116,7 +132,11 @@
    "detail",
    "door",
    "plaque"
-  ]
+  ],
+  "city": "İstanbul",
+  "also": [],
+  "lat": 41.0256,
+  "lon": 28.9741
  },
  {
   "name": "Beylerbeyi Sarayı",
@@ -135,7 +155,11 @@
    "ceiling",
    "atatürk",
    "ataturk"
-  ]
+  ],
+  "city": "İstanbul",
+  "also": [],
+  "lat": 41.0425,
+  "lon": 29.04
  },
  {
   "name": "Kız Kulesi",
@@ -160,7 +184,11 @@
    "mihrab",
    "mosaic",
    "room"
-  ]
+  ],
+  "city": "İstanbul",
+  "also": [],
+  "lat": 41.0211,
+  "lon": 29.0041
  },
  {
   "name": "Ortaköy Camii",
@@ -190,14 +218,22 @@
    "abdullah",
    "sebah",
    "photochrom"
-  ]
+  ],
+  "city": "İstanbul",
+  "also": [],
+  "lat": 41.0473,
+  "lon": 29.027
  },
  {
   "name": "Yerebatan Sarnıcı",
   "fact": "6. yüzyılda Bizans İmparatoru I. Justinianus döneminde yapılan dev yeraltı sarnıcı 336 sütunuyla bilinir. Medusa başlı iki sütun kaidesi en ünlü köşesidir.",
   "wiki": [
    "Basilica Cistern"
-  ]
+  ],
+  "city": "İstanbul",
+  "also": [],
+  "lat": 41.0084,
+  "lon": 28.9779
  },
  {
   "name": "Rumeli Hisarı",
@@ -217,7 +253,11 @@
    "interior",
    "inside",
    "içi"
-  ]
+  ],
+  "city": "İstanbul",
+  "also": [],
+  "lat": 41.0847,
+  "lon": 29.0567
  },
  {
   "name": "Boğaziçi Köprüsü",
@@ -232,7 +272,11 @@
    "boğaziçi",
    "15 july",
    "15 temmuz"
-  ]
+  ],
+  "city": "İstanbul",
+  "also": [],
+  "lat": 41.0452,
+  "lon": 29.0343
  },
  {
   "name": "Fatih Sultan Mehmet Köprüsü",
@@ -243,7 +287,11 @@
   "match": [
    "fatih sultan mehmet",
    "fsm"
-  ]
+  ],
+  "city": "İstanbul",
+  "also": [],
+  "lat": 41.091,
+  "lon": 29.061
  },
  {
   "name": "Yavuz Sultan Selim Köprüsü",
@@ -256,7 +304,11 @@
    "selim",
    "third bosphorus",
    "3rd bosphorus"
-  ]
+  ],
+  "city": "İstanbul",
+  "also": [],
+  "lat": 41.2026,
+  "lon": 29.1117
  },
  {
   "name": "Çamlıca Camii",
@@ -267,7 +319,11 @@
   "match": [
    "çamlıca",
    "camlica"
-  ]
+  ],
+  "city": "İstanbul",
+  "also": [],
+  "lat": 41.0272,
+  "lon": 29.0686
  },
  {
   "name": "Marmaray",
@@ -277,7 +333,11 @@
   ],
   "match": [
    "marmaray"
-  ]
+  ],
+  "city": "İstanbul",
+  "also": [],
+  "lat": 41.003,
+  "lon": 29.0
  },
  {
   "name": "Avrasya Tüneli",
@@ -288,7 +348,11 @@
   "match": [
    "eurasia",
    "avrasya"
-  ]
+  ],
+  "city": "İstanbul",
+  "also": [],
+  "lat": 40.999,
+  "lon": 28.993
  },
  {
   "name": "İstanbul Havalimanı",
@@ -301,7 +365,11 @@
    "havalimanı",
    "havalimani",
    "terminal"
-  ]
+  ],
+  "city": "İstanbul",
+  "also": [],
+  "lat": 41.2753,
+  "lon": 28.7519
  },
  {
   "name": "Selimiye Camii",
@@ -322,7 +390,11 @@
    "minaret of",
    "dome",
    "kubbe"
-  ]
+  ],
+  "city": "Edirne",
+  "also": [],
+  "lat": 41.6781,
+  "lon": 26.5594
  },
  {
   "name": "1915 Çanakkale Köprüsü",
@@ -335,7 +407,11 @@
    "çanakkale",
    "canakkale",
    "dardanelles"
-  ]
+  ],
+  "city": "Çanakkale",
+  "also": [],
+  "lat": 40.339,
+  "lon": 26.637
  },
  {
   "name": "Osmangazi Köprüsü",
@@ -346,7 +422,13 @@
   "match": [
    "osman",
    "izmit"
-  ]
+  ],
+  "city": "Kocaeli",
+  "also": [
+   "Yalova"
+  ],
+  "lat": 40.755,
+  "lon": 29.515
  },
  {
   "name": "Bursa Ulu Camii",
@@ -354,7 +436,11 @@
   "wiki": [
    "Grand Mosque of Bursa",
    "Bursa Grand Mosque"
-  ]
+  ],
+  "city": "Bursa",
+  "also": [],
+  "lat": 40.184,
+  "lon": 29.062
  },
  {
   "name": "Abant Gölü",
@@ -364,14 +450,22 @@
   ],
   "match": [
    "abant"
-  ]
+  ],
+  "city": "Bolu",
+  "also": [],
+  "lat": 40.607,
+  "lon": 31.277
  },
  {
   "name": "Safranbolu",
   "fact": "Karabük'teki ilçe, iyi korunmuş geleneksel Osmanlı konaklarıyla 1994'te UNESCO Dünya Mirası Listesi'ne alındı.",
   "wiki": [
    "Safranbolu"
-  ]
+  ],
+  "city": "Karabük",
+  "also": [],
+  "lat": 41.25,
+  "lon": 32.69
  },
  {
   "name": "Ankara Kalesi",
@@ -392,7 +486,11 @@
    "atatürk",
    "ataturk",
    "mausoleum"
-  ]
+  ],
+  "city": "Ankara",
+  "also": [],
+  "lat": 39.941,
+  "lon": 32.865
  },
  {
   "name": "Tuz Gölü",
@@ -403,7 +501,14 @@
   "match": [
    "tuz",
    "salt lake"
-  ]
+  ],
+  "city": "Aksaray",
+  "also": [
+   "Ankara",
+   "Konya"
+  ],
+  "lat": 38.83,
+  "lon": 33.33
  },
  {
   "name": "Mevlana Müzesi",
@@ -417,14 +522,27 @@
    "müzesi",
    "türbe",
    "tomb"
-  ]
+  ],
+  "city": "Konya",
+  "also": [],
+  "lat": 37.8708,
+  "lon": 32.5047
  },
  {
   "name": "Kapadokya",
   "fact": "Volkanik tüflerin rüzgâr ve yağmurla aşınmasıyla oluşan peribacaları, Göreme Milli Parkı ile birlikte 1985'te UNESCO listesine alındı.",
   "wiki": [
    "Cappadocia"
-  ]
+  ],
+  "city": "Nevşehir",
+  "also": [
+   "Kayseri",
+   "Aksaray",
+   "Niğde",
+   "Kırşehir"
+  ],
+  "lat": 38.6431,
+  "lon": 34.8289
  },
  {
   "name": "Erciyes Dağı",
@@ -434,7 +552,11 @@
   ],
   "match": [
    "erciyes"
-  ]
+  ],
+  "city": "Kayseri",
+  "also": [],
+  "lat": 38.533,
+  "lon": 35.447
  },
  {
   "name": "İzmir Saat Kulesi",
@@ -446,7 +568,11 @@
   "match": [
    "clock",
    "saat"
-  ]
+  ],
+  "city": "İzmir",
+  "also": [],
+  "lat": 38.4189,
+  "lon": 27.1287
  },
  {
   "name": "Pamukkale",
@@ -457,7 +583,11 @@
   "match": [
    "pamukkale",
    "travert"
-  ]
+  ],
+  "city": "Denizli",
+  "also": [],
+  "lat": 37.92,
+  "lon": 29.12
  },
  {
   "name": "Salda Gölü",
@@ -467,7 +597,11 @@
   ],
   "match": [
    "salda"
-  ]
+  ],
+  "city": "Burdur",
+  "also": [],
+  "lat": 37.553,
+  "lon": 29.681
  },
  {
   "name": "Bodrum Kalesi",
@@ -481,7 +615,11 @@
    "st. peter",
    "st._peter",
    "saint peter"
-  ]
+  ],
+  "city": "Muğla",
+  "also": [],
+  "lat": 37.032,
+  "lon": 27.429
  },
  {
   "name": "Ölüdeniz",
@@ -495,7 +633,11 @@
    "olu deniz",
    "ölü deniz",
    "blue lagoon"
-  ]
+  ],
+  "city": "Muğla",
+  "also": [],
+  "lat": 36.549,
+  "lon": 29.115
  },
  {
   "name": "Saklıkent Kanyonu",
@@ -506,7 +648,13 @@
   "match": [
    "saklıkent",
    "saklikent"
-  ]
+  ],
+  "city": "Muğla",
+  "also": [
+   "Antalya"
+  ],
+  "lat": 36.471,
+  "lon": 29.405
  },
  {
   "name": "Kaputaş Plajı",
@@ -517,7 +665,11 @@
   "match": [
    "kaputaş",
    "kaputas"
-  ]
+  ],
+  "city": "Antalya",
+  "also": [],
+  "lat": 36.229,
+  "lon": 29.449
  },
  {
   "name": "Köprülü Kanyon",
@@ -530,14 +682,22 @@
    "koprulu",
    "köprüçay",
    "kopru"
-  ]
+  ],
+  "city": "Antalya",
+  "also": [],
+  "lat": 37.19,
+  "lon": 31.17
  },
  {
   "name": "Alanya Kalesi",
   "fact": "Selçuklu Sultanı I. Alaeddin Keykubad döneminde 13. yüzyılda genişletilen kale, denize uzanan bir yarımadada yükselir. Kızıl Kule de bu döneme aittir.",
   "wiki": [
    "Alanya Castle"
-  ]
+  ],
+  "city": "Antalya",
+  "also": [],
+  "lat": 36.537,
+  "lon": 31.997
  },
  {
   "name": "Divriği Ulu Camii",
@@ -546,7 +706,11 @@
    "Divriği Great Mosque and Hospital",
    "Great Mosque of Divriği",
    "Divriği Great Mosque"
-  ]
+  ],
+  "city": "Sivas",
+  "also": [],
+  "lat": 39.371,
+  "lon": 38.121
  },
  {
   "name": "Keban Barajı",
@@ -556,7 +720,11 @@
   ],
   "match": [
    "keban"
-  ]
+  ],
+  "city": "Elazığ",
+  "also": [],
+  "lat": 38.807,
+  "lon": 38.755
  },
  {
   "name": "Karakaya Barajı",
@@ -566,7 +734,14 @@
   ],
   "match": [
    "karakaya"
-  ]
+  ],
+  "city": "Diyarbakır",
+  "also": [
+   "Malatya",
+   "Elazığ"
+  ],
+  "lat": 38.227,
+  "lon": 39.13
  },
  {
   "name": "Ilısu Barajı",
@@ -585,7 +760,15 @@
    "boncuklu",
    "hasankeyf",
    "house"
-  ]
+  ],
+  "city": "Mardin",
+  "also": [
+   "Şırnak",
+   "Batman",
+   "Siirt"
+  ],
+  "lat": 37.53,
+  "lon": 41.846
  },
  {
   "name": "Nemrut Krater Gölü",
@@ -605,7 +788,11 @@
    "kilise",
    "akdamar",
    "aghtamar"
-  ]
+  ],
+  "city": "Bitlis",
+  "also": [],
+  "lat": 38.62,
+  "lon": 42.23
  },
  {
   "name": "Van Gölü",
@@ -615,14 +802,24 @@
   ],
   "match": [
    "van"
-  ]
+  ],
+  "city": "Van",
+  "also": [
+   "Bitlis"
+  ],
+  "lat": 38.64,
+  "lon": 42.85
  },
  {
   "name": "İshak Paşa Sarayı",
   "fact": "Ağrı'nın Doğubayazıt ilçesindeki saray 18. yüzyılda tamamlandı ve Ağrı Dağı'na bakan bir yamaçta yer alır.",
   "wiki": [
    "Ishak Pasha Palace"
-  ]
+  ],
+  "city": "Ağrı",
+  "also": [],
+  "lat": 39.52,
+  "lon": 44.129
  },
  {
   "name": "Ağrı Dağı",
@@ -642,7 +839,13 @@
    "virap",
    "erevan",
    "from armenia"
-  ]
+  ],
+  "city": "Ağrı",
+  "also": [
+   "Iğdır"
+  ],
+  "lat": 39.702,
+  "lon": 44.298
  },
  {
   "name": "Çifte Minareli Medrese",
@@ -650,7 +853,13 @@
   "wiki": [
    "Çifte Minareli Medrese (Erzurum)",
    "Çifte Minareli Medrese"
-  ]
+  ],
+  "city": "Erzurum",
+  "also": [
+   "Sivas"
+  ],
+  "lat": 39.904,
+  "lon": 41.275
  },
  {
   "name": "Deriner Barajı",
@@ -663,7 +872,11 @@
   ],
   "exclude": [
    "construction"
-  ]
+  ],
+  "city": "Artvin",
+  "also": [],
+  "lat": 41.17,
+  "lon": 41.88
  },
  {
   "name": "Ayder Yaylası",
@@ -673,7 +886,11 @@
   ],
   "match": [
    "ayder"
-  ]
+  ],
+  "city": "Rize",
+  "also": [],
+  "lat": 40.953,
+  "lon": 41.108
  },
  {
   "name": "Uzungöl",
@@ -685,7 +902,11 @@
    "uzungöl",
    "uzungol",
    "uzun göl"
-  ]
+  ],
+  "city": "Trabzon",
+  "also": [],
+  "lat": 40.619,
+  "lon": 40.29
  },
  {
   "name": "Kaçkar Dağları",
@@ -704,6 +925,13 @@
    "monastery",
    "manastır",
    "church"
-  ]
+  ],
+  "city": "Rize",
+  "also": [
+   "Artvin",
+   "Erzurum"
+  ],
+  "lat": 40.835,
+  "lon": 41.16
  }
 ]

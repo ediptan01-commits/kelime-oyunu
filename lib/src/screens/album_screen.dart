@@ -38,7 +38,11 @@ class AlbumScreen extends StatelessWidget {
             onTap: () {
               scope.feedback.play('button');
               if (owned) {
-                showPostcard(context, chapter, i);
+                showPostcard(context, chapter, i).then((_) {
+                  if (context.mounted && !progress.quizAnswered.contains(i)) {
+                    showQuiz(context, chapter: chapter, index: i, onAnswer: (ok) => progress.answerQuiz(i, ok));
+                  }
+                });
               } else {
                 ScaffoldMessenger.of(context).showSnackBar(SnackBar(
                   content: Text('${i + 1}. duraktaki 16 bölümü bitirince bu kartpostal açılır.'),

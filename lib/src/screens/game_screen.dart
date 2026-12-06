@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app_scope.dart';
 import '../game_session.dart';
+import '../meta.dart';
 import '../models.dart';
 import '../progress.dart';
 import '../theme.dart';
@@ -46,6 +47,10 @@ class _GameScreenState extends State<GameScreen> {
   Timer? toastTimer;
   bool targeting = false;
   bool finished = false;
+  List<String> fresh = const [];
+  int freshId = 0;
+  int combo = 0;
+  DateTime? lastFound;
 
   bool get isDaily => widget.day != null;
   Progress get progress => scope.progress;
@@ -144,7 +149,8 @@ class _GameScreenState extends State<GameScreen> {
         progress.tutorialDone = true;
         showPill(word, _Pill.good);
         final slot = session.puzzle.slots.firstWhere((s) => s.word == word);
-        flash(slot.cells);
+        flyIn(slot.cells);
+        _combo();
         progress.save();
         if (session.isComplete) _finish();
       case GuessResult.alreadyFound:
@@ -157,8 +163,8 @@ class _GameScreenState extends State<GameScreen> {
         progress.save();
         showPill(word, _Pill.bonus);
         showToast(paid
-            ? 'Bonus kavanozu doldu! +${Economy.bonusJarReward + Economy.bonusWord} altın'
-            : 'Bonus kelime! +${Economy.bonusWord} altın');
+            ? 'Bonus kavanozu doldu! +${Economy.bonusJarReward + Economy.bonusWord} TL'
+            : 'Bonus kelime! +${Economy.bonusWord} TL');
       case GuessResult.alreadyBonus:
         fb.play('button');
         showPill(word, _Pill.repeat);
@@ -166,6 +172,27 @@ class _GameScreenState extends State<GameScreen> {
       case GuessResult.notAWord:
         fb.error();
         showPill(word, _Pill.bad);
+    }
+  }
+
+  /// Letters of a found word fly from the word bubble into their cells.
+  void flyIn(Iterable<String> cells) {
+    setState(() {
+      fresh = cells.toList();
+      freshId++;
+    });
+  }
+
+  /// Answers found within a few seconds of each other build a combo.
+  void _combo() {
+    final now = DateTime.now();
+    final quick = lastFound != null && now.difference(lastFound!).inSeconds < Economy.comboWindowSeconds;
+    combo = quick ? combo + 1 : 1;
+    lastFound = now;
+    final bonus = progress.recordCombo(combo);
+    if (bonus > 0) {
+      scope.feedback.play('bonus');
+      showToast('Kombo x$combo! +$bonus TL');
     }
   }
 
@@ -182,16 +209,38 @@ class _GameScreenState extends State<GameScreen> {
   void letterHint() {
     if (finished) return;
     setState(() => targeting = false);
-    if (progress.coins < Economy.letterHint) return _noCoins();
+    if (!progress.canPayHint(Economy.letterHint)) return _noCoins();
     final cell = session.revealLetter();
     if (cell == null) return;
-    progress.spend(Economy.letterHint);
-    _afterReveal(cell);
+    progress.payHint(Economy.letterHint);
+    _afterReveal([cell]);
+  }
+
+  /// Opens the whole first unsolved word.
+  void wordHint() {
+    if (finished) return;
+    setState(() => targeting = false);
+    if (!progress.canPayHint(Economy.wordHint)) return _noCoins();
+    final cells = session.revealWord();
+    if (cells.isEmpty) return;
+    progress.payHint(Economy.wordHint);
+    _afterReveal(cells);
+  }
+
+  /// Opens a few random letters all over the board.
+  void rocketHint() {
+    if (finished) return;
+    setState(() => targeting = false);
+    if (!progress.canPayHint(Economy.rocketHint)) return _noCoins();
+    final cells = session.revealRandom(Economy.rocketLetters, random);
+    if (cells.isEmpty) return;
+    progress.payHint(Economy.rocketHint);
+    _afterReveal(cells);
   }
 
   void toggleTarget() {
     if (finished) return;
-    if (!targeting && progress.coins < Economy.targetHint) return _noCoins();
+    if (!targeting && !progress.canPayHint(Economy.targetHint)) return _noCoins();
     scope.feedback.play('button');
     setState(() => targeting = !targeting);
     if (targeting) showToast('Açmak istediğin kutuya dokun');
@@ -199,22 +248,22 @@ class _GameScreenState extends State<GameScreen> {
 
   void revealTarget(String cell) {
     if (!targeting || session.revealCell(cell) == null) return;
-    progress.spend(Economy.targetHint);
+    progress.payHint(Economy.targetHint);
     setState(() => targeting = false);
-    _afterReveal(cell);
+    _afterReveal([cell]);
   }
 
-  void _afterReveal(String cell) {
+  void _afterReveal(List<String> cells) {
     scope.feedback.play('hint');
     session.collectCompletedByHints();
     progress.save();
-    flash([cell]);
+    flash(cells);
     if (session.isComplete) _finish();
   }
 
   void _noCoins() {
     scope.feedback.error();
-    showToast('Yeterli altının yok. Bonus kelimeler altın kazandırır!');
+    showToast('Yeterli paran yok. Bonus kelimeler TL kazandırır!');
   }
 
   Future<void> _finish() async {
@@ -236,7 +285,9 @@ class _GameScreenState extends State<GameScreen> {
         streak: progress.dailyStreak,
         coins: coins,
       );
-      if (mounted) Navigator.of(context).pop();
+      if (!mounted) return;
+      await _levelUps();
+      if (mounted) Navigator.of(context).pop(true);
       return;
     }
     final level = widget.level!;
@@ -256,10 +307,18 @@ class _GameScreenState extends State<GameScreen> {
         bonus: bonus,
         hasNext: hasNext);
     if (!mounted) return;
+    await _levelUps();
+    if (!mounted) return;
     if (postcard) {
       scope.feedback.play('complete');
-      await showPostcard(context, content.chapters[chapterIndex], chapterIndex, coins: Economy.chapterReward);
+      final chapter = content.chapters[chapterIndex];
+      await showPostcard(context, chapter, chapterIndex, coins: Economy.chapterReward);
       if (!mounted) return;
+      if (!progress.quizAnswered.contains(chapterIndex)) {
+        await showQuiz(context,
+            chapter: chapter, index: chapterIndex, onAnswer: (ok) => progress.answerQuiz(chapterIndex, ok));
+        if (!mounted) return;
+      }
     }
     if (hasNext) {
       Navigator.of(context).pushReplacement(PageRouteBuilder<void>(
@@ -269,6 +328,14 @@ class _GameScreenState extends State<GameScreen> {
       ));
     } else {
       Navigator.of(context).pop();
+    }
+  }
+
+  Future<void> _levelUps() async {
+    for (final level in progress.claimLevelUps()) {
+      if (!mounted) return;
+      scope.feedback.play('complete');
+      await showLevelUp(context, level: level, coins: levelUpReward(level));
     }
   }
 
@@ -288,8 +355,8 @@ class _GameScreenState extends State<GameScreen> {
             const SizedBox(height: 6),
             Text(
               'Bulmacada olmayan ama sözlükte bulunan kelimeler bonus sayılır. '
-              'Her biri ${Economy.bonusWord} altın; her ${Economy.bonusJarSize} bonusta kavanoz dolar ve '
-              '${Economy.bonusJarReward} altın daha kazanırsın.',
+              'Her biri ${Economy.bonusWord} TL; her ${Economy.bonusJarSize} bonusta kavanoz dolar ve '
+              '${Economy.bonusJarReward} TL daha kazanırsın.',
               textAlign: TextAlign.center,
               style: const TextStyle(color: Colors.black54),
             ),
@@ -336,7 +403,10 @@ class _GameScreenState extends State<GameScreen> {
           child: ListenableBuilder(
             listenable: progress,
             builder: (context, _) => LayoutBuilder(builder: (context, box) {
-              final wheelSize = math.min(300.0, math.min(box.maxWidth - 150, box.maxHeight * .36));
+              final wheelSize = math.min(300.0, math.min(box.maxWidth - 140, box.maxHeight * .36));
+              final button = box.maxHeight < 700 ? 46.0 : 52.0;
+              final gap = box.maxHeight < 700 ? 10.0 : 16.0;
+              final theme = progress.theme;
               return Column(children: [
                 _topBar(),
                 Expanded(child: _boardArea()),
@@ -346,9 +416,12 @@ class _GameScreenState extends State<GameScreen> {
                   padding: const EdgeInsets.fromLTRB(12, 4, 12, 14),
                   child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                     Column(mainAxisSize: MainAxisSize.min, children: [
-                      RoundButton(icon: Icons.shuffle_rounded, tooltip: 'Karıştır', onTap: shuffle),
-                      const SizedBox(height: 22),
-                      _bonusButton(),
+                      RoundButton(icon: Icons.shuffle_rounded, tooltip: 'Karıştır', size: button, onTap: shuffle),
+                      SizedBox(height: gap),
+                      _hintButton(Icons.rocket_launch_rounded, '${Economy.rocketLetters} rastgele harf aç',
+                          Economy.rocketHint, button, rocketHint),
+                      SizedBox(height: gap),
+                      _bonusButton(button),
                     ]),
                     LetterWheel(
                       letters: wheel,
@@ -356,22 +429,17 @@ class _GameScreenState extends State<GameScreen> {
                       onChanged: onTyped,
                       onSubmit: onSubmit,
                       onLetter: scope.feedback.tap,
+                      theme: theme,
                     ),
                     Column(mainAxisSize: MainAxisSize.min, children: [
-                      RoundButton(
-                        icon: Icons.lightbulb_rounded,
-                        tooltip: 'Harf aç (${Economy.letterHint} altın)',
-                        badge: '${Economy.letterHint}',
-                        onTap: letterHint,
-                      ),
-                      const SizedBox(height: 22),
-                      RoundButton(
-                        icon: Icons.ads_click_rounded,
-                        tooltip: 'Seçtiğin kutuyu aç (${Economy.targetHint} altın)',
-                        badge: '${Economy.targetHint}',
-                        active: targeting,
-                        onTap: toggleTarget,
-                      ),
+                      _hintButton(Icons.lightbulb_rounded, 'Harf aç', Economy.letterHint, button, letterHint),
+                      SizedBox(height: gap),
+                      _hintButton(Icons.ads_click_rounded, 'Seçtiğin kutuyu aç', Economy.targetHint, button,
+                          toggleTarget,
+                          active: targeting),
+                      SizedBox(height: gap),
+                      _hintButton(Icons.spellcheck_rounded, 'Bir kelimeyi tamamen aç', Economy.wordHint, button,
+                          wordHint),
                     ]),
                   ]),
                 ),
@@ -434,6 +502,9 @@ class _GameScreenState extends State<GameScreen> {
             flashing: flashing,
             targeting: targeting,
             onCellTap: revealTarget,
+            theme: progress.theme,
+            fresh: fresh,
+            freshId: freshId,
           ),
         ),
       ),
@@ -516,12 +587,26 @@ class _GameScreenState extends State<GameScreen> {
         ]),
       );
 
-  Widget _bonusButton() {
+  /// A hint button; shows the price, or the free hints left when there are any.
+  Widget _hintButton(IconData icon, String what, int price, double size, VoidCallback onTap, {bool active = false}) {
+    final free = progress.freeHints;
+    return RoundButton(
+      icon: icon,
+      tooltip: free > 0 ? '$what (ücretsiz ipucu)' : '$what ($price TL)',
+      badge: free > 0 ? '🎁$free' : '$price',
+      badgeColor: free > 0 ? const Color(0xffb6f5c8) : null,
+      size: size,
+      active: active,
+      onTap: onTap,
+    );
+  }
+
+  Widget _bonusButton(double size) {
     final count = session.state.bonus.length;
     return Stack(clipBehavior: Clip.none, children: [
       SizedBox(
-        width: 52,
-        height: 52,
+        width: size,
+        height: size,
         child: CircularProgressIndicator(
           value: progress.bonusJar / Economy.bonusJarSize,
           strokeWidth: 4,

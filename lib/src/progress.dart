@@ -3,7 +3,9 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'board_theme.dart';
 import 'game_session.dart';
+import 'meta.dart';
 
 /// Coin prices and rewards in one place so the economy is easy to tune.
 abstract final class Economy {
@@ -21,6 +23,11 @@ abstract final class Economy {
   static const dailyStreakCap = 10;
   static const scorePerWord = 10;
   static const scorePerLetter = 5;
+  static const wordHint = 80;
+  static const rocketHint = 60;
+  static const rocketLetters = 4;
+  static const comboWindowSeconds = 10;
+  static const comboMaxBonus = 5;
 }
 
 /// The local calendar day as "yyyy-mm-dd".
@@ -55,6 +62,36 @@ class Progress extends ChangeNotifier {
   String lastDaily = '';
   final Set<int> postcards = {};
 
+  // Daily quests
+  String questDay = '';
+  final Map<String, int> questCounts = {};
+  final Set<int> questsClaimed = {};
+  bool questChestClaimed = false;
+  int questsCompleted = 0;
+  // Login calendar
+  String loginDay = '';
+  int loginStep = 0; // days claimed in the current 7-day cycle
+  // Fortune wheel and free hints
+  String spinDay = '';
+  int freeHints = 0;
+  // Combo, time attack, stop quiz
+  int bestCombo = 0;
+  int timeBest = 0;
+  String timeDay = '';
+  int timeEarned = 0;
+  final Set<int> quizAnswered = {};
+  int quizCorrect = 0;
+  // Player level, shop, first start and reminders
+  int rewardedLevel = 1;
+  final Set<String> ownedThemes = {'klasik'};
+  String themeId = 'klasik';
+  bool introSeen = false;
+  bool remindersOn = false;
+  bool reminderAsked = false;
+
+  /// The clock, replaceable in tests.
+  DateTime Function() clock = DateTime.now;
+
   Progress([this._prefs]);
 
   static Progress load(SharedPreferences prefs) {
@@ -73,9 +110,14 @@ class Progress extends ChangeNotifier {
     p.score = prefs.getInt('score') ?? 0;
     p.soundOn = prefs.getBool('soundEnabled') ?? true;
     p.tutorialDone = prefs.containsKey('level');
+    p.introSeen = p.tutorialDone;
     p.save();
     return p;
   }
+
+  /// Loads saved state; used by [load] and by tests.
+  @visibleForTesting
+  void readJson(Map<String, dynamic> j) => _read(j);
 
   void _read(Map<String, dynamic> j) {
     coins = j['coins'] as int? ?? coins;
@@ -103,6 +145,37 @@ class Progress extends ChangeNotifier {
     postcards
       ..clear()
       ..addAll((j['postcards'] as List? ?? const []).cast<int>());
+    questDay = j['questDay'] as String? ?? '';
+    questCounts
+      ..clear()
+      ..addAll((j['questCounts'] as Map<String, dynamic>? ?? {}).map((k, v) => MapEntry(k, v as int)));
+    questsClaimed
+      ..clear()
+      ..addAll((j['questsClaimed'] as List? ?? const []).cast<int>());
+    questChestClaimed = j['questChest'] as bool? ?? false;
+    questsCompleted = j['questsDone'] as int? ?? 0;
+    loginDay = j['loginDay'] as String? ?? '';
+    loginStep = j['loginStep'] as int? ?? 0;
+    spinDay = j['spinDay'] as String? ?? '';
+    freeHints = j['freeHints'] as int? ?? 0;
+    bestCombo = j['bestCombo'] as int? ?? 0;
+    timeBest = j['timeBest'] as int? ?? 0;
+    timeDay = j['timeDay'] as String? ?? '';
+    timeEarned = j['timeEarned'] as int? ?? 0;
+    quizAnswered
+      ..clear()
+      ..addAll((j['quizAnswered'] as List? ?? const []).cast<int>());
+    quizCorrect = j['quizCorrect'] as int? ?? 0;
+    rewardedLevel = j['rewardedLevel'] as int? ?? playerLevel(score);
+    ownedThemes
+      ..clear()
+      ..add('klasik')
+      ..addAll((j['themes'] as List? ?? const []).cast<String>());
+    themeId = j['theme'] as String? ?? 'klasik';
+    // Players who already played before the intro existed skip it.
+    introSeen = j['intro'] as bool? ?? (tutorialDone || stars.isNotEmpty);
+    remindersOn = j['reminders'] as bool? ?? false;
+    reminderAsked = j['reminderAsked'] as bool? ?? false;
   }
 
   Map<String, dynamic> toJson() => {
@@ -124,6 +197,27 @@ class Progress extends ChangeNotifier {
         'dailyDone': dailyDone,
         'lastDaily': lastDaily,
         'postcards': postcards.toList(),
+        'questDay': questDay,
+        'questCounts': questCounts,
+        'questsClaimed': questsClaimed.toList(),
+        'questChest': questChestClaimed,
+        'questsDone': questsCompleted,
+        'loginDay': loginDay,
+        'loginStep': loginStep,
+        'spinDay': spinDay,
+        'freeHints': freeHints,
+        'bestCombo': bestCombo,
+        'timeBest': timeBest,
+        'timeDay': timeDay,
+        'timeEarned': timeEarned,
+        'quizAnswered': quizAnswered.toList(),
+        'quizCorrect': quizCorrect,
+        'rewardedLevel': rewardedLevel,
+        'themes': ownedThemes.toList(),
+        'theme': themeId,
+        'intro': introSeen,
+        'reminders': remindersOn,
+        'reminderAsked': reminderAsked,
       };
 
   void save() {
@@ -155,13 +249,199 @@ class Progress extends ChangeNotifier {
     return true;
   }
 
+  /// Pays for a hint with a free hint when there is one, else with coins.
+  bool payHint(int price) {
+    if (freeHints > 0) {
+      freeHints--;
+      hintsBought++;
+      save();
+      return true;
+    }
+    return spend(price);
+  }
+
+  bool canPayHint(int price) => freeHints > 0 || coins >= price;
+
   void recordWord(String word) {
     wordsFound++;
     score += Economy.scorePerWord + Economy.scorePerLetter * word.length;
+    bumpQuest(QuestKind.words);
+  }
+
+  // ------------------------------------------------------------ daily quests
+  String get _today => dayKey(clock());
+
+  void _rollQuestDay() {
+    final today = _today;
+    if (questDay == today) return;
+    questDay = today;
+    questCounts.clear();
+    questsClaimed.clear();
+    questChestClaimed = false;
+  }
+
+  List<Quest> get todaysQuests => questsFor(dailyNumber(clock()));
+
+  void bumpQuest(QuestKind kind, [int amount = 1]) {
+    _rollQuestDay();
+    questCounts[kind.name] = (questCounts[kind.name] ?? 0) + amount;
+  }
+
+  void _maxQuest(QuestKind kind, int value) {
+    _rollQuestDay();
+    if (value > (questCounts[kind.name] ?? 0)) questCounts[kind.name] = value;
+  }
+
+  int questValue(QuestKind kind) => questDay == _today ? questCounts[kind.name] ?? 0 : 0;
+  bool questClaimed(int i) => questDay == _today && questsClaimed.contains(i);
+  bool questDone(int i) => questValue(todaysQuests[i].kind) >= todaysQuests[i].target;
+  bool get chestClaimed => questDay == _today && questChestClaimed;
+  bool get allQuestsClaimed => [for (var i = 0; i < 3; i++) questClaimed(i)].every((c) => c);
+
+  /// Number of finished but unclaimed rewards, for the badge on the home screen.
+  int get questRewardsWaiting {
+    var n = 0;
+    for (var i = 0; i < 3; i++) {
+      if (questDone(i) && !questClaimed(i)) n++;
+    }
+    if (allQuestsClaimed && !chestClaimed) n++;
+    return n;
+  }
+
+  /// Claims quest [i]; returns the coins paid, or 0 when not possible.
+  int claimQuest(int i) {
+    _rollQuestDay();
+    if (!questDone(i) || questsClaimed.contains(i)) return 0;
+    questsClaimed.add(i);
+    questsCompleted++;
+    final reward = todaysQuests[i].reward;
+    coins += reward;
+    save();
+    return reward;
+  }
+
+  bool claimQuestChest() {
+    _rollQuestDay();
+    if (!allQuestsClaimed || questChestClaimed) return false;
+    questChestClaimed = true;
+    coins += questChestCoins;
+    freeHints += questChestHints;
+    save();
+    return true;
+  }
+
+  // ------------------------------------------------------------ login calendar
+  bool get canClaimLogin => loginDay != _today;
+
+  /// The calendar day (0..6) that the next claim pays for.
+  int get loginNextStep {
+    final yesterday = dayKey(clock().subtract(const Duration(days: 1)));
+    if (loginDay == _today) return loginStep - 1;
+    return loginDay == yesterday && loginStep < loginRewards.length ? loginStep : 0;
+  }
+
+  /// Claims today's login reward; returns the coins, or 0 if already claimed.
+  int claimLogin() {
+    if (!canClaimLogin) return 0;
+    final step = loginNextStep;
+    loginStep = step + 1;
+    loginDay = _today;
+    final reward = loginRewards[step];
+    coins += reward;
+    if (step == loginRewards.length - 1) freeHints += loginFinalHints;
+    save();
+    return reward;
+  }
+
+  // ------------------------------------------------------------ fortune wheel
+  bool get canSpin => spinDay != _today;
+
+  /// Records a spin that landed on [prize].
+  void applySpin(int prize) {
+    final p = wheelPrizes[prize];
+    spinDay = _today;
+    coins += p.coins;
+    freeHints += p.hints;
+    save();
+  }
+
+  // ------------------------------------------------------------ combo
+  /// Records a combo of [count] answers in a row; returns the bonus coins.
+  int recordCombo(int count) {
+    if (count < 2) return 0;
+    if (count > bestCombo) bestCombo = count;
+    _maxQuest(QuestKind.combo, count);
+    final bonus = (count - 1).clamp(1, Economy.comboMaxBonus);
+    coins += bonus;
+    return bonus;
+  }
+
+  // ------------------------------------------------------------ time attack
+  int get timeEarnedToday => timeDay == _today ? timeEarned : 0;
+
+  /// Records a time attack round and returns the coins paid.
+  int recordTimeAttack({required int words, required int points}) {
+    if (timeDay != _today) {
+      timeDay = _today;
+      timeEarned = 0;
+    }
+    if (points > timeBest) timeBest = points;
+    bumpQuest(QuestKind.timeAttack, words);
+    final reward = words.clamp(0, timeAttackDailyCap - timeEarned);
+    timeEarned += reward;
+    coins += reward;
+    save();
+    return reward;
+  }
+
+  // ------------------------------------------------------------ stop quiz
+  /// Records the answer to a stop's quiz; returns the coins paid.
+  int answerQuiz(int chapter, bool correct) {
+    if (!quizAnswered.add(chapter)) return 0;
+    if (!correct) {
+      save();
+      return 0;
+    }
+    quizCorrect++;
+    coins += quizReward;
+    save();
+    return quizReward;
+  }
+
+  // ------------------------------------------------------------ player level
+  int get level => playerLevel(score);
+  String get title => titleFor(level);
+
+  /// Pays for every player level reached since the last call.
+  List<int> claimLevelUps() {
+    final reached = <int>[];
+    while (rewardedLevel < level) {
+      rewardedLevel++;
+      coins += levelUpReward(rewardedLevel);
+      reached.add(rewardedLevel);
+    }
+    if (reached.isNotEmpty) save();
+    return reached;
+  }
+
+  // ------------------------------------------------------------ shop
+  BoardTheme get theme => themeById(themeId);
+
+  /// Buys a theme if needed and selects it; false when the player cannot pay.
+  bool useTheme(BoardTheme t) {
+    if (!ownedThemes.contains(t.id)) {
+      if (coins < t.price) return false;
+      coins -= t.price;
+      ownedThemes.add(t.id);
+    }
+    themeId = t.id;
+    save();
+    return true;
   }
 
   /// Returns true when the jar filled up and paid out.
   bool recordBonus() {
+    bumpQuest(QuestKind.bonus);
     bonusFound++;
     coins += Economy.bonusWord;
     bonusJar++;
@@ -180,6 +460,8 @@ class Progress extends ChangeNotifier {
     if (earnedStars > before) stars[level] = earnedStars;
     if (level + 1 > unlocked) unlocked = (level + 1).clamp(0, levelCount - 1);
     puzzles.remove(levelKey(level));
+    bumpQuest(QuestKind.levels);
+    if (earnedStars == 3) bumpQuest(QuestKind.perfect);
     var reward = 0;
     if (first) {
       reward = Economy.levelReward + (earnedStars == 3 ? Economy.perfectLevelBonus : 0);
@@ -203,6 +485,7 @@ class Progress extends ChangeNotifier {
     if (dailyStreak > bestStreak) bestStreak = dailyStreak;
     lastDaily = dayKey(today);
     dailyDone++;
+    bumpQuest(QuestKind.daily);
     // Old daily puzzles are no longer playable; drop their saved state.
     puzzles.removeWhere((k, _) => k.startsWith('D') && k != dailyKey(today));
     final reward = Economy.dailyReward +
@@ -212,12 +495,16 @@ class Progress extends ChangeNotifier {
   }
 
   void reset() {
-    final keepSound = soundOn, keepHaptics = hapticsOn;
+    final keepSound = soundOn, keepHaptics = hapticsOn, keepReminders = remindersOn;
     _read(const {});
     coins = Economy.startCoins;
     soundOn = keepSound;
     hapticsOn = keepHaptics;
+    remindersOn = keepReminders;
+    reminderAsked = true;
     tutorialDone = true;
+    introSeen = true;
+    rewardedLevel = 1;
     save();
   }
 }

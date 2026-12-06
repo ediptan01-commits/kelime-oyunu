@@ -59,7 +59,13 @@ class Chapter {
   final String fact;
   final String photo;
   final List<Puzzle> levels;
-  const Chapter(this.name, this.fact, this.photo, this.levels);
+
+  /// Province of the stop, and other provinces it also lies in.
+  final String city;
+  final List<String> alsoIn;
+  final double lat, lon;
+  const Chapter(this.name, this.fact, this.photo, this.levels,
+      {this.city = '', this.alsoIn = const [], this.lat = 0, this.lon = 0});
 }
 
 /// Everything the game reads from its bundled data files.
@@ -67,9 +73,12 @@ class GameContent {
   final List<Chapter> chapters;
   final List<Puzzle> daily;
   final Set<String> dictionary;
+
+  /// Outline of Turkey for the map: rings of [lon, lat, lon, lat, ...].
+  final List<List<double>> outline;
   late final List<Puzzle> levels = [for (final c in chapters) ...c.levels];
 
-  GameContent(this.chapters, this.daily, this.dictionary);
+  GameContent(this.chapters, this.daily, this.dictionary, {this.outline = const []});
 
   int get levelCount => levels.length;
   int get levelsPerChapter => chapters.first.levels.length;
@@ -77,7 +86,7 @@ class GameContent {
   int levelInChapter(int level) => level % levelsPerChapter;
   int firstLevelOf(int chapter) => chapter * levelsPerChapter;
 
-  static GameContent parse(String levelsJson, String dailyJson, String dictionaryText) {
+  static GameContent parse(String levelsJson, String dailyJson, String dictionaryText, {String? outlineJson}) {
     final levels = jsonDecode(levelsJson) as Map<String, dynamic>;
     final daily = jsonDecode(dailyJson) as Map<String, dynamic>;
     return GameContent(
@@ -88,10 +97,20 @@ class GameContent {
             c['fact'] as String,
             c['photo'] as String,
             [for (final p in c['levels'] as List) Puzzle.fromJson(p as Map<String, dynamic>)],
+            city: c['city'] as String? ?? '',
+            alsoIn: (c['also'] as List? ?? const []).cast<String>(),
+            lat: (c['lat'] as num? ?? 0).toDouble(),
+            lon: (c['lon'] as num? ?? 0).toDouble(),
           ),
       ],
       [for (final p in daily['puzzles'] as List) Puzzle.fromJson(p as Map<String, dynamic>)],
       dictionaryText.split('\n').where((w) => w.isNotEmpty).toSet(),
+      outline: outlineJson == null
+          ? const []
+          : [
+              for (final r in (jsonDecode(outlineJson) as Map<String, dynamic>)['rings'] as List)
+                [for (final v in r as List) (v as num).toDouble()],
+            ],
     );
   }
 
@@ -100,7 +119,8 @@ class GameContent {
       bundle.loadString('assets/data/levels.json'),
       bundle.loadString('assets/data/daily.json'),
       bundle.loadString('assets/data/dictionary.txt'),
+      bundle.loadString('assets/data/turkey.json'),
     ]);
-    return parse(results[0], results[1], results[2]);
+    return parse(results[0], results[1], results[2], outlineJson: results[3]);
   }
 }
