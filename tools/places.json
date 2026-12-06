@@ -1,0 +1,368 @@
+[
+ {
+  "name": "Sultanahmet Camii",
+  "fact": "1609–1616 yılları arasında Sedefkâr Mehmed Ağa tarafından yapıldı. İç mekânındaki mavi İznik çinileri nedeniyle dünyada \"Mavi Cami\" olarak da tanınır.",
+  "unsplash": [
+   "photo-1793904468830-7bdc0b8717d3",
+   "kxJXRI5i-vU"
+  ]
+ },
+ {
+  "name": "Ayasofya",
+  "fact": "537 yılında tamamlanan yapı, yaklaşık bin yıl boyunca dünyanın en büyük kapalı mekânlarından biri oldu. Dev kubbesi mimarlık tarihinin dönüm noktalarındandır.",
+  "unsplash": [
+   "photo-1777985329881-d2240f085bca",
+   "Tlq23akfSOc"
+  ]
+ },
+ {
+  "name": "Topkapı Sarayı",
+  "fact": "Fatih Sultan Mehmed'in yaptırdığı saray, yaklaşık 400 yıl boyunca Osmanlı padişahlarının yaşadığı ve devletin yönetildiği merkezdi.",
+  "unsplash": [
+   "photo-1794086977622-330a483146e8",
+   "yWu2CV5WlBc"
+  ]
+ },
+ {
+  "name": "Süleymaniye Camii",
+  "fact": "Mimar Sinan'ın Kanuni Sultan Süleyman için 1550–1557 yıllarında inşa ettiği külliye, Haliç'e bakan tepesiyle İstanbul siluetinin simgelerindendir.",
+  "unsplash": [
+   "photo-1789111212624-075efc7e8dc2",
+   "B2lgGJ3l_rA"
+  ]
+ },
+ {
+  "name": "Galata Kulesi",
+  "fact": "Cenevizliler tarafından 1348'de inşa edilen kule, yüzyıllar boyunca yangın gözetleme kulesi olarak kullanıldı ve bugün eşsiz bir şehir manzarası sunar.",
+  "unsplash": [
+   "photo-1793296600506-c7155e843e6e",
+   "knh6-CMHs5M"
+  ]
+ },
+ {
+  "name": "Dolmabahçe Sarayı",
+  "fact": "Sultan Abdülmecid döneminde 1843–1856 yıllarında yapıldı. Atatürk, 10 Kasım 1938'de bu sarayda hayata gözlerini yumdu.",
+  "unsplash": [
+   "photo-1665465651786-988659be475c",
+   "QLLZhLf27QE"
+  ]
+ },
+ {
+  "name": "Kız Kulesi",
+  "fact": "Üsküdar açıklarındaki küçük bir adacık üzerinde yükselen kule, tarih boyunca deniz feneri ve gözetleme kulesi olarak kullanıldı. Pek çok efsaneye konu olmuştur.",
+  "unsplash": [
+   "photo-1766826236680-dc2f5529bac5",
+   "oX244DoPdb4"
+  ]
+ },
+ {
+  "name": "Ortaköy Camii",
+  "fact": "Sultan Abdülmecid'in yaptırdığı cami 1856'da tamamlandı. Boğaz kıyısındaki zarif barok çizgileriyle şehrin en çok fotoğraflanan yapılarındandır.",
+  "unsplash": [
+   "photo-1778083403279-9332011e1a7e",
+   "gXdZ87dK254"
+  ]
+ },
+ {
+  "name": "Yerebatan Sarnıcı",
+  "fact": "6. yüzyılda Bizans İmparatoru I. Justinianus döneminde yapılan dev yeraltı sarnıcı 336 sütunuyla bilinir. Medusa başlı iki sütun kaidesi en ünlü köşesidir.",
+  "wiki": [
+   "Basilica Cistern"
+  ]
+ },
+ {
+  "name": "Rumeli Hisarı",
+  "fact": "Fatih Sultan Mehmed tarafından 1452'de, İstanbul'un fethinden önce yalnızca birkaç ayda inşa edildi. Boğaz'ın en dar noktalarından birinde yükselir.",
+  "wiki": [
+   "Rumelihisarı",
+   "Rumeli Hisarı"
+  ]
+ },
+ {
+  "name": "Selimiye Camii",
+  "fact": "Mimar Sinan'ın \"ustalık eserim\" dediği Edirne'deki cami 1575'te tamamlandı ve 2011'de UNESCO Dünya Mirası Listesi'ne alındı.",
+  "wiki": [
+   "Selimiye Mosque"
+  ]
+ },
+ {
+  "name": "Bursa Ulu Camii",
+  "fact": "Yıldırım Bayezid döneminde 1399'da tamamlanan cami, 20 kubbesi ve duvarlarındaki görkemli hat yazılarıyla tanınır.",
+  "wiki": [
+   "Grand Mosque of Bursa",
+   "Bursa Grand Mosque"
+  ]
+ },
+ {
+  "name": "Truva",
+  "fact": "Homeros'un İlyada destanına konu olan antik kent Çanakkale yakınlarındadır ve 1998'de UNESCO Dünya Mirası Listesi'ne alındı.",
+  "wiki": [
+   "Troy"
+  ]
+ },
+ {
+  "name": "Assos",
+  "fact": "Ayvacık'taki antik kentin tepesindeki Athena Tapınağı'ndan Ege Denizi ve Midilli Adası görülür. Filozof Aristoteles bir süre burada yaşadı.",
+  "wiki": [
+   "Assos"
+  ]
+ },
+ {
+  "name": "Bergama",
+  "fact": "Antik Pergamon, dik yamaçtaki tiyatrosu ve ünlü kütüphanesiyle bilinir. \"Parşömen\" kelimesi bu şehrin adından gelir. 2014'te UNESCO listesine girdi.",
+  "wiki": [
+   "Pergamon"
+  ]
+ },
+ {
+  "name": "Efes",
+  "fact": "Antik dünyanın en büyük kentlerinden Efes, Selçuk yakınlarındadır. Dünyanın Yedi Harikası'ndan biri sayılan Artemis Tapınağı da buradaydı.",
+  "wiki": [
+   "Ephesus"
+  ]
+ },
+ {
+  "name": "Celsus Kütüphanesi",
+  "fact": "Efes'teki kütüphane 2. yüzyılda Roma valisi Celsus'un anısına yapıldı. Binlerce parşömen rulosu barındırdığı düşünülür.",
+  "wiki": [
+   "Library of Celsus"
+  ]
+ },
+ {
+  "name": "Meryem Ana Evi",
+  "fact": "Efes yakınlarındaki Bülbül Dağı'nda bulunan ev, hem Hristiyanların hem de Müslümanların ziyaret ettiği bir hac yeridir.",
+  "wiki": [
+   "House of the Virgin Mary"
+  ]
+ },
+ {
+  "name": "Afrodisias",
+  "fact": "Aydın'daki antik kent, ünlü heykel okulu ve çok iyi korunmuş stadyumuyla bilinir; 2017'de UNESCO listesine alındı.",
+  "wiki": [
+   "Aphrodisias"
+  ]
+ },
+ {
+  "name": "Pamukkale",
+  "fact": "Denizli'deki bembeyaz travertenler, sıcak su kaynaklarından akan mineralli suyun binlerce yılda bıraktığı kireç tortularıyla oluştu.",
+  "wiki": [
+   "Pamukkale"
+  ]
+ },
+ {
+  "name": "Hierapolis",
+  "fact": "Pamukkale travertenlerinin hemen üstündeki antik şifa kenti, büyük nekropolü ve antik havuzuyla tanınır. 1988'den beri UNESCO listesindedir.",
+  "wiki": [
+   "Hierapolis"
+  ]
+ },
+ {
+  "name": "Milet",
+  "fact": "Antik çağın önemli liman kentlerinden Milet, ilk filozoflardan sayılan Thales'in memleketidir. Büyük tiyatrosu hâlâ ayaktadır.",
+  "wiki": [
+   "Miletus"
+  ]
+ },
+ {
+  "name": "Didim Apollon Tapınağı",
+  "fact": "Didim'deki Apollon Tapınağı, antik dünyanın en büyük tapınaklarından biriydi ve ünlü bir kehanet merkeziydi.",
+  "wiki": [
+   "Didyma"
+  ]
+ },
+ {
+  "name": "Bodrum Kalesi",
+  "fact": "15. yüzyılda St. Jean Şövalyeleri tarafından inşa edilen kale, bugün Bodrum Sualtı Arkeoloji Müzesi'ne ev sahipliği yapar.",
+  "wiki": [
+   "Bodrum Castle"
+  ]
+ },
+ {
+  "name": "Kaunos",
+  "fact": "Dalyan Çayı kıyısındaki antik kentin karşısında, kayalara oyulmuş görkemli Kral Mezarları bulunur.",
+  "wiki": [
+   "Kaunos"
+  ]
+ },
+ {
+  "name": "Ksantos",
+  "fact": "Likya'nın başkenti olan Ksantos, yakınındaki Letoon ile birlikte 1988'de UNESCO Dünya Mirası Listesi'ne alındı.",
+  "wiki": [
+   "Xanthos"
+  ]
+ },
+ {
+  "name": "Patara",
+  "fact": "Likya Birliği'nin meclis binası Patara'dadır. Kentin yanındaki uzun kumsal, deniz kaplumbağalarının yuva yaptığı bir alandır.",
+  "wiki": [
+   "Patara"
+  ]
+ },
+ {
+  "name": "Myra",
+  "fact": "Demre'deki antik kent, kayalara oyulmuş Likya mezarları ve büyük tiyatrosuyla bilinir. Noel Baba olarak tanınan Aziz Nikolaos burada piskoposluk yaptı.",
+  "wiki": [
+   "Myra"
+  ]
+ },
+ {
+  "name": "Termessos",
+  "fact": "Antalya yakınlarında, Güllük Dağı'nın yamaçlarında 1000 metreden yüksekte kurulan kent, Büyük İskender'in ele geçiremediği yer olarak anılır.",
+  "wiki": [
+   "Termessos"
+  ]
+ },
+ {
+  "name": "Perge",
+  "fact": "Antalya'daki antik kent, sütunlu caddeleri ve görkemli kent kapısıyla Pamfilya bölgesinin en önemli kentlerinden biriydi.",
+  "wiki": [
+   "Perge"
+  ]
+ },
+ {
+  "name": "Aspendos",
+  "fact": "2. yüzyılda yapılan Aspendos Tiyatrosu, antik dünyanın en iyi korunmuş tiyatrolarından biridir ve bugün de etkinliklere ev sahipliği yapar.",
+  "wiki": [
+   "Aspendos"
+  ]
+ },
+ {
+  "name": "Alanya Kalesi",
+  "fact": "Selçuklu Sultanı I. Alaeddin Keykubad döneminde 13. yüzyılda genişletilen kale, denize uzanan bir yarımadada yükselir. Kızıl Kule de bu döneme aittir.",
+  "wiki": [
+   "Alanya Castle"
+  ]
+ },
+ {
+  "name": "Sagalassos",
+  "fact": "Burdur'da yaklaşık 1500 metre yükseklikteki antik kent, yeniden ayağa kaldırılan Antoninler Çeşmesi ile ünlüdür.",
+  "wiki": [
+   "Sagalassos"
+  ]
+ },
+ {
+  "name": "Mevlana Müzesi",
+  "fact": "Konya'daki müze, Mevlana Celaleddin Rumi'nin türbesidir. Yeşil kubbesi şehrin simgesi olmuştur.",
+  "wiki": [
+   "Mevlana Museum"
+  ]
+ },
+ {
+  "name": "Çatalhöyük",
+  "fact": "Konya'daki yaklaşık 9.000 yıllık Neolitik yerleşim, bilinen en eski kentsel yerleşimlerden biridir ve 2012'de UNESCO listesine girdi.",
+  "wiki": [
+   "Çatalhöyük"
+  ]
+ },
+ {
+  "name": "Kapadokya",
+  "fact": "Volkanik tüflerin rüzgâr ve yağmurla aşınmasıyla oluşan peribacaları, Göreme Milli Parkı ile birlikte 1985'te UNESCO listesine alındı.",
+  "wiki": [
+   "Cappadocia"
+  ]
+ },
+ {
+  "name": "Derinkuyu Yeraltı Şehri",
+  "fact": "Kayalara oyulmuş çok katlı yeraltı şehri, binlerce kişiyi hayvanlarıyla birlikte barındırabilecek büyüklüktedir.",
+  "wiki": [
+   "Derinkuyu underground city"
+  ]
+ },
+ {
+  "name": "Göreme Açık Hava Müzesi",
+  "fact": "Kayalara oyulmuş kiliselerdeki renkli freskler, Bizans dönemi sanatının en güzel örneklerindendir.",
+  "wiki": [
+   "Göreme Open Air Museum",
+   "Göreme Open-Air Museum",
+   "Göreme"
+  ]
+ },
+ {
+  "name": "Hattuşa",
+  "fact": "Çorum'daki Hattuşa, Hitit İmparatorluğu'nun başkentiydi. Aslanlı Kapı'sıyla ünlü kent 1986'da UNESCO listesine girdi.",
+  "wiki": [
+   "Hattusa"
+  ]
+ },
+ {
+  "name": "Anıtkabir",
+  "fact": "Ankara'daki Anıtkabir, Türkiye Cumhuriyeti'nin kurucusu Mustafa Kemal Atatürk'ün anıt mezarıdır ve 1953'te tamamlandı.",
+  "wiki": [
+   "Anıtkabir"
+  ]
+ },
+ {
+  "name": "Safranbolu",
+  "fact": "Karabük'teki ilçe, iyi korunmuş geleneksel Osmanlı konaklarıyla 1994'te UNESCO Dünya Mirası Listesi'ne alındı.",
+  "wiki": [
+   "Safranbolu"
+  ]
+ },
+ {
+  "name": "Divriği Ulu Camii",
+  "fact": "Sivas'taki 1228 tarihli cami ve şifahane eşsiz taş işçiliğiyle bilinir; 1985'te Türkiye'nin UNESCO listesine giren ilk eserleri arasında yer aldı.",
+  "wiki": [
+   "Divriği Great Mosque and Hospital",
+   "Great Mosque of Divriği",
+   "Divriği Great Mosque"
+  ]
+ },
+ {
+  "name": "Sümela Manastırı",
+  "fact": "Trabzon'da Karadağ'ın sarp kayalıklarına kurulan manastır, yaklaşık 1200 metre yükseklikte ormanlarla çevrilidir.",
+  "wiki": [
+   "Sumela Monastery"
+  ]
+ },
+ {
+  "name": "Çifte Minareli Medrese",
+  "fact": "Erzurum'un simgesi olan medrese 13. yüzyılda yapıldı; iki zarif minaresi şehrin pek çok yerinden görülür.",
+  "wiki": [
+   "Çifte Minareli Medrese (Erzurum)",
+   "Çifte Minareli Medrese"
+  ]
+ },
+ {
+  "name": "Ani Harabeleri",
+  "fact": "Kars'taki ortaçağ kenti \"bin bir kilise şehri\" olarak anılır ve 2016'da UNESCO Dünya Mirası Listesi'ne alındı.",
+  "wiki": [
+   "Ani"
+  ]
+ },
+ {
+  "name": "İshak Paşa Sarayı",
+  "fact": "Ağrı'nın Doğubayazıt ilçesindeki saray 18. yüzyılda tamamlandı ve Ağrı Dağı'na bakan bir yamaçta yer alır.",
+  "wiki": [
+   "Ishak Pasha Palace"
+  ]
+ },
+ {
+  "name": "Akdamar Adası",
+  "fact": "Van Gölü'ndeki adada 10. yüzyıldan kalma Surp Haç (Kutsal Haç) Kilisesi bulunur; dış duvarları kabartmalarla süslüdür.",
+  "wiki": [
+   "Cathedral of the Holy Cross, Aghtamar",
+   "Akdamar Island"
+  ]
+ },
+ {
+  "name": "Nemrut Dağı",
+  "fact": "Kommagene Kralı I. Antiokhos'un yaptırdığı dev heykeller 2.134 metredeki zirvede bulunur. 1987'de UNESCO listesine alındı.",
+  "wiki": [
+   "Mount Nemrut"
+  ]
+ },
+ {
+  "name": "Harran",
+  "fact": "Şanlıurfa'daki Harran, kerpiçten yapılmış konik kubbeli evleriyle bilinir ve dünyanın en eski yerleşim yerlerinden biridir.",
+  "wiki": [
+   "Harran"
+  ]
+ },
+ {
+  "name": "Göbekli Tepe",
+  "fact": "Yaklaşık 11.000 yıl önce dikilen T biçimli taşlarıyla bilinen en eski anıtsal yapılardandır; 2018'de UNESCO listesine alındı.",
+  "wiki": [
+   "Göbekli Tepe"
+  ]
+ }
+]

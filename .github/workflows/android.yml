@@ -29,8 +29,8 @@ jobs:
         run: |
           python tools/wordgen/build_word_data.py
           git diff --exit-code -- assets/data
-      - name: Download 18 licensed Istanbul photographs
-        run: python scripts/download_istanbul_backgrounds.py
+      - name: Download 50 licensed photos of historic places
+        run: python scripts/download_backgrounds.py
       - name: Generate original sound effects
         run: python scripts/generate_sounds.py
       - name: Get packages
@@ -61,7 +61,7 @@ jobs:
       - name: Publish photo credits
         uses: actions/upload-artifact@v4
         with:
-          name: istanbul-photo-credits
+          name: photo-credits
           path: assets/backgrounds/credits.json
       - name: Publish APK
         uses: actions/upload-artifact@v4

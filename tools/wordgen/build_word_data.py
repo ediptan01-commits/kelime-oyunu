@@ -41,7 +41,7 @@ haysiyetsiz kevaşe gavat amcık siktir yarrak godoş dürzü
 NOT_AS_ANSWER = set("""
 salak aptal meme leş domuz geber ölü öldür kan kanlı ırk ali abd kıç bok
 sidik osur osuruk küfür içki rakı şarap bira esrar afyon kumar ölüm öl
-sapık ari sör sam ini
+lavuk avanak angut kinci habis fetüs ülser sapık ari sör sam ini
 edna orgazm seks cinsel kızlık bakire otopsi intihar işkence cinayet tecavüz katil idam
 eskort konyak tekila enayi bunak budala kafir faşist dışkı araban adına yanında peşinde
 orada oradan oraya burada buradan şurada neresi kalbi aklı devri şekli üstüne yüzden
@@ -68,26 +68,9 @@ efendim abi abla ağabey moruk hoşça hoş olmaz olmak etmek demek değin
 # Countries, months and similar entries are fine; drop known abbreviations.
 NOT_WORDS = set("abd tbmm tdk".split())
 
-CHAPTERS = [
-    ("Sultanahmet Camii", "1609–1616 yılları arasında Sedefkâr Mehmed Ağa tarafından yapıldı. İç mekânındaki mavi İznik çinileri nedeniyle dünyada \"Mavi Cami\" olarak da tanınır."),
-    ("Süleymaniye Camii", "Mimar Sinan'ın Kanuni Sultan Süleyman için 1550–1557 yıllarında inşa ettiği külliye, Haliç'e bakan tepesiyle İstanbul siluetinin simgelerindendir."),
-    ("Ortaköy Camii", "Sultan Abdülmecid'in yaptırdığı cami 1856'da tamamlandı. Boğaz kıyısındaki zarif barok çizgileriyle şehrin en çok fotoğraflanan yapılarındandır."),
-    ("Ayasofya", "537 yılında tamamlanan yapı, yaklaşık bin yıl boyunca dünyanın en büyük kapalı mekânlarından biri oldu. Dev kubbesi mimarlık tarihinin dönüm noktalarındandır."),
-    ("Galata Kulesi", "Cenevizliler tarafından 1348'de inşa edilen kule, yüzyıllar boyunca yangın gözetleme kulesi olarak kullanıldı ve bugün eşsiz bir şehir manzarası sunar."),
-    ("Sultanahmet ve Haliç", "Haliç, tarihi yarımadayı Beyoğlu'ndan ayıran yaklaşık 7,5 km uzunluğunda doğal bir limandır. Bizans ve Osmanlı döneminde şehrin en önemli limanıydı."),
-    ("Dolmabahçe Sarayı", "Sultan Abdülmecid döneminde 1843–1856 yıllarında yapıldı. Atatürk, 10 Kasım 1938'de bu sarayda hayata gözlerini yumdu."),
-    ("Galata Manzarası", "Galata Köprüsü Haliç üzerinde Karaköy ile Eminönü'nü birbirine bağlar. Köprüdeki oltacılar şehrin vazgeçilmez manzaralarındandır."),
-    ("Boğaz ve Camiler", "İstanbul Boğazı yaklaşık 31 km uzunluğundadır ve Karadeniz'i Marmara Denizi'ne bağlar. Kıyıları tarihi camiler, yalılar ve korularla çevrilidir."),
-    ("Boğaziçi Köprüsü", "1973'te açılan köprü, Avrupa ile Asya'yı bağlayan ilk köprüdür. 2016'dan bu yana resmî adı 15 Temmuz Şehitler Köprüsü'dür."),
-    ("Topkapı Sarayı", "Fatih Sultan Mehmed'in yaptırdığı saray, yaklaşık 400 yıl boyunca Osmanlı padişahlarının yaşadığı ve devletin yönetildiği merkezdi."),
-    ("İstanbul Tarihi Kıyıları", "İstanbul'un Tarihi Alanları 1985 yılında UNESCO Dünya Mirası Listesi'ne alındı."),
-    ("Ortaköy Sahili", "Boğaz kıyısındaki Ortaköy; meydanı, sanat atölyeleri ve kumpiriyle bilinir. Farklı inançlara ait ibadethaneler burada yan yana yer alır."),
-    ("Kız Kulesi", "Üsküdar açıklarındaki küçük bir adacık üzerinde yükselen kule, tarih boyunca deniz feneri ve gözetleme kulesi olarak kullanıldı. Pek çok efsaneye konu olmuştur."),
-    ("Ayasofya Meydanı", "Ayasofya ile Sultanahmet Camii arasındaki meydanın hemen yanında, Bizans döneminin Hipodromu olan At Meydanı ve Dikilitaş bulunur."),
-    ("Boğaz Köprüsü Gece", "Köprü, geceleri renk değiştiren binlerce LED ışıkla aydınlatılır ve Boğaz'ın karanlık sularına yansır."),
-    ("Boğaziçi Gün Batımı", "İstanbul, toprakları hem Avrupa hem de Asya kıtasında bulunan dünyanın sayılı büyük şehirlerinden biridir."),
-    ("İstanbul Camileri", "İstanbul'da 3.000'den fazla cami bulunur. Tepelere yayılan kubbe ve minareler şehre eşsiz siluetini kazandırır."),
-]
+# The 50 stops of the journey, shared with scripts/download_backgrounds.py.
+CHAPTERS = [(p["name"], p["fact"]) for p in json.loads(
+    (Path(__file__).resolve().parents[1] / "places.json").read_text(encoding="utf8"))]
 LEVELS_PER_CHAPTER = 16
 DAILY_COUNT = 366
 
@@ -143,7 +126,7 @@ def is_inflected(word, dictionary, freq):
     return False
 
 
-def answer_pool(dictionary, freq, minimum=400):
+def answer_pool(dictionary, freq, minimum=250):
     """Common, friendly words that can be a puzzle answer."""
     pool = {}
     for word in sorted(dictionary):
@@ -318,13 +301,13 @@ def make_puzzle(root, pool_index, pool, dictionary_index, low, high, rng):
 
 def band(level):
     """(root length, minimum words, maximum words) for each level index."""
-    if level < 10:
+    if level < 16:
         return 4, 3, 4
-    if level < 40:
+    if level < 100:
         return 5, 4, 5
-    if level < 110:
-        return (5 if level % 3 else 6), 5, 7
-    if level < 200:
+    if level < 300:
+        return (5 if level % 2 else 6), 5, 7
+    if level < 500:
         return 6, 6, 8
     return 7, 7, 9
 
@@ -373,19 +356,28 @@ def main():
     roots_by_length = {n: root_candidates(pool, n) for n in range(4, 8)}
     cursor = {n: 0 for n in roots_by_length}
 
-    def next_puzzle(length, low, high, skip_rate=0.0):
+    def next_puzzle(length, low, high):
+        """Next unused root of this length; falls back to nearby lengths."""
+        for size in (length, length + 1, length - 1):
+            if size in roots_by_length:
+                puzzle = take_root(size, low, high)
+                if puzzle:
+                    return puzzle
+        raise SystemExit(f"Out of roots around length {length}")
+
+    def take_root(length, low, high):
         roots = roots_by_length[length]
         while cursor[length] < len(roots):
             root = roots[cursor[length]]
             cursor[length] += 1
             key = "".join(sorted(root))
-            if key in used_keys or rng.random() < skip_rate:
+            if key in used_keys:
                 continue
             puzzle = make_puzzle(root, pool_index, pool, dictionary_index, low, high, rng)
             if puzzle:
                 used_keys.add(key)
                 return puzzle
-        raise SystemExit(f"Out of {length}-letter roots")
+        return None
 
     levels = []
     total = len(CHAPTERS) * LEVELS_PER_CHAPTER
@@ -396,7 +388,7 @@ def main():
     # Daily puzzles: medium difficulty, never the same root as a level.
     daily = []
     for day in range(DAILY_COUNT):
-        length = (5, 6, 6, 7)[day % 4]
+        length = (5, 7, 6, 7)[day % 4]
         low, high = (5, 7) if length < 7 else (6, 8)
         daily.append(next_puzzle(length, low, high))
     daily_rng = random.Random(7)
@@ -425,7 +417,7 @@ def main():
         encoding="utf8")
     print(f"dictionary {len(dictionary_upper)} words, answers pool {len(pool)}")
     print(f"levels {len(levels)}, daily {len(daily)}")
-    for i in (0, 9, 10, 39, 40, 109, 110, 199, 200, total - 1):
+    for i in (0, 15, 16, 99, 100, 299, 300, 499, 500, total - 1):
         p = levels[i]
         print(i + 1, p["letters"], len(p["words"]), f'{p["cols"]}x{p["rows"]}', p["words"], "bonus", p["bonusCount"])
 

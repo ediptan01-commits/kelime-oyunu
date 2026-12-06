@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app_scope.dart';
@@ -441,7 +444,7 @@ void _howToPlay(BuildContext context) {
           '• Bulmacada olmayan ama sözlükte bulunan kelimeler bonus sayılır ve altın kazandırır. '
           '${Economy.bonusJarSize} bonus kelimede kavanoz dolar.\n\n'
           '• 💡 ilk boş harfi açar, 🎯 seçtiğin kutuyu açar.\n\n'
-          '• Her 16 bölümde bir İstanbul kartpostalı kazanırsın. Her gün yeni bir günlük bulmaca açılır; '
+          '• Türkiye\'nin 50 tarihi yerinde 16\'şar bölüm var; bir durağı bitirince o yerin kartpostalını kazanırsın. Her gün yeni bir günlük bulmaca açılır; '
           'üst üste çözdüğün her gün serini ve ödülünü büyütür.',
         ),
       ),
@@ -450,22 +453,46 @@ void _howToPlay(BuildContext context) {
   );
 }
 
+Future<List<Map<String, dynamic>>> _loadPhotoCredits() async {
+  try {
+    final raw = await rootBundle.loadString('assets/backgrounds/credits.json');
+    return (jsonDecode(raw) as List).cast<Map<String, dynamic>>();
+  } catch (_) {
+    return const [];
+  }
+}
+
 void _credits(BuildContext context) {
+  const small = TextStyle(fontSize: 12.5, color: Colors.black87, height: 1.3);
   showDialog<void>(
     context: context,
     builder: (ctx) => AlertDialog(
       title: const Text('Gizlilik ve kaynaklar'),
-      content: const SingleChildScrollView(
-        child: Text(
-          'Kelime Bul tamamen çevrimdışı çalışır. Üyelik, reklam veya analiz aracı yoktur. '
-          'İlerlemen, altınların ve ayarların yalnızca bu cihazda saklanır ve kimseye gönderilmez. '
-          'Uygulamayı kaldırmak bu kayıtları siler.\n\n'
-          'Fotoğraflar: 18 İstanbul fotoğrafı Unsplash Lisansı ile kullanılır; kaynak sayfaları '
-          'uygulamanın credits.json dosyasında listelenir. Fotoğraflar oyun ekranı için kırpılır ve karartılır.\n\n'
-          'Sözlük: Kelime listesi Vikisözlük (CC BY-SA) madde başlıklarından, kelime sıklıkları '
-          'hermitdave/FrequencyWords (OpenSubtitles, CC BY-SA 4.0) verisinden türetilmiştir.\n\n'
-          'Ses efektleri oyun için özgün olarak üretilmiştir.\n\n'
-          'Geliştirici: Teknolojix',
+      content: SizedBox(
+        width: double.maxFinite,
+        child: FutureBuilder<List<Map<String, dynamic>>>(
+          future: _loadPhotoCredits(),
+          builder: (ctx, snap) => ListView(shrinkWrap: true, children: [
+            const Text(
+              'Kelime Bul tamamen çevrimdışı çalışır. Üyelik, reklam veya analiz aracı yoktur. '
+              'İlerlemen, altınların ve ayarların yalnızca bu cihazda saklanır ve kimseye gönderilmez. '
+              'Uygulamayı kaldırmak bu kayıtları siler.\n\n'
+              'Sözlük: Kelime listesi Vikisözlük (CC BY-SA) madde başlıklarından, kelime sıklıkları '
+              'hermitdave/FrequencyWords (OpenSubtitles, CC BY-SA 4.0) verisinden türetilmiştir.\n\n'
+              'Ses efektleri oyun için özgün olarak üretilmiştir. Geliştirici: Teknolojix\n\n'
+              'Fotoğraflar (oyun ekranı için kırpılmış ve karartılmıştır):',
+            ),
+            const SizedBox(height: 8),
+            if (snap.hasData && snap.data!.isEmpty) const Text('Fotoğraf bilgisi bulunamadı.', style: small),
+            for (final c in snap.data ?? const <Map<String, dynamic>>[])
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Text(
+                  '${c['level']}. ${c['location']} — ${c['author']}, ${c['license']}\n${c['source']}',
+                  style: small,
+                ),
+              ),
+          ]),
         ),
       ),
       actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Kapat'))],

@@ -43,10 +43,10 @@ void main() {
     expect(reached.length, p.slots.length, reason: '$name: crossword is not connected');
   }
 
-  test('18 chapters of 16 levels', () {
-    expect(content.chapters.length, 18);
+  test('50 chapters of 16 levels', () {
+    expect(content.chapters.length, 50);
     expect(content.chapters.every((c) => c.levels.length == 16), isTrue);
-    expect(content.levelCount, 288);
+    expect(content.levelCount, 800);
   });
 
   test('every level is valid', () {
@@ -65,8 +65,8 @@ void main() {
   test('difficulty grows: early levels are small, late levels are big', () {
     expect(content.levels.first.letters.length, 4);
     expect(content.levels.last.letters.length, 7);
-    expect(content.levels.take(10).every((p) => p.slots.length <= 4), isTrue);
-    expect(content.levels.skip(200).every((p) => p.slots.length >= 7), isTrue);
+    expect(content.levels.take(16).every((p) => p.slots.length <= 4), isTrue);
+    expect(content.levels.skip(500).every((p) => p.letters.length == 7 && p.slots.length >= 7), isTrue);
   });
 
   test('no puzzle repeats the letters of another', () {

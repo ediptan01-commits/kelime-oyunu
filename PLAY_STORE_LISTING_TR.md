@@ -4,13 +4,13 @@
 Kelime Bul
 
 ## Kısa açıklama
-Harfleri birleştir, kelimeleri bul, İstanbul'u bulmaca bulmaca gez!
+Harfleri birleştir, kelimeleri bul, Türkiye'nin tarihi yerlerini gez!
 
 ## Uzun açıklama
-Kelime Bul ile harf çarkında parmağını gezdir, Türkçe kelimeleri bul ve kesişen bulmacaları tamamla. Her bölüm seni İstanbul'un bir durağına götürür!
+Kelime Bul ile harf çarkında parmağını gezdir, Türkçe kelimeleri bul ve kesişen bulmacaları tamamla. Her durak seni Türkiye'nin bir tarihi yerine götürür: Ayasofya'dan Efes'e, Kapadokya'dan Nemrut Dağı'na!
 
-• 288 bölüm: kolaydan zora, 4 harften 7 harfe
-• 18 İstanbul durağı ve her durakta kazanılan fotoğraflı kartpostal
+• 800 bölüm: kolaydan zora, 4 harften 7 harfe
+• Türkiye'nin 50 tarihi yeri ve her durakta kazanılan fotoğraflı kartpostal
 • Her gün yeni günlük bulmaca, seri ödülleri ve paylaşılabilir sonuç
 • 28.000 kelimelik sözlük: bulmacada olmayan kelimeler de bonus altın kazandırır
 • İki tür ipucu ve karıştırma; ipucusuz bitir, 3 yıldız kazan
@@ -21,8 +21,8 @@ Kelime Bul ile harf çarkında parmağını gezdir, Türkçe kelimeleri bul ve k
 ## Kategori
 Oyunlar → Kelime
 
-## Sürüm notları (1.2.0)
-• 18 bölüm yerine 288 bölüm ve 18 İstanbul durağı
+## Sürüm notları (1.3.0)
+• 18 bölüm yerine 800 bölüm ve Türkiye'nin 50 tarihi yeri
 • Günlük bulmaca ve seri ödülleri
 • Bonus kelimeler ve bonus kavanozu
 • Yıldızlar, kartpostal albümü ve başarı rozetleri
@@ -38,7 +38,7 @@ Oyunlar → Kelime
 
 ## Mağaza yayını kontrolü
 - Uygulama paket kimliği: com.teknolojix.kelime_rotalari (yayımlanmış uygulamanın kimliği; değiştirilmemeli)
-- Sürüm: 1.2.0 (versionCode 7)
+- Sürüm: 1.3.0 (versionCode 8)
 - Google Play App Signing: etkinleştirilmeli
 - Veri güvenliği, içerik derecelendirmesi, hedef kitle, reklam beyanı ve gizlilik politikası URL'si Play Console'da tamamlanmalı
 - Güncel Google Play targetSdk şartı: API 36 veya üstü (2026-08-31 itibarıyla). AAB hedef API ayrıca doğrulanmalı

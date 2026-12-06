@@ -1,9 +1,9 @@
 # Kelime Bul 🧭
 
-Harf çarkında parmağını gezdirerek Türkçe kelimeler oluşturduğun, kesişen bulmacaları tamamlayarak İstanbul'un 18 durağını gezdiğin çevrimdışı bir Flutter mobil oyunu.
+Harf çarkında parmağını gezdirerek Türkçe kelimeler oluşturduğun, kesişen bulmacaları tamamlayarak Türkiye'nin 50 tarihi yerini gezdiğin çevrimdışı bir Flutter mobil oyunu.
 
 ## Oyunda neler var?
-- **288 bölüm, 18 durak.** 4 harfli kolay bulmacalarla başlar, 7 harfli büyük bulmacalara kadar zorlaşır. Her durak bir İstanbul fotoğrafıyla oynanır.
+- **800 bölüm, 50 durak.** Sultanahmet'ten Efes'e, Kapadokya'dan Nemrut'a ve Göbekli Tepe'ye Türkiye'nin tarihi yerleri. 4 harfli kolay bulmacalarla başlar, 7 harfli büyük bulmacalara kadar zorlaşır.
 - **Bonus kelimeler.** Bulmacada olmayan ama sözlükte bulunan her kelime (≈28.000 kelimelik çevrimdışı sözlük) altın kazandırır. 10 bonus kelimede kavanoz dolar ve ek altın verir.
 - **Günlük bulmaca.** Her gün herkes için aynı yeni bulmaca; üst üste çözülen günler seriyi ve ödülü büyütür, sonuç panoya kopyalanıp paylaşılabilir.
 - **İki tür ipucu.** 💡 sıradaki boş harfi açar, 🎯 seçilen kutuyu açar. İpucusuz bitirilen bölüm 3 yıldız verir.
@@ -37,7 +37,7 @@ flutter analyze
 flutter test
 flutter create --platforms=android --org com.teknolojix --project-name kelime_bul .
 python3 scripts/configure_android.py
-python3 scripts/download_istanbul_backgrounds.py
+python3 scripts/download_backgrounds.py
 flutter run
 ```
 `configure_android.py`, uygulama adını "Kelime Bul" yapar ve Google Play'de yayımlanmış uygulamanın paket kimliğini (`com.teknolojix.kelime_rotalari`) korur. Bu kimlik oyuncuya görünmez; değiştirilirse Play mevcut oyunculara güncelleme gönderemez.
@@ -47,7 +47,7 @@ flutter run
 - Google Play için kalıcı anahtarla imzalı AAB: [imzalama adımları](PLAY_SIGNING_SETUP.md).
 
 ## Kaynaklar ve lisanslar
-- **Fotoğraflar:** 18 İstanbul fotoğrafı [Unsplash Lisansı](https://unsplash.com/license) ile kullanılır. Derleme sırasında `scripts/download_istanbul_backgrounds.py` ile indirilir; her fotoğrafın kaynak sayfası `assets/backgrounds/credits.json` dosyasına yazılır.
+- **Fotoğraflar:** 50 durağın listesi `tools/places.json` dosyasındadır. İstanbul'daki ilk 8 durağın fotoğrafları [Unsplash Lisansı](https://unsplash.com/license) ile, diğerleri Wikimedia Commons'tan yalnızca serbest lisanslı (kamu malı, CC0, CC BY, CC BY-SA) fotoğraflar arasından kullanılır. Derleme sırasında `scripts/download_backgrounds.py` ile indirilir; her fotoğrafın yazarı, lisansı ve kaynağı `assets/backgrounds/credits.json` dosyasına yazılır ve uygulamada Ayarlar → Gizlilik ve kaynaklar ekranında gösterilir.
 - **Sözlük:** Madde başlıkları [Vikisözlük](https://tr.wiktionary.org) kaynaklı [mertemin/turkish-word-list](https://github.com/mertemin/turkish-word-list) listesinden (CC BY-SA), kelime sıklıkları [hermitdave/FrequencyWords](https://github.com/hermitdave/FrequencyWords) (OpenSubtitles, CC BY-SA 4.0) verisinden türetilmiştir. Türetilmiş sözlük ve bulmacalar aynı lisansla paylaşılır.
 - **Ses efektleri:** `scripts/generate_sounds.py` ile özgün olarak üretilir.
 

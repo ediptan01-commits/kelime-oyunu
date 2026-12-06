@@ -86,9 +86,9 @@ void main() {
     test('level rewards are paid once and unlock the next level', () {
       final p = Progress();
       final start = p.coins;
-      expect(p.completeLevel(0, 3, levelCount: 288), Economy.levelReward + Economy.perfectLevelBonus);
+      expect(p.completeLevel(0, 3, levelCount: 800), Economy.levelReward + Economy.perfectLevelBonus);
       expect(p.unlocked, 1);
-      expect(p.completeLevel(0, 2, levelCount: 288), 0, reason: 'replays pay nothing');
+      expect(p.completeLevel(0, 2, levelCount: 800), 0, reason: 'replays pay nothing');
       expect(p.stars[0], 3, reason: 'best result is kept');
       expect(p.coins, start + Economy.levelReward + Economy.perfectLevelBonus);
       expect(p.perfectLevels, 1);
@@ -143,7 +143,7 @@ void main() {
 
     test('everything survives JSON', () {
       final p = Progress()
-        ..completeLevel(4, 2, levelCount: 288)
+        ..completeLevel(4, 2, levelCount: 800)
         ..collectPostcard(0)
         ..recordBonus();
       p.puzzle('L5').solved.add('KALEM');

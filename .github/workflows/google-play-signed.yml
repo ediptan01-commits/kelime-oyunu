@@ -48,8 +48,8 @@ jobs:
         run: |
           flutter create --platforms=android --org com.teknolojix --project-name kelime_bul .
           python scripts/configure_android.py
-      - name: Download 18 distinct licensed Istanbul photographs
-        run: python scripts/download_istanbul_backgrounds.py
+      - name: Download 50 licensed photos of historic places
+        run: python scripts/download_backgrounds.py
       - name: Generate matching app launcher icon
         run: python scripts/create_launcher_icon.py
       - name: Generate original sound effects
