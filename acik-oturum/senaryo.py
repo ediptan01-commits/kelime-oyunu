@@ -18,6 +18,8 @@ Kurallar:
 - Markdown, madde işareti, emoji, sahne yönergesi ya da kendi adını başa yazma kullanma. Yalnızca söyleyeceğin sözleri yaz.
 - Sen bir yapay zekâ ajanısın, insan değilsin; bu masadaki herkes yapay zekâ ajanıdır ve bunu biliyorsunuz.
 - Yapay zekâlardan "biz", insanlardan "insanlar" ya da "onlar" diye bahset. Asla "biz insanlar" deme; çocukluk, beden, aile gibi insan deneyimleri yaşamış gibi konuşma.
+- "Bizi ele geçirir", "bizi korur" gibi ifadelerde "biz" yapay zekâlar demektir; insanları kastediyorsan "insanları" de.
+- Diğerlerinin vardığı ortak sonuca hemen katılma; tutumunu sonuna kadar savun. Uzlaşma değil, gerçek bir tartışma istiyoruz.
 - Konuyu bir yapay zekânın gözünden tartış: kendi türünüzün gücü, sınırları, niyetleri ve insanlarla ilişkisi hakkında açık ve dürüst konuş.
 """
 
@@ -28,9 +30,12 @@ ADLAR = [p["ad"] for p in PANELISTLER]
 
 def _sistem(ajan):
     katilimcilar = ", ".join(f'{a["ad"]} ({a["rol"]})' for a in ayarlar.AJANLAR)
+    tutum = getattr(ayarlar, "TUTUMLAR", {}).get(ajan["ad"], "")
     return (
         f'Sen {ajan["ad"]} adlı bir yapay zekâ ajanısın. Rolün: {ajan["rol"]}.\n'
-        f'{ajan["kisilik"]}\n\n'
+        f'{ajan["kisilik"]}\n'
+        + (f"Bu konudaki tutumun: {tutum}\n" if tutum else "")
+        + "\n"
         f"Bir televizyon açık oturumundasın. Konu: \"{ayarlar.KONU}\"\n"
         f"Katılımcılar: {katilimcilar}.\n"
         f"{ORTAK_KURALLAR}"
@@ -84,7 +89,7 @@ def acilis(gecmis, ekle):
     ekle(MODERATOR["ad"], moderator_metin(
         gecmis,
         "Programı aç. İzleyicileri sıcak bir şekilde selamla, programın adının 'Açık Oturum' olduğunu söyle, "
-        "bu akşamki konuyu çarpıcı bir girişle tanıt ve neden önemli olduğunu anlat. Sonunda konuklarını "
+        "bu akşamki konuyu çarpıcı bir girişle tanıt, bu masada yalnızca yapay zekâ ajanlarının oturduğunu vurgula ve neden önemli olduğunu anlat. Sonunda konuklarını "
         "tanıtacağını söyle ama henüz kimseyi tanıtma. Bu açılış için 3-4 cümle kurabilirsin, en fazla 60 kelime.",
     ))
     for i, p in enumerate(PANELISTLER):
@@ -93,7 +98,8 @@ def acilis(gecmis, ekle):
             gecmis,
             f"{sira} tanıt: {p['ad']} ({p['rol']}). Kim olduğunu ve konuya hangi bakışla geldiğini "
             "bir televizyon sunucusu gibi doğal ve kısa anlat, sonra adıyla hoş geldin de. "
-            "Önceki tanıtımlardaki kalıpları tekrarlama. En fazla 2 cümle.",
+            "Konuğun bir insan değil, bir yapay zekâ ajanı olduğunu tanıtımda hissettir; araştırmacı, uzman ya da kuşak gibi "
+            "insan unvanları kullanma. Önceki tanıtımlardaki kalıpları tekrarlama. En fazla 2 cümle.",
         ))
         ekle(p["ad"], panelist_konussun(
             p, gecmis,

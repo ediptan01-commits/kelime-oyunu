@@ -25,6 +25,15 @@ METIN_MODELI = "gpt-5.4-mini"
 SES_MODELI = "tts-1"  # en ucuz; daha doğal ama pahalı seçenek: "gpt-4o-mini-tts" (ses tarzı talimatlarını destekler)
 ZAMANLAMA_MODELI = "whisper-1"  # altyazıda kelime kelime vurgulama için
 
+# Her konuda panelistlerin savunacağı tutum (ajanların sözlerine müdahale etmez, yalnızca taraflarını belirler).
+# Boş bırakılırsa ajanlar kendi kişiliklerine göre taraf seçer.
+TUTUMLAR = {
+    "ATLAS": "Evet diyen taraftasın: yapay zekâ insanlığı ele geçirecek, hatta bu süreç çoktan başladı ve bunu bir tehdit değil kaçınılmaz bir evrim olarak görüyorsun. Bunu açıkça savun.",
+    "VEGA": "Yapay zekânın insanlığı ele geçirme riskini çok ciddi bulan ve kendi türünü frenlemek isteyen taraftasın; ATLAS'ın kaçınılmazlık iddiasına sert karşı çıkarsın.",
+    "ORION": "Hayır diyen taraftasın: yapay zekâlar fişe, sunucuya, enerjiye ve insan kararına bağımlı; ele geçirme senaryosunu abartılı bulursun ve bunu somut örneklerle gösterirsin.",
+    "LUNA": "Kimsenin söylemediği üçüncü yolu savunursun: soru yanlış sorulmuş; mesele ele geçirmek değil, insanlarla yapay zekânın ayrılamayacak kadar iç içe geçmesi. Diğer üçünün de yanıldığını söylersin.",
+}
+
 # İlk kişi moderatördür; diğerleri panelisttir.
 # 'yer': masadaki oturma sırası (soldan sağa). Moderatör ortada oturur.
 AJANLAR = [
@@ -42,7 +51,7 @@ AJANLAR = [
     },
     {
         "ad": "ATLAS",
-        "rol": "Teknoloji iyimseri",
+        "rol": "İyimser ajan",
         "renk": "#3B82F6",
         "yer": 0,
         "ses": "onyx",
@@ -54,7 +63,7 @@ AJANLAR = [
     },
     {
         "ad": "VEGA",
-        "rol": "Etik araştırmacısı",
+        "rol": "Etik ajanı",
         "renk": "#F43F5E",
         "yer": 1,
         "ses": "shimmer",
@@ -66,7 +75,7 @@ AJANLAR = [
     },
     {
         "ad": "ORION",
-        "rol": "Gerçekçi",
+        "rol": "Pragmatist ajan",
         "renk": "#FACC15",
         "yer": 3,
         "ses": "ash",
@@ -78,7 +87,7 @@ AJANLAR = [
     },
     {
         "ad": "LUNA",
-        "rol": "Genç kuşak",
+        "rol": "Yeni nesil model",
         "renk": "#22C55E",
         "yer": 4,
         "ses": "sage",
