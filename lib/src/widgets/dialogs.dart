@@ -57,9 +57,9 @@ Widget _reward(int coins) => coins <= 0
           border: Border.all(color: Palette.gold),
         ),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
-          const Icon(Icons.currency_lira, color: Palette.gold),
+          const GoldCoin(size: 24),
           const SizedBox(width: 6),
-          Text('+$coins TL', style: const TextStyle(color: Palette.gold, fontSize: 18, fontWeight: FontWeight.w900)),
+          Text('+$coins altın', style: const TextStyle(color: Palette.gold, fontSize: 18, fontWeight: FontWeight.w900)),
         ]),
       );
 
@@ -349,7 +349,7 @@ class _QuizBodyState extends State<_QuizBody> {
           const SizedBox(height: 14),
           _primary('Devam', () => Navigator.pop(context)),
         ] else
-          Text('Doğru cevap +$quizReward TL kazandırır.',
+          Text('Doğru cevap +$quizReward altın kazandırır.',
               style: _body.copyWith(color: Colors.white60, fontSize: 12)),
       ]),
       if (answered && _right(picked!)) const Positioned.fill(child: Confetti(pieces: 50)),

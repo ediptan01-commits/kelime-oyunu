@@ -79,7 +79,7 @@ class WheelPrize {
   final Color color;
   const WheelPrize({this.coins = 0, this.hints = 0, required this.weight, required this.color});
 
-  String get label => hints > 0 ? '$hints ipucu' : '$coins TL';
+  String get label => hints > 0 ? '$hints ipucu' : '$coins altın';
 }
 
 const wheelPrizes = [

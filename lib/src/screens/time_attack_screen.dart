@@ -258,7 +258,7 @@ class _TimeAttackScreenState extends State<TimeAttackScreen> {
             ),
             const SizedBox(height: 6),
             Text(
-              'Her kelime 1 TL · bugün kalan: ${timeAttackDailyCap - AppScope.of(context).progress.timeEarnedToday} TL',
+              'Her kelime 1 altın · bugün kalan: ${timeAttackDailyCap - AppScope.of(context).progress.timeEarnedToday} altın',
               style: const TextStyle(color: Colors.white60, fontSize: 12.5),
             ),
             const SizedBox(height: 16),
@@ -278,7 +278,7 @@ class _TimeAttackScreenState extends State<TimeAttackScreen> {
             if (reward > 0)
               Padding(
                 padding: const EdgeInsets.only(top: 6),
-                child: Text('+$reward TL',
+                child: Text('+$reward altın',
                     style: const TextStyle(color: Palette.gold, fontSize: 20, fontWeight: FontWeight.w900)),
               ),
             const SizedBox(height: 16),

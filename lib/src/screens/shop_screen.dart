@@ -4,7 +4,7 @@ import '../app_scope.dart';
 import '../board_theme.dart';
 import '../theme.dart';
 
-/// Board themes the player can buy with in-game TL.
+/// Board themes the player can buy with in-game gold.
 class ShopScreen extends StatelessWidget {
   const ShopScreen({super.key});
 
@@ -41,7 +41,7 @@ class ShopScreen extends StatelessWidget {
                   if (!owned && p.coins < t.price) {
                     scope.feedback.error();
                     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                      content: Text('${t.name} için ${t.price - p.coins} TL daha gerekiyor.'),
+                      content: Text('${t.name} için ${t.price - p.coins} altın daha gerekiyor.'),
                     ));
                     return;
                   }
@@ -130,7 +130,7 @@ class _ThemeCard extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(horizontal: 10),
                   ),
                   onPressed: onTap,
-                  child: Text(owned ? 'Kullan' : '${theme.price} TL',
+                  child: Text(owned ? 'Kullan' : '${theme.price} altın',
                       style: const TextStyle(fontWeight: FontWeight.w900)),
                 ),
             ]),

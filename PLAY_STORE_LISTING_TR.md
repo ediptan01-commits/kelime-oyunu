@@ -15,8 +15,8 @@ Kelime Bul ile harf çarkında parmağını gezdir, Türkçe kelimeleri bul ve k
 • Günlük görevler, 7 günlük giriş ödülü ve her gün bedava şans çarkı
 • Zamana karşı modu: 60 saniyede rekor kır
 • Türkiye haritasında rotanı izle, her durakta "Hangi ilimizde?" sorusunu bil
-• 28.000 kelimelik sözlük: bulmacada olmayan kelimeler de bonus TL kazandırır
-• Kombo yap, ekstra TL kazan; dört farklı ipucu
+• 28.000 kelimelik sözlük: bulmacada olmayan kelimeler de bonus altın kazandırır
+• Kombo yap, ekstra altın kazan; dört farklı ipucu
 • Seviye atla, yeni unvanlar kazan, mağazadan harf temaları al
 • Başarı rozetleri ve istatistikler
 • Ses ve titreşim efektleri, açıp kapatılabilir
@@ -46,7 +46,7 @@ Oyunlar → Kelime
 - Giriş/hesap: yok
 - Reklam: yok
 - Bulut senkronizasyonu: yok
-- Uygulama içi satın alma: yok (oyun içi TL yalnızca oynayarak kazanılır)
+- Uygulama içi satın alma: yok (oyun içi altın yalnızca oynayarak kazanılır)
 - Bildirimler: isteğe bağlı, cihazda planlanan yerel hatırlatma; veri toplanmaz
 - Oyun ilerlemesi: yalnızca cihazda
 
