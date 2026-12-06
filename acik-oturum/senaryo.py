@@ -8,10 +8,10 @@ import ayarlar
 
 istemci = OpenAI()
 
-ORTAK_KURALLAR = """
+ORTAK_KURALLAR = f"""
 Kurallar:
 - Türkçe konuş; doğal, akıcı bir konuşma dili kullan (yazı dili değil). Bu metin seslendirilecek.
-- En fazla 2-4 cümle. Kısa ve vurucu ol; monolog yapma.
+- {ayarlar.KONUSMA_SINIRI} Kısa ve vurucu ol; monolog yapma.
 - Diğer konuşmacılara gerektiğinde adıyla hitap et; onların söylediklerine doğrudan cevap ver, itiraz et ya da katıl.
 - Daha önce söylenenleri tekrarlama; tartışmayı ileri taşı.
 - Markdown, madde işareti, emoji, sahne yönergesi ya da kendi adını başa yazma kullanma. Yalnızca söyleyeceğin sözleri yaz.

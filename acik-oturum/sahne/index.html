@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Açık Oturum Sahnesi</title>
+<style>
+  html, body { margin: 0; background: #000; overflow: hidden; font-family: Inter, "Segoe UI", Arial, sans-serif; }
+  #sahne { position: fixed; inset: 0; }
+  .katman { position: fixed; left: 0; right: 0; text-align: center; color: #fff; pointer-events: none; }
+  #ust { top: 4.5%; }
+  .ust-satir { display: inline-flex; align-items: center; gap: calc(var(--u) * 1.6); font-weight: 700;
+               font-size: calc(var(--u) * 2.6); letter-spacing: .12em; }
+  .canli { display: inline-flex; align-items: center; gap: .45em; background: #e11d48; color: #fff;
+           padding: .3em .85em; border-radius: 999px; }
+  .canli i { width: .55em; height: .55em; border-radius: 50%; background: #fff; display: inline-block; }
+  .etiket { color: #67e8f9; }
+  #konu { margin: calc(var(--u) * 1.6) auto 0; max-width: 88%; font-weight: 800; font-size: calc(var(--u) * 5.2);
+          line-height: 1.15; text-shadow: 0 0 calc(var(--u) * 2.5) rgba(103, 232, 249, .55); }
+  #alt { bottom: 9%; }
+  #konusan { display: inline-block; font-weight: 800; letter-spacing: .14em; font-size: calc(var(--u) * 2.6);
+             padding: .35em 1em; border: 3px solid currentColor; border-radius: 999px; background: rgba(2, 6, 23, .75);
+             box-shadow: 0 0 calc(var(--u) * 2) currentColor; }
+  #yazi { margin: calc(var(--u) * 2) auto 0; max-width: 90%; font-weight: 800; font-size: calc(var(--u) * 6.2);
+          line-height: 1.22; text-shadow: 0 calc(var(--u) * .4) calc(var(--u) * 1.6) rgba(0, 0, 0, .95), 0 0 4px #000; }
+  #yazi span { transition: none; }
+  #yazi span.simdi { color: #fde047; }
+  #son { top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+         background: rgba(0, 0, 0, .78); opacity: 0; font-size: calc(var(--u) * 4); font-weight: 700; }
+  #son small { display: block; margin-top: calc(var(--u) * 2); font-size: calc(var(--u) * 2.6); font-weight: 500;
+               color: #94a3b8; max-width: 80%; }
+</style>
+<script type="importmap">
+  { "imports": { "three": "./node_modules/three/build/three.module.js",
+                 "three/addons/": "./node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<canvas id="sahne"></canvas>
+<div id="ust" class="katman">
+  <div class="ust-satir"><span class="canli"><i></i>CANLI</span><span class="etiket">AÇIK OTURUM</span></div>
+  <div id="konu"></div>
+</div>
+<div id="alt" class="katman"><div id="konusan"></div><div id="yazi"></div></div>
+<div id="son" class="katman"><div>İzlediğiniz için teşekkürler</div>
+  <small>Bu tartışmanın metni ve sesleri yapay zekâ ajanları tarafından üretilmiştir.</small></div>
+
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const Z = window.ZAMAN;
+const W = innerWidth, H = innerHeight, DIKEY = H > W;
+document.documentElement.style.setProperty('--u', `${Math.min(W, H) / 100}px`);
+document.getElementById('konu').textContent = Z.konu;
+await document.fonts.load('800 64px Inter');
+await document.fonts.load('600 64px Inter');
+
+// ---------- yardımcılar ----------
+const kumele = (x) => Math.min(1, Math.max(0, x));
+const yumusak = (a, b, x) => { const t = kumele((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const karistir = (a, b, k) => a + (b - a) * k;
+const buyuk = (s) => s.toLocaleUpperCase('tr-TR');
+
+function doku(w, h, ciz) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  ciz(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+function yuvarlakDortgen(x, a, b, w, h, r) {
+  x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r);
+  x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath();
+}
+const parlak = (renk, opak = 1) => new THREE.MeshBasicMaterial({ color: renk, transparent: true, opacity: opak,
+  blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+
+// ---------- sahne ----------
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('sahne'), antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#02040b');
+scene.fog = new THREE.FogExp2('#02040b', 0.045);
+const camera = new THREE.PerspectiveCamera(DIKEY ? 56 : 38, W / H, 0.1, 100);
+
+scene.add(new THREE.AmbientLight('#1e293b', 0.6));
+
+// zemin: koyu disk + kutupsal ızgara + çember çizgileri
+const zemin = new THREE.Mesh(new THREE.CircleGeometry(30, 96),
+  new THREE.MeshStandardMaterial({ color: '#03060f', roughness: 0.35, metalness: 0.7 }));
+zemin.rotation.x = -Math.PI / 2; scene.add(zemin);
+const izgara = new THREE.PolarGridHelper(16, 24, 12, 96, '#0e7490', '#0b3b4d');
+izgara.material.transparent = true; izgara.material.opacity = 0.28; izgara.position.y = 0.005; scene.add(izgara);
+
+// yuvarlak masa
+const MASA_R = DIKEY ? 2.2 : 3.0, MASA_Y = 0.82;
+const masa = new THREE.Mesh(new THREE.CylinderGeometry(MASA_R, MASA_R * 0.96, 0.09, 128),
+  new THREE.MeshStandardMaterial({ color: '#060b18', roughness: 0.38, metalness: 0.8 }));
+masa.position.y = MASA_Y; scene.add(masa);
+const ayak = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.8, MASA_Y, 48),
+  new THREE.MeshStandardMaterial({ color: '#04070f', roughness: 0.5, metalness: 0.8 }));
+ayak.position.y = MASA_Y / 2; scene.add(ayak);
+const masaHalkalari = [];
+for (const [r, op] of [[MASA_R, 0.4], [MASA_R * 0.78, 0.18], [MASA_R * 0.5, 0.14], [MASA_R * 0.22, 0.3]]) {
+  const h = new THREE.Mesh(new THREE.TorusGeometry(r, r === MASA_R ? 0.022 : 0.008, 8, 160), parlak('#22d3ee', op));
+  h.rotation.x = Math.PI / 2; h.position.y = MASA_Y + 0.05; scene.add(h); masaHalkalari.push(h);
+}
+// masanın ortasında konuşanın rengine bürünen hologram küre
+const kure = new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(0.34, 1)), parlak('#22d3ee', 0.45));
+kure.position.y = MASA_Y + 0.75; scene.add(kure);
+const kureIc = new THREE.Mesh(new THREE.SphereGeometry(0.14, 24, 16), parlak('#22d3ee', 0.2));
+kure.add(kureIc);
+const hüzme = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.5, 0.75, 32, 1, true), parlak('#22d3ee', 0.06));
+hüzme.position.y = MASA_Y + 0.4; scene.add(hüzme);
+
+// havada süzülen parçacıklar
+const PN = 500, pBas = new Float32Array(PN * 3), pHiz = new Float32Array(PN);
+let tohum = 7; const rnd = () => (tohum = (tohum * 16807) % 2147483647) / 2147483647;
+for (let i = 0; i < PN; i++) { pBas[i * 3] = (rnd() - .5) * 22; pBas[i * 3 + 1] = rnd() * 7; pBas[i * 3 + 2] = (rnd() - .5) * 18 - 2; pHiz[i] = 0.05 + rnd() * 0.15; }
+const pGeo = new THREE.BufferGeometry(); pGeo.setAttribute('position', new THREE.BufferAttribute(pBas.slice(), 3));
+const parcaciklar = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: '#67e8f9', size: 0.035, transparent: true,
+  opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false }));
+scene.add(parcaciklar);
+
+// ---------- ajanlar ----------
+const n = Z.ajanlar.length;
+const YAY = DIKEY ? 112 : 130;
+const ajanlar = Z.ajanlar.map((a, i) => {
+  const renk = new THREE.Color(a.renk);
+  const g = new THREE.Group();
+  const aci = THREE.MathUtils.degToRad(-YAY / 2 + YAY * i / (n - 1));
+  const R = MASA_R + 0.65;
+  g.position.set(Math.sin(aci) * R, 0, -Math.cos(aci) * R);
+  g.lookAt(0, 0, 0);
+  scene.add(g);
+  const mats = [];
+  const ekle = (m, temel) => { mats.push({ m, temel }); return m; };
+
+  // baş: tel kafes küre
+  const bas = new THREE.Group(); bas.position.set(0, 1.92, 0); g.add(bas);
+  const basGeo = new THREE.IcosahedronGeometry(0.3, 2); basGeo.scale(0.92, 1.12, 0.92);
+  bas.add(new THREE.LineSegments(new THREE.WireframeGeometry(basGeo), ekle(parlak(renk, 0.75), 0.75)));
+  const basIc = new THREE.Mesh(new THREE.SphereGeometry(0.29, 32, 24), ekle(parlak(renk, 0.18), 0.18)); basIc.scale.set(0.92, 1.12, 0.92); bas.add(basIc);
+  // yüz: iki göz + ağız çizgisi
+  for (const x of [-0.1, 0.1]) { const goz = new THREE.Mesh(new THREE.CircleGeometry(0.035, 16), ekle(parlak(renk, 1), 1)); goz.position.set(x, 0.05, 0.28); bas.add(goz); }
+  const agiz = new THREE.Mesh(new THREE.PlaneGeometry(0.14, 0.022), ekle(parlak(renk, 1), 1)); agiz.position.set(0, -0.12, 0.285); bas.add(agiz);
+
+  // omuzlar: kemer biçimli neon tüp + yarı saydam gövde
+  const nokta = [[-0.62, 0.9], [-0.58, 1.3], [-0.42, 1.52], [-0.16, 1.6], [0.16, 1.6], [0.42, 1.52], [0.58, 1.3], [0.62, 0.9]]
+    .map(([x, y]) => new THREE.Vector3(x, y, 0));
+  const egri = new THREE.CatmullRomCurve3(nokta);
+  g.add(new THREE.Mesh(new THREE.TubeGeometry(egri, 80, 0.022, 8), ekle(parlak(renk, 1), 1)));
+  const sekil = new THREE.Shape(egri.getPoints(60).map((p) => new THREE.Vector2(p.x, p.y)));
+  g.add(new THREE.Mesh(new THREE.ShapeGeometry(sekil), ekle(parlak(renk, 0.1), 0.1)));
+  const boyun = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.1, 0.16, 16, 1, true), ekle(parlak(renk, 0.35), 0.35)); boyun.position.y = 1.64; g.add(boyun);
+
+  // masadaki ışıklı isim plakası
+  const plaka = new THREE.Group(); plaka.position.set(0, MASA_Y + 0.13, 0.78); plaka.rotation.x = -0.35; g.add(plaka);
+  const plakaDoku = doku(1024, 200, (x, w, h) => {
+    x.fillStyle = 'rgba(2,6,23,.85)'; yuvarlakDortgen(x, 6, 6, w - 12, h - 12, 26); x.fill();
+    x.strokeStyle = a.renk; x.lineWidth = 8; x.stroke();
+    x.fillStyle = a.renk; x.font = '800 92px Inter'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.letterSpacing = '10px'; x.fillText(buyuk(a.rol), w / 2, h / 2 + 4);
+  });
+  plaka.add(new THREE.Mesh(new THREE.PlaneGeometry(1.25, 0.245), ekle(new THREE.MeshBasicMaterial({ map: plakaDoku, transparent: true, depthWrite: false }), 1)));
+  const serit = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 0.02), ekle(parlak(renk, 1), 1)); serit.position.y = -0.15; plaka.add(serit);
+
+  // zeminde halka
+  const halka = new THREE.Mesh(new THREE.RingGeometry(0.7, 0.76, 64), ekle(parlak(renk, 0.6), 0.6));
+  halka.rotation.x = -Math.PI / 2; halka.position.y = 0.01; g.add(halka);
+
+  // başın üstünde isim tabelası (kameraya döner)
+  const tabela = new THREE.Group(); tabela.position.set(0, 2.85, 0); g.add(tabela);
+  const tabelaDoku = doku(1024, 420, (x, w, h) => {
+    x.fillStyle = 'rgba(2,6,23,.78)'; yuvarlakDortgen(x, 8, 8, w - 16, h - 16, 34); x.fill();
+    x.strokeStyle = a.renk; x.lineWidth = 10; x.stroke();
+    x.fillStyle = a.renk; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.font = '800 150px Inter'; x.letterSpacing = '14px'; x.fillText(a.ad, w / 2, h * 0.38);
+    x.globalAlpha = 0.85; x.font = '600 66px Inter'; x.letterSpacing = '4px'; x.fillText(a.rol, w / 2, h * 0.72);
+    x.globalAlpha = 0.6; x.lineWidth = 5; x.beginPath();
+    for (let k = 0; k <= 60; k++) { const px = w * 0.3 + k * w * 0.4 / 60; const py = h * 0.88 + Math.sin(k * 0.6) * 10; k ? x.lineTo(px, py) : x.moveTo(px, py); }
+    x.stroke();
+  });
+  tabela.add(new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.49), ekle(new THREE.MeshBasicMaterial({ map: tabelaDoku, transparent: true, depthWrite: false }), 1)));
+
+  // konuşurken: ışık hüzmesi + ses halkaları + ışık
+  const isik = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.75, 3.2, 48, 1, true), parlak(renk, 0)); isik.position.y = 1.6; g.add(isik);
+  const dalgalar = [0, 1, 2].map(() => { const d = new THREE.Mesh(new THREE.RingGeometry(0.4, 0.42, 64), parlak(renk, 0)); bas.add(d); return d; });
+  const lamba = new THREE.PointLight(renk, 0, 6, 1.6); lamba.position.set(0, MASA_Y + 0.6, 1.2); g.add(lamba);
+
+  return { ...a, renk, g, bas, mats, tabela, isik, dalgalar, lamba, agiz };
+});
+
+// ---------- zaman çizelgesi ----------
+const bolumler = Z.bolumler;
+function etkinlik(ad, t, giris, cikis) {
+  let e = 0;
+  for (const b of bolumler) if (b.ajan === ad) e = Math.max(e, yumusak(b.bas - giris, b.bas, t) * (1 - yumusak(b.son, b.son + cikis, t)));
+  return e;
+}
+function genlik(t) {
+  const i = Math.floor(t * Z.fps); const g = Z.genlik;
+  return i >= 0 && i < g.length ? g[i] : 0;
+}
+
+// ---------- son işlem (bloom) ----------
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 1.15, 0.55, 0.12));
+composer.addPass(new OutputPass());
+
+// ---------- altyazı ----------
+const yazi = document.getElementById('yazi'), konusan = document.getElementById('konusan');
+const sonKatman = document.getElementById('son'), ust = document.getElementById('ust'), alt = document.getElementById('alt');
+let aktifParca = -1;
+function altyazi(t) {
+  const P = Z.parcalar;
+  let i = -1;
+  for (let k = 0; k < P.length; k++) if (t >= P[k].bas && t < P[k].son) { i = k; break; }
+  if (i !== aktifParca) {
+    aktifParca = i;
+    if (i < 0) { yazi.innerHTML = ''; konusan.style.opacity = 0; }
+    else {
+      const p = P[i], a = Z.ajanlar.find((x) => x.ad === p.ajan);
+      yazi.innerHTML = p.kelimeler.map((k) => `<span>${k.w}</span>`).join(' ');
+      konusan.textContent = `${a.ad} · ${buyuk(a.rol)}`; konusan.style.color = a.renk; konusan.style.opacity = 1;
+    }
+  }
+  if (i >= 0) {
+    const sp = yazi.children, ks = P[i].kelimeler;
+    for (let k = 0; k < ks.length; k++) sp[k].className = t >= ks[k].bas && t < (ks[k + 1]?.bas ?? P[i].son) ? 'simdi' : '';
+  }
+}
+
+// ---------- kare çiz ----------
+const merkez = new THREE.Vector3(0, 1.55, -MASA_R * 0.6);
+const odak = new THREE.Vector3(), kamPoz = new THREE.Vector3(), tmp = new THREE.Vector3();
+window.ciz = (t) => {
+  const amp = genlik(t);
+  // ajanlar
+  let kureRenk = new THREE.Color(0, 0, 0), toplam = 0;
+  odak.set(0, 0, 0); let kamToplam = 0;
+  for (const a of ajanlar) {
+    const e = etkinlik(a.ad, t, 0.3, 0.45);
+    const ke = etkinlik(a.ad, t, 1.1, 1.4);
+    const parlaklik = 0.28 + 0.72 * e + 0.35 * e * amp;
+    for (const { m, temel } of a.mats) m.opacity = temel * parlaklik;
+    const sal = Math.sin(t * 1.3 + a.g.position.x) * 0.012;
+    a.bas.position.y = 1.92 + sal + e * 0.05;
+    const s = 1 + e * (0.06 + amp * 0.08); a.bas.scale.setScalar(s);
+    a.bas.rotation.y = Math.sin(t * 0.7 + a.g.position.x * 2) * 0.12;
+    a.agiz.scale.y = 1 + e * amp * 4;
+    a.isik.material.opacity = 0.05 * e;
+    a.lamba.intensity = 1.6 * e;
+    a.dalgalar.forEach((d, k) => { const f = (t * 0.9 + k / 3) % 1; d.scale.setScalar(1 + f * 1.4); d.material.opacity = (1 - f) * 0.7 * e * (0.4 + amp); });
+    a.tabela.lookAt(camera.position);
+    a.tabela.scale.setScalar(1 + e * 0.1);
+    kureRenk.add(a.renk.clone().multiplyScalar(e)); toplam += e;
+    a.g.getWorldPosition(tmp); odak.addScaledVector(tmp, ke); kamToplam += ke;
+  }
+  const kr = toplam > 0.01 ? kureRenk.multiplyScalar(1 / toplam).lerp(new THREE.Color('#22d3ee'), 1 - kumele(toplam)) : new THREE.Color('#22d3ee');
+  kure.material.color.copy(kr); kureIc.material.color.copy(kr); hüzme.material.color.copy(kr);
+  kure.rotation.y = t * 0.35; kure.rotation.x = Math.sin(t * 0.2) * 0.3;
+  kure.scale.setScalar(1 + amp * 0.15); kureIc.material.opacity = 0.12 + amp * 0.25;
+  masaHalkalari.forEach((h, k) => { h.material.color.copy(new THREE.Color('#22d3ee').lerp(kr, 0.5)); h.rotation.z = t * (k % 2 ? -0.05 : 0.04); });
+
+  // parçacıklar
+  const pa = pGeo.attributes.position.array;
+  for (let i = 0; i < PN; i++) pa[i * 3 + 1] = (pBas[i * 3 + 1] + t * pHiz[i]) % 7;
+  pGeo.attributes.position.needsUpdate = true;
+
+  // kamera: geniş plan, konuşana doğru yavaşça kayar
+  const kamE = kumele(kamToplam);
+  if (kamToplam > 0.001) odak.multiplyScalar(1 / kamToplam);
+  const hedef = merkez.clone().lerp(odak.setY(1.9), (DIKEY ? 0.15 : 0.4) * kamE);
+  const acilis = 1 - yumusak(0, 4, t);
+  const uzak = (DIKEY ? 11.2 : 8.2) + acilis * 4 - kamE * 0.7;
+  const yukari = (DIKEY ? 3.4 : 3.0) + acilis * 1.5;
+  kamPoz.set(Math.sin(t * 0.09) * (DIKEY ? 0.5 : 1.1) + hedef.x * 0.3, yukari, uzak - MASA_R * 0.55 + hedef.z * 0.2);
+  camera.position.copy(kamPoz);
+  camera.lookAt(hedef.x, DIKEY ? hedef.y + 0.05 : hedef.y - 0.05, hedef.z);
+
+  // katmanlar
+  altyazi(t);
+  const sonE = yumusak(Z.sure - 3.2, Z.sure - 2.4, t);
+  sonKatman.style.opacity = sonE;
+  alt.style.opacity = 1 - sonE;
+  ust.style.opacity = yumusak(0.2, 1.2, t);
+  renderer.toneMappingExposure = 1 - yumusak(Z.sure - 0.8, Z.sure, t) + 0.0;
+  composer.render();
+};
+window.hazir = true;
+</script>
+</body>
+</html>
