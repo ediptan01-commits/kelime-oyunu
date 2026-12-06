@@ -83,6 +83,9 @@
   "fact": "Mimar Sinan'ın \"ustalık eserim\" dediği Edirne'deki cami 1575'te tamamlandı ve 2011'de UNESCO Dünya Mirası Listesi'ne alındı.",
   "wiki": [
    "Selimiye Mosque"
+  ],
+  "match": [
+   "selimiye"
   ]
  },
  {
@@ -105,6 +108,11 @@
   "fact": "Ayvacık'taki antik kentin tepesindeki Athena Tapınağı'ndan Ege Denizi ve Midilli Adası görülür. Filozof Aristoteles bir süre burada yaşadı.",
   "wiki": [
    "Assos"
+  ],
+  "match": [
+   "assos",
+   "athena",
+   "behramkale"
   ]
  },
  {
@@ -119,6 +127,16 @@
   "fact": "Antik dünyanın en büyük kentlerinden Efes, Selçuk yakınlarındadır. Dünyanın Yedi Harikası'ndan biri sayılan Artemis Tapınağı da buradaydı.",
   "wiki": [
    "Ephesus"
+  ],
+  "match": [
+   "theat",
+   "street",
+   "curetes",
+   "odeon",
+   "arcadian",
+   "overview",
+   "panorama",
+   "harbour"
   ]
  },
  {
@@ -126,6 +144,9 @@
   "fact": "Efes'teki kütüphane 2. yüzyılda Roma valisi Celsus'un anısına yapıldı. Binlerce parşömen rulosu barındırdığı düşünülür.",
   "wiki": [
    "Library of Celsus"
+  ],
+  "match": [
+   "celsus"
   ]
  },
  {
@@ -147,6 +168,10 @@
   "fact": "Denizli'deki bembeyaz travertenler, sıcak su kaynaklarından akan mineralli suyun binlerce yılda bıraktığı kireç tortularıyla oluştu.",
   "wiki": [
    "Pamukkale"
+  ],
+  "match": [
+   "pamukkale",
+   "travert"
   ]
  },
  {
@@ -175,6 +200,13 @@
   "fact": "15. yüzyılda St. Jean Şövalyeleri tarafından inşa edilen kale, bugün Bodrum Sualtı Arkeoloji Müzesi'ne ev sahipliği yapar.",
   "wiki": [
    "Bodrum Castle"
+  ],
+  "match": [
+   "castle",
+   "kalesi",
+   "st. peter",
+   "st._peter",
+   "saint peter"
   ]
  },
  {
@@ -182,6 +214,12 @@
   "fact": "Dalyan Çayı kıyısındaki antik kentin karşısında, kayalara oyulmuş görkemli Kral Mezarları bulunur.",
   "wiki": [
    "Kaunos"
+  ],
+  "match": [
+   "kaunos",
+   "caunus",
+   "dalyan",
+   "tomb"
   ]
  },
  {
@@ -189,6 +227,13 @@
   "fact": "Likya'nın başkenti olan Ksantos, yakınındaki Letoon ile birlikte 1988'de UNESCO Dünya Mirası Listesi'ne alındı.",
   "wiki": [
    "Xanthos"
+  ],
+  "match": [
+   "theat",
+   "xanthos",
+   "ksantos",
+   "tomb",
+   "harpy"
   ]
  },
  {
@@ -196,6 +241,9 @@
   "fact": "Likya Birliği'nin meclis binası Patara'dadır. Kentin yanındaki uzun kumsal, deniz kaplumbağalarının yuva yaptığı bir alandır.",
   "wiki": [
    "Patara"
+  ],
+  "match": [
+   "patara"
   ]
  },
  {
@@ -224,6 +272,10 @@
   "fact": "2. yüzyılda yapılan Aspendos Tiyatrosu, antik dünyanın en iyi korunmuş tiyatrolarından biridir ve bugün de etkinliklere ev sahipliği yapar.",
   "wiki": [
    "Aspendos"
+  ],
+  "match": [
+   "theat",
+   "aspendos"
   ]
  },
  {
@@ -245,6 +297,13 @@
   "fact": "Konya'daki müze, Mevlana Celaleddin Rumi'nin türbesidir. Yeşil kubbesi şehrin simgesi olmuştur.",
   "wiki": [
    "Mevlana Museum"
+  ],
+  "match": [
+   "museum",
+   "muzesi",
+   "müzesi",
+   "türbe",
+   "tomb"
   ]
  },
  {
@@ -266,6 +325,9 @@
   "fact": "Kayalara oyulmuş çok katlı yeraltı şehri, binlerce kişiyi hayvanlarıyla birlikte barındırabilecek büyüklüktedir.",
   "wiki": [
    "Derinkuyu underground city"
+  ],
+  "match": [
+   "derinkuyu"
   ]
  },
  {
@@ -312,6 +374,10 @@
   "fact": "Trabzon'da Karadağ'ın sarp kayalıklarına kurulan manastır, yaklaşık 1200 metre yükseklikte ormanlarla çevrilidir.",
   "wiki": [
    "Sumela Monastery"
+  ],
+  "match": [
+   "sumela",
+   "sümela"
   ]
  },
  {
@@ -356,6 +422,9 @@
   "fact": "Şanlıurfa'daki Harran, kerpiçten yapılmış konik kubbeli evleriyle bilinir ve dünyanın en eski yerleşim yerlerinden biridir.",
   "wiki": [
    "Harran"
+  ],
+  "match": [
+   "harran"
   ]
  },
  {

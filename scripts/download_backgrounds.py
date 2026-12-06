@@ -17,6 +17,7 @@ import re
 import sys
 import time
 import urllib.parse
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -27,17 +28,24 @@ OUT = ROOT / "assets" / "backgrounds"
 PLACES = json.loads((ROOT / "tools" / "places.json").read_text(encoding="utf8"))
 HEADERS = {"User-Agent": "KelimeBulAssetBuilder/1.2 (offline word game build script)"}
 SIZE = (900, 1200)
-BAD_NAME = re.compile(r"map|plan|karte|harita|locator|logo|flag|coat|seal|icon|diagram|drawing|engraving", re.I)
+BAD_NAME = re.compile(r"map|plan|karte|harita|locator|logo|flag|coat|seal|icon|diagram|drawing|engraving|"
+                      r"canon|cannon|mosaic|coin|statue|bust|inscription|sarcophag|portrait|painting", re.I)
+USED = set()  # never give two stops the same photo
 
 
 def get(url, binary=False):
     last = None
-    for attempt in range(5):
+    for attempt in range(8):
+        time.sleep(0.7)  # stay well under Wikimedia's request limits
         try:
             req = urllib.request.Request(url, headers=HEADERS)
             with urllib.request.urlopen(req, timeout=60) as res:
                 data = res.read()
             return data if binary else json.loads(data)
+        except urllib.error.HTTPError as exc:
+            last = exc
+            wait = int(exc.headers.get("Retry-After") or 0) if exc.code == 429 else 0
+            time.sleep(max(wait, 5 * (attempt + 1)))
         except Exception as exc:  # network hiccups: back off and retry
             last = exc
             time.sleep(3 * (attempt + 1))
@@ -85,32 +93,48 @@ def commons_file(name):
     }
 
 
+def usable(name, match):
+    lower = name.lower()
+    if not lower.endswith((".jpg", ".jpeg")) or BAD_NAME.search(name) or name in USED:
+        return False
+    return not match or any(m in lower for m in match)
+
+
 def wiki_candidates(title):
+    """Lead image first, then the other images of the English article."""
     data = api("en.wikipedia.org", action="query", titles=title, redirects=1,
-               prop="pageimages|images", piprop="name", imlimit=60)
+               prop="pageimages|images", piprop="name", imlimit=80)
     page = data["query"]["pages"][0]
     if page.get("missing"):
         return []
-    names = []
-    if page.get("pageimage"):
-        names.append(page["pageimage"].replace("_", " "))
-    for image in page.get("images", []):
-        names.append(image["title"].split(":", 1)[1])
-    seen, result = set(), []
-    for name in names:
-        if name in seen or not name.lower().endswith((".jpg", ".jpeg")) or BAD_NAME.search(name):
-            continue
-        seen.add(name)
-        result.append(name)
-    return result
+    names = [page["pageimage"].replace("_", " ")] if page.get("pageimage") else []
+    names += [image["title"].split(":", 1)[1] for image in page.get("images", [])]
+    return names
 
 
-def from_wikipedia(titles):
-    for title in titles:
-        for name in wiki_candidates(title)[:12]:
+def commons_search(query):
+    data = api("commons.wikimedia.org", action="query", list="search", srsearch=query,
+               srnamespace=6, srlimit=40)
+    return [hit["title"].split(":", 1)[1] for hit in data["query"]["search"]]
+
+
+def from_wikipedia(titles, match):
+    tried = set()
+    sources = [lambda t=t: wiki_candidates(t) for t in titles]
+    sources += [lambda t=t: commons_search(t + " Turkey") for t in titles]
+    for source in sources:
+        checked = 0
+        for name in source():
+            if name in tried or not usable(name, match):
+                continue
+            tried.add(name)
+            checked += 1
             found = commons_file(name)
             if found:
+                USED.add(name)
                 return found
+            if checked >= 15:
+                break
     return None
 
 
@@ -136,7 +160,7 @@ def main():
     credits, failed = [], []
     for i, place in enumerate(PLACES, 1):
         try:
-            source = from_unsplash(*place["unsplash"]) if "unsplash" in place else from_wikipedia(place["wiki"])
+            source = from_unsplash(*place["unsplash"]) if "unsplash" in place else from_wikipedia(place["wiki"], place.get("match"))
             if not source:
                 raise RuntimeError("no free-licensed JPEG photo found")
             blob = get(source.pop("url"), binary=True)
