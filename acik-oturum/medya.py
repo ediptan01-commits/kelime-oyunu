@@ -28,12 +28,15 @@ def seslendir(konusmalar, klasor: Path):
             print(f"  ses {i + 1}/{len(konusmalar)} ({ajan['ad']})", flush=True)
             ham = klasor / f"{i:03d}_ham.wav"
             for deneme in range(3):  # model nadiren boş ses döndürebiliyor
+                ek = {}
+                if ayarlar.SES_MODELI.startswith("gpt-"):  # tts-1 ses tarzı talimatı almaz
+                    ek["instructions"] = ajan["ses_tarzi"] + " Tempolu konuş, gereksiz duraklama yapma."
                 with istemci.audio.speech.with_streaming_response.create(
                     model=ayarlar.SES_MODELI,
                     voice=ajan["ses"],
                     input=satir["metin"],
-                    instructions=ajan["ses_tarzi"] + " Tempolu konuş, gereksiz duraklama yapma.",
                     response_format="wav",
+                    **ek,
                 ) as cevap:
                     cevap.stream_to_file(ham)
                 if sure(ham) > 0.4 * len(satir["metin"].split()) / 3:

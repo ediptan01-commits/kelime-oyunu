@@ -22,7 +22,7 @@ SES_HIZI = 1.0
 
 # OpenAI modelleri
 METIN_MODELI = "gpt-5.4-mini"
-SES_MODELI = "gpt-4o-mini-tts"
+SES_MODELI = "tts-1"  # en ucuz; daha doğal ama pahalı seçenek: "gpt-4o-mini-tts" (ses tarzı talimatlarını destekler)
 ZAMANLAMA_MODELI = "whisper-1"  # altyazıda kelime kelime vurgulama için
 
 # İlk kişi moderatördür; diğerleri panelisttir.
