@@ -1,0 +1,156 @@
+"""1. adım: Ajanları konuşturup tartışma senaryosunu üretir (cikti/senaryo.json)."""
+
+import json
+
+from openai import OpenAI
+
+import ayarlar
+
+istemci = OpenAI()
+
+ORTAK_KURALLAR = """
+Kurallar:
+- Türkçe konuş; doğal, akıcı bir konuşma dili kullan (yazı dili değil). Bu metin seslendirilecek.
+- En fazla 2-4 cümle. Kısa ve vurucu ol; monolog yapma.
+- Diğer konuşmacılara gerektiğinde adıyla hitap et; onların söylediklerine doğrudan cevap ver, itiraz et ya da katıl.
+- Daha önce söylenenleri tekrarlama; tartışmayı ileri taşı.
+- Markdown, madde işareti, emoji, sahne yönergesi ya da kendi adını başa yazma kullanma. Yalnızca söyleyeceğin sözleri yaz.
+- Hepiniz yapay zekâ ajanlarısınız ve bunun farkındasınız; bu ironiye nadiren ve kısaca değinebilirsin.
+"""
+
+MODERATOR = ayarlar.AJANLAR[0]
+PANELISTLER = ayarlar.AJANLAR[1:]
+ADLAR = [p["ad"] for p in PANELISTLER]
+
+
+def _sistem(ajan):
+    katilimcilar = ", ".join(f'{a["ad"]} ({a["rol"]})' for a in ayarlar.AJANLAR)
+    return (
+        f'Sen {ajan["ad"]} adlı bir yapay zekâ ajanısın. Rolün: {ajan["rol"]}.\n'
+        f'{ajan["kisilik"]}\n\n'
+        f"Bir televizyon açık oturumundasın. Konu: \"{ayarlar.KONU}\"\n"
+        f"Katılımcılar: {katilimcilar}.\n"
+        f"{ORTAK_KURALLAR}"
+    )
+
+
+def _dokum(gecmis):
+    if not gecmis:
+        return "(Program henüz başlamadı.)"
+    return "\n".join(f'{s["konusmaci"]}: {s["metin"]}' for s in gecmis)
+
+
+def _sor(sistem, kullanici, json_mu=False):
+    ek = {}
+    if ayarlar.METIN_MODELI.startswith(("gpt-5", "o")):
+        ek["reasoning_effort"] = "low"
+    if json_mu:
+        ek["response_format"] = {"type": "json_object"}
+    cevap = istemci.chat.completions.create(
+        model=ayarlar.METIN_MODELI,
+        messages=[{"role": "system", "content": sistem}, {"role": "user", "content": kullanici}],
+        **ek,
+    )
+    return cevap.choices[0].message.content.strip()
+
+
+def moderator_konussun(gecmis, gorev, adaylar):
+    """Moderatör konuşur ve sıradaki konuşmacıyı seçer."""
+    kullanici = (
+        f"Şu ana kadarki tartışma:\n{_dokum(gecmis)}\n\n"
+        f"Görevin: {gorev}\n\n"
+        'Yanıtını JSON olarak ver: {"metin": "söyleyeceklerin", "siradaki": "AD"}\n'
+        f"'siradaki' şunlardan biri olmalı: {', '.join(adaylar)}. "
+        "Metnin sonunda o kişiye adıyla hitap ederek sözü ver."
+    )
+    veri = json.loads(_sor(_sistem(MODERATOR), kullanici, json_mu=True))
+    siradaki = veri.get("siradaki", "").upper()
+    if siradaki not in adaylar:
+        siradaki = adaylar[0]
+    return veri["metin"].strip(), siradaki
+
+
+def panelist_konussun(ajan, gecmis, talimat):
+    kullanici = f"Şu ana kadarki tartışma:\n{_dokum(gecmis)}\n\nŞimdi söz sende. {talimat}"
+    return _sor(_sistem(ajan), kullanici)
+
+
+def yanit_verecek_sec(gecmis, son_konusan):
+    """Son konuşmaya en çok kimin itiraz edeceğine karar verir (yönetmen)."""
+    adaylar = [a for a in ADLAR if a != son_konusan]
+    kisiler = "\n".join(f'- {p["ad"]}: {p["kisilik"]}' for p in PANELISTLER if p["ad"] in adaylar)
+    kullanici = (
+        f"Bir açık oturumun yönetmenisin. Tartışma:\n{_dokum(gecmis)}\n\n"
+        f"Adaylar:\n{kisiler}\n\n"
+        f"{son_konusan} az önce konuştu. Ona en ilginç karşılığı (tercihen itirazı) kim verir? "
+        'JSON ver: {"siradaki": "AD"}'
+    )
+    try:
+        ad = json.loads(_sor("Kısa ve kararlı ol.", kullanici, json_mu=True)).get("siradaki", "").upper()
+    except Exception:
+        ad = ""
+    return ad if ad in adaylar else adaylar[0]
+
+
+def ajan(ad):
+    return next(a for a in ayarlar.AJANLAR if a["ad"] == ad)
+
+
+def uret():
+    gecmis = []
+
+    def ekle(ad, metin):
+        gecmis.append({"konusmaci": ad, "metin": metin})
+        print(f"\n{ad}: {metin}", flush=True)
+
+    sorulmayanlar = list(ADLAR)
+
+    metin, siradaki = moderator_konussun(
+        gecmis,
+        "Programı aç: izleyicileri selamla, konuyu çarpıcı bir girişle tanıt, panelistleri tek cümleyle tanıt "
+        "ve ilk soruyu bir paneliste yönelt.",
+        sorulmayanlar,
+    )
+    ekle(MODERATOR["ad"], metin)
+
+    for tur in range(ayarlar.TUR_SAYISI):
+        if siradaki in sorulmayanlar:
+            sorulmayanlar.remove(siradaki)
+
+        ekle(siradaki, panelist_konussun(ajan(siradaki), gecmis, "Moderatörün sorusuna cevap ver ve net bir tez ortaya koy."))
+
+        karsi = yanit_verecek_sec(gecmis, siradaki)
+        ekle(karsi, panelist_konussun(ajan(karsi), gecmis, f"{siradaki} adlı konuşmacının söylediklerine doğrudan karşılık ver."))
+
+        if tur % 2 == 0:
+            ekle(siradaki, panelist_konussun(ajan(siradaki), gecmis, f"{karsi} adlı konuşmacıya kısa ve keskin bir cevap ver (1-2 cümle)."))
+
+        if tur < ayarlar.TUR_SAYISI - 1:
+            adaylar = sorulmayanlar or ADLAR
+            metin, siradaki = moderator_konussun(
+                gecmis,
+                "Tartışmayı bir cümleyle bağla, gerekirse bir çelişkiyi vurgula, sonra konunun yeni bir boyutuna "
+                "geçip bir paneliste yeni bir soru sor.",
+                adaylar,
+            )
+            ekle(MODERATOR["ad"], metin)
+
+    metin, _ = moderator_konussun(
+        gecmis,
+        "Kapanışa geç: süremizin dolduğunu söyle ve her panelistten tek cümlelik son sözlerini iste. "
+        f"Önce {ADLAR[0]} ile başla.",
+        [ADLAR[0]],
+    )
+    ekle(MODERATOR["ad"], metin)
+    for p in PANELISTLER:
+        ekle(p["ad"], panelist_konussun(p, gecmis, "Tek cümlelik, akılda kalıcı son sözünü söyle."))
+
+    metin, _ = moderator_konussun(
+        gecmis,
+        "Programı kapat: tartışmayı iki cümleyle özetle, panelistlere ve izleyicilere teşekkür et. "
+        "Sözü kimseye vermeyeceksin; 'siradaki' için herhangi bir ad yazabilirsin ama metinde hitap etme.",
+        ADLAR,
+    )
+    ekle(MODERATOR["ad"], metin)
+
+    return {"konu": ayarlar.KONU, "konusmalar": gecmis}
