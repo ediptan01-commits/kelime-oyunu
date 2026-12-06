@@ -47,7 +47,7 @@ flutter run
 - Google Play için kalıcı anahtarla imzalı AAB: [imzalama adımları](PLAY_SIGNING_SETUP.md).
 
 ## Kaynaklar ve lisanslar
-- **Fotoğraflar:** 50 durağın listesi `tools/places.json` dosyasındadır. İstanbul'daki ilk 8 durağın fotoğrafları [Unsplash Lisansı](https://unsplash.com/license) ile, diğer 42 durağınki Wikimedia Commons'tan yalnızca serbest lisanslı (kamu malı, CC0, CC BY, CC BY-SA) fotoğraflar arasından kullanılır. Derleme sırasında `scripts/download_backgrounds.py` ile indirilir; her fotoğrafın yazarı, lisansı ve kaynağı `assets/backgrounds/credits.json` dosyasına yazılır ve uygulamada Ayarlar → Gizlilik ve kaynaklar ekranında gösterilir.
+- **Fotoğraflar:** 50 durağın listesi `tools/places.json` dosyasındadır. Tüm fotoğraflar Wikimedia Commons'tan yalnızca serbest lisanslı (kamu malı, CC0, CC BY, CC BY-SA) fotoğraflar arasından kullanılır. Derleme sırasında `scripts/download_backgrounds.py` ile indirilir; her fotoğrafın yazarı, lisansı ve kaynağı `assets/backgrounds/credits.json` dosyasına yazılır ve uygulamada Ayarlar → Gizlilik ve kaynaklar ekranında gösterilir.
 - **Sözlük:** Madde başlıkları [Vikisözlük](https://tr.wiktionary.org) kaynaklı [mertemin/turkish-word-list](https://github.com/mertemin/turkish-word-list) listesinden (CC BY-SA), kelime sıklıkları [hermitdave/FrequencyWords](https://github.com/hermitdave/FrequencyWords) (OpenSubtitles, CC BY-SA 4.0) verisinden türetilmiştir. Türetilmiş sözlük ve bulmacalar aynı lisansla paylaşılır.
 - **Ses efektleri:** `scripts/generate_sounds.py` ile özgün olarak üretilir.
 

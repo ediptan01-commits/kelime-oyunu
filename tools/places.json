@@ -2,41 +2,114 @@
  {
   "name": "Sultanahmet Camii",
   "fact": "1609–1616 yılları arasında Sedefkâr Mehmed Ağa tarafından yapıldı. İç mekânındaki mavi İznik çinileri nedeniyle dünyada \"Mavi Cami\" olarak da tanınır.",
-  "unsplash": [
-   "photo-1793904468830-7bdc0b8717d3",
-   "kxJXRI5i-vU"
+  "wiki": [
+   "Sultan Ahmed Mosque",
+   "Blue Mosque"
+  ],
+  "match": [
+   "sultan ahmed",
+   "sultanahmet",
+   "blue mosque",
+   "sultan_ahmed"
+  ],
+  "exclude": [
+   "interior",
+   "inside",
+   "içi",
+   "ceiling",
+   "dome from",
+   "mihrab",
+   "mosaic",
+   "room"
   ]
  },
  {
   "name": "Ayasofya",
   "fact": "537 yılında tamamlanan yapı, yaklaşık bin yıl boyunca dünyanın en büyük kapalı mekânlarından biri oldu. Dev kubbesi mimarlık tarihinin dönüm noktalarındandır.",
-  "unsplash": [
-   "photo-1777985329881-d2240f085bca",
-   "Tlq23akfSOc"
+  "wiki": [
+   "Hagia Sophia"
+  ],
+  "match": [
+   "hagia sophia",
+   "ayasofya",
+   "aya sofya",
+   "hagia_sophia",
+   "agia sofia"
+  ],
+  "exclude": [
+   "interior",
+   "inside",
+   "içi",
+   "ceiling",
+   "dome from",
+   "mihrab",
+   "mosaic",
+   "room"
   ]
  },
  {
   "name": "Topkapı Sarayı",
   "fact": "Fatih Sultan Mehmed'in yaptırdığı saray, yaklaşık 400 yıl boyunca Osmanlı padişahlarının yaşadığı ve devletin yönetildiği merkezdi.",
-  "unsplash": [
-   "photo-1794086977622-330a483146e8",
-   "yWu2CV5WlBc"
+  "wiki": [
+   "Topkapı Palace"
+  ],
+  "match": [
+   "topkap"
+  ],
+  "exclude": [
+   "interior",
+   "inside",
+   "içi",
+   "ceiling",
+   "dome from",
+   "mihrab",
+   "mosaic",
+   "room"
   ]
  },
  {
   "name": "Süleymaniye Camii",
   "fact": "Mimar Sinan'ın Kanuni Sultan Süleyman için 1550–1557 yıllarında inşa ettiği külliye, Haliç'e bakan tepesiyle İstanbul siluetinin simgelerindendir.",
-  "unsplash": [
-   "photo-1789111212624-075efc7e8dc2",
-   "B2lgGJ3l_rA"
+  "wiki": [
+   "Süleymaniye Mosque"
+  ],
+  "match": [
+   "süleymaniye",
+   "suleymaniye",
+   "süleymaniye"
+  ],
+  "exclude": [
+   "interior",
+   "inside",
+   "içi",
+   "ceiling",
+   "dome from",
+   "mihrab",
+   "mosaic",
+   "room"
   ]
  },
  {
   "name": "Galata Kulesi",
   "fact": "Cenevizliler tarafından 1348'de inşa edilen kule, yüzyıllar boyunca yangın gözetleme kulesi olarak kullanıldı ve bugün eşsiz bir şehir manzarası sunar.",
-  "unsplash": [
-   "photo-1793296600506-c7155e843e6e",
-   "knh6-CMHs5M"
+  "wiki": [
+   "Galata Tower"
+  ],
+  "match": [
+   "galata tower",
+   "galata kulesi",
+   "galata_tower",
+   "galata"
+  ],
+  "exclude": [
+   "interior",
+   "inside",
+   "içi",
+   "ceiling",
+   "dome from",
+   "mihrab",
+   "mosaic",
+   "room"
   ]
  },
  {
@@ -61,17 +134,48 @@
  {
   "name": "Kız Kulesi",
   "fact": "Üsküdar açıklarındaki küçük bir adacık üzerinde yükselen kule, tarih boyunca deniz feneri ve gözetleme kulesi olarak kullanıldı. Pek çok efsaneye konu olmuştur.",
-  "unsplash": [
-   "photo-1766826236680-dc2f5529bac5",
-   "oX244DoPdb4"
+  "wiki": [
+   "Maiden's Tower"
+  ],
+  "match": [
+   "maiden",
+   "kız kulesi",
+   "kiz kulesi",
+   "kızkulesi",
+   "kizkulesi",
+   "leander"
+  ],
+  "exclude": [
+   "interior",
+   "inside",
+   "içi",
+   "ceiling",
+   "dome from",
+   "mihrab",
+   "mosaic",
+   "room"
   ]
  },
  {
   "name": "Ortaköy Camii",
   "fact": "Sultan Abdülmecid'in yaptırdığı cami 1856'da tamamlandı. Boğaz kıyısındaki zarif barok çizgileriyle şehrin en çok fotoğraflanan yapılarındandır.",
-  "unsplash": [
-   "photo-1778083403279-9332011e1a7e",
-   "gXdZ87dK254"
+  "wiki": [
+   "Ortaköy Mosque"
+  ],
+  "match": [
+   "ortaköy",
+   "ortakoy",
+   "mecidiye"
+  ],
+  "exclude": [
+   "interior",
+   "inside",
+   "içi",
+   "ceiling",
+   "dome from",
+   "mihrab",
+   "mosaic",
+   "room"
   ]
  },
  {
