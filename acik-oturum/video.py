@@ -203,11 +203,12 @@ def _konusma_bolumu(resimler, sureler, ses, renk, dalga_x, toplam, cikti):
         girdiler += ["-loop", "1", "-framerate", str(FPS), "-t", f"{s:.3f}", "-i", str(r)]
     girdiler += ["-i", str(ses)]
     n = len(resimler)
-    zincir = "".join(f"[{i}:v]" for i in range(n)) + f"concat=n={n}:v=1:a=0[taban];"
-    zincir += (f"[{n}:a]aformat=sample_rates=48000:channel_layouts=stereo,asplit[a1][a2];"
-               f"[a1]apad=whole_dur={toplam:.3f}[ses];"
-               f"[a2]showwaves=s={KART_G}x70:mode=cline:rate={FPS}:scale=sqrt:colors=0x{renk.lstrip('#')}[dalga];"
-               f"[taban][dalga]overlay={dalga_x}:{DALGA_Y}:eof_action=pass,format=yuv420p[v]")
+    zincir = "".join(f"[{i}:v]" for i in range(n)) + f"concat=n={n}:v=1:a=0,format=rgba[taban];"
+    zincir += (f"[{n}:a]asplit[a1][a2];"
+               f"[a1]aformat=sample_rates=48000:channel_layouts=stereo,apad=whole_dur={toplam:.3f}[ses];"
+               f"[a2]aformat=channel_layouts=mono,showwaves=s={KART_G}x70:mode=cline:rate={FPS}:scale=sqrt:"
+               f"draw=full:colors=0x{renk.lstrip('#')},format=rgba[dalga];"
+               f"[taban][dalga]overlay={dalga_x}:{DALGA_Y}:eof_action=pass:format=rgb,format=yuv420p[v]")
     _ffmpeg([*girdiler, "-filter_complex", zincir, "-map", "[v]", "-map", "[ses]",
              "-t", f"{toplam:.3f}", *KODLAMA, str(cikti)])
 
