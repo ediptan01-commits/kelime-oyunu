@@ -260,9 +260,37 @@ def best_layout(words, rng, attempts=40):
 
 
 # ---------------------------------------------------------------- puzzles
+class Freshness:
+    """Keeps answers varied: words seen recently or often go to the back."""
+
+    def __init__(self, window=20):
+        self.uses: Counter = Counter()
+        self.recent: list[set[str]] = []
+        self.window = window
+
+    def key(self, word, pool):
+        recent = any(word in level for level in self.recent)
+        return (recent, self.uses[word] // 3, -min(pool[word], 20000) // 2000, word)
+
+    def record(self, words):
+        self.uses.update(words)
+        self.recent.append(set(words))
+        del self.recent[:-self.window]
+
+
+FRESH = Freshness()
+
+
 def choose_answers(root, candidates, pool, low, high, rng):
     """Pick the root plus the most common words, then lay them out."""
-    others = sorted((w for w in candidates if w != root), key=lambda w: (-pool[w], w))
+    others = sorted((w for w in candidates if w != root), key=lambda w: FRESH.key(w, pool))
+    # Few three-letter answers per puzzle: they are the ones that repeat most.
+    cap = 2 if len(root) <= 5 else 3
+    short = [w for w in others if len(w) == 3]
+    preferred = [w for w in others if len(w) > 3 or w in short[:cap]]
+    others = preferred + short[cap:]
+    # Fill up with extra short words only as far as the minimum needs.
+    high = max(low, min(high, len(preferred) + 1))
     for count in range(high, low - 1, -1):
         picked = [root] + others[: count - 1]
         if len(picked) < low:
@@ -286,6 +314,7 @@ def make_puzzle(root, pool_index, pool, dictionary_index, low, high, rng):
     if not chosen:
         return None
     answers, (slots, cols, rows) = chosen
+    FRESH.record(answers)
     letters = list(root)
     rng.shuffle(letters)
     bonus = sorted(sub_words(root, dictionary_index) - set(answers))
