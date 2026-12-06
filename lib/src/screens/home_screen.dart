@@ -708,7 +708,7 @@ void _credits(BuildContext context) {
           future: _loadPhotoCredits(),
           builder: (ctx, snap) => ListView(shrinkWrap: true, children: [
             const Text(
-              'Kelime Bul tamamen çevrimdışı çalışır. Üyelik, reklam veya analiz aracı yoktur. '
+              'Kelime Bul\'un bu sürümü internetsiz çalışır; üyelik, reklam veya analiz aracı içermez. '
               'İlerlemen, altınların ve ayarların yalnızca bu cihazda saklanır ve kimseye gönderilmez. Hatırlatma bildirimleri de cihazda oluşturulur. '
               'Uygulamayı kaldırmak bu kayıtları siler.\n\n'
               'Sözlük: Kelime listesi Vikisözlük (CC BY-SA) madde başlıklarından, kelime sıklıkları '
