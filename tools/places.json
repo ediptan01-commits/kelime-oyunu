@@ -76,6 +76,95 @@
   "wiki": [
    "Rumelihisarı",
    "Rumeli Hisarı"
+  ],
+  "match": [
+   "rumeli",
+   "hisar",
+   "fortress"
+  ]
+ },
+ {
+  "name": "Boğaziçi Köprüsü",
+  "fact": "1973'te açılan köprü, Avrupa ile Asya'yı bağlayan ilk köprüdür. 2016'dan bu yana resmî adı 15 Temmuz Şehitler Köprüsü'dür.",
+  "wiki": [
+   "Bosphorus Bridge"
+  ],
+  "match": [
+   "bosphorus bridge",
+   "bosporus bridge",
+   "bogazici",
+   "boğaziçi",
+   "15 july",
+   "15 temmuz"
+  ]
+ },
+ {
+  "name": "Fatih Sultan Mehmet Köprüsü",
+  "fact": "1988'de açılan köprü, Boğaz üzerindeki ikinci köprüdür ve Rumelihisarı yakınlarında Avrupa ile Asya'yı birbirine bağlar.",
+  "wiki": [
+   "Fatih Sultan Mehmet Bridge"
+  ],
+  "match": [
+   "fatih sultan mehmet",
+   "fsm"
+  ]
+ },
+ {
+  "name": "Yavuz Sultan Selim Köprüsü",
+  "fact": "2016'da açılan Boğaz'ın üçüncü köprüsü, otoyol ve demiryolunu bir arada taşıyacak şekilde tasarlanmış, dünyanın en geniş asma köprülerinden biridir.",
+  "wiki": [
+   "Yavuz Sultan Selim Bridge"
+  ],
+  "match": [
+   "yavuz",
+   "selim",
+   "third bosphorus",
+   "3rd bosphorus"
+  ]
+ },
+ {
+  "name": "Çamlıca Camii",
+  "fact": "Üsküdar'daki Çamlıca Tepesi'nde yükselen cami 2019'da ibadete açıldı ve Türkiye'nin en büyük camisidir.",
+  "wiki": [
+   "Çamlıca Mosque"
+  ],
+  "match": [
+   "çamlıca",
+   "camlica"
+  ]
+ },
+ {
+  "name": "Marmaray",
+  "fact": "2013'te açılan demiryolu hattı, Boğaz'ın altından geçen tüp tünelle Avrupa ve Asya yakalarını raylarla birleştirdi.",
+  "wiki": [
+   "Marmaray"
+  ],
+  "match": [
+   "marmaray"
+  ]
+ },
+ {
+  "name": "Avrasya Tüneli",
+  "fact": "2016'da açılan iki katlı karayolu tüneli, deniz tabanının altından geçerek Avrupa ve Asya yakaları arasındaki yolculuğu birkaç dakikaya indirir.",
+  "wiki": [
+   "Eurasia Tunnel"
+  ],
+  "match": [
+   "eurasia",
+   "avrasya"
+  ]
+ },
+ {
+  "name": "İstanbul Havalimanı",
+  "fact": "2018'de açılan havalimanı, dünyanın en büyük havalimanı terminallerinden birine sahiptir ve Türkiye'nin dünyaya açılan kapısıdır.",
+  "wiki": [
+   "Istanbul Airport"
+  ],
+  "match": [
+   "airport",
+   "havalimanı",
+   "havalimani",
+   "terminal"
   ]
  },
  {
@@ -89,6 +178,30 @@
   ]
  },
  {
+  "name": "1915 Çanakkale Köprüsü",
+  "fact": "2022'de açılan köprü, 2.023 metrelik orta açıklığıyla dünyanın en uzun açıklıklı asma köprüsüdür ve Çanakkale Boğazı'nı geçer.",
+  "wiki": [
+   "1915 Çanakkale Bridge"
+  ],
+  "match": [
+   "1915",
+   "çanakkale",
+   "canakkale",
+   "dardanelles"
+  ]
+ },
+ {
+  "name": "Osmangazi Köprüsü",
+  "fact": "İzmit Körfezi'ni geçen köprü 2016'da açıldı; 1.550 metrelik orta açıklığıyla dünyanın en uzun asma köprüleri arasındadır.",
+  "wiki": [
+   "Osman Gazi Bridge"
+  ],
+  "match": [
+   "osman",
+   "izmit"
+  ]
+ },
+ {
   "name": "Bursa Ulu Camii",
   "fact": "Yıldırım Bayezid döneminde 1399'da tamamlanan cami, 20 kubbesi ve duvarlarındaki görkemli hat yazılarıyla tanınır.",
   "wiki": [
@@ -97,199 +210,38 @@
   ]
  },
  {
-  "name": "Truva",
-  "fact": "Homeros'un İlyada destanına konu olan antik kent Çanakkale yakınlarındadır ve 1998'de UNESCO Dünya Mirası Listesi'ne alındı.",
+  "name": "Abant Gölü",
+  "fact": "Bolu'daki göl çam ve köknar ormanlarıyla çevrilidir; dört mevsim farklı renklere bürünen manzarasıyla ünlüdür.",
   "wiki": [
-   "Troy"
-  ]
- },
- {
-  "name": "Assos",
-  "fact": "Ayvacık'taki antik kentin tepesindeki Athena Tapınağı'ndan Ege Denizi ve Midilli Adası görülür. Filozof Aristoteles bir süre burada yaşadı.",
-  "wiki": [
-   "Assos"
+   "Lake Abant"
   ],
   "match": [
-   "assos",
-   "athena",
-   "behramkale"
+   "abant"
   ]
  },
  {
-  "name": "Bergama",
-  "fact": "Antik Pergamon, dik yamaçtaki tiyatrosu ve ünlü kütüphanesiyle bilinir. \"Parşömen\" kelimesi bu şehrin adından gelir. 2014'te UNESCO listesine girdi.",
+  "name": "Safranbolu",
+  "fact": "Karabük'teki ilçe, iyi korunmuş geleneksel Osmanlı konaklarıyla 1994'te UNESCO Dünya Mirası Listesi'ne alındı.",
   "wiki": [
-   "Pergamon"
+   "Safranbolu"
   ]
  },
  {
-  "name": "Efes",
-  "fact": "Antik dünyanın en büyük kentlerinden Efes, Selçuk yakınlarındadır. Dünyanın Yedi Harikası'ndan biri sayılan Artemis Tapınağı da buradaydı.",
+  "name": "Anıtkabir",
+  "fact": "Ankara'daki Anıtkabir, Türkiye Cumhuriyeti'nin kurucusu Mustafa Kemal Atatürk'ün anıt mezarıdır ve 1953'te tamamlandı.",
   "wiki": [
-   "Ephesus"
+   "Anıtkabir"
+  ]
+ },
+ {
+  "name": "Tuz Gölü",
+  "fact": "Türkiye'nin ikinci büyük gölüdür ve ülkenin tuz ihtiyacının büyük kısmını karşılar. Yazın kuruyarak bembeyaz bir tuz tabakasına dönüşür.",
+  "wiki": [
+   "Lake Tuz"
   ],
   "match": [
-   "theat",
-   "street",
-   "curetes",
-   "odeon",
-   "arcadian",
-   "overview",
-   "panorama",
-   "harbour"
-  ]
- },
- {
-  "name": "Celsus Kütüphanesi",
-  "fact": "Efes'teki kütüphane 2. yüzyılda Roma valisi Celsus'un anısına yapıldı. Binlerce parşömen rulosu barındırdığı düşünülür.",
-  "wiki": [
-   "Library of Celsus"
-  ],
-  "match": [
-   "celsus"
-  ]
- },
- {
-  "name": "Meryem Ana Evi",
-  "fact": "Efes yakınlarındaki Bülbül Dağı'nda bulunan ev, hem Hristiyanların hem de Müslümanların ziyaret ettiği bir hac yeridir.",
-  "wiki": [
-   "House of the Virgin Mary"
-  ]
- },
- {
-  "name": "Afrodisias",
-  "fact": "Aydın'daki antik kent, ünlü heykel okulu ve çok iyi korunmuş stadyumuyla bilinir; 2017'de UNESCO listesine alındı.",
-  "wiki": [
-   "Aphrodisias"
-  ]
- },
- {
-  "name": "Pamukkale",
-  "fact": "Denizli'deki bembeyaz travertenler, sıcak su kaynaklarından akan mineralli suyun binlerce yılda bıraktığı kireç tortularıyla oluştu.",
-  "wiki": [
-   "Pamukkale"
-  ],
-  "match": [
-   "pamukkale",
-   "travert"
-  ]
- },
- {
-  "name": "Hierapolis",
-  "fact": "Pamukkale travertenlerinin hemen üstündeki antik şifa kenti, büyük nekropolü ve antik havuzuyla tanınır. 1988'den beri UNESCO listesindedir.",
-  "wiki": [
-   "Hierapolis"
-  ]
- },
- {
-  "name": "Milet",
-  "fact": "Antik çağın önemli liman kentlerinden Milet, ilk filozoflardan sayılan Thales'in memleketidir. Büyük tiyatrosu hâlâ ayaktadır.",
-  "wiki": [
-   "Miletus"
-  ]
- },
- {
-  "name": "Didim Apollon Tapınağı",
-  "fact": "Didim'deki Apollon Tapınağı, antik dünyanın en büyük tapınaklarından biriydi ve ünlü bir kehanet merkeziydi.",
-  "wiki": [
-   "Didyma"
-  ]
- },
- {
-  "name": "Bodrum Kalesi",
-  "fact": "15. yüzyılda St. Jean Şövalyeleri tarafından inşa edilen kale, bugün Bodrum Sualtı Arkeoloji Müzesi'ne ev sahipliği yapar.",
-  "wiki": [
-   "Bodrum Castle"
-  ],
-  "match": [
-   "castle",
-   "kalesi",
-   "st. peter",
-   "st._peter",
-   "saint peter"
-  ]
- },
- {
-  "name": "Kaunos",
-  "fact": "Dalyan Çayı kıyısındaki antik kentin karşısında, kayalara oyulmuş görkemli Kral Mezarları bulunur.",
-  "wiki": [
-   "Kaunos"
-  ],
-  "match": [
-   "kaunos",
-   "caunus",
-   "dalyan",
-   "tomb"
-  ]
- },
- {
-  "name": "Ksantos",
-  "fact": "Likya'nın başkenti olan Ksantos, yakınındaki Letoon ile birlikte 1988'de UNESCO Dünya Mirası Listesi'ne alındı.",
-  "wiki": [
-   "Xanthos"
-  ],
-  "match": [
-   "theat",
-   "xanthos",
-   "ksantos",
-   "tomb",
-   "harpy"
-  ]
- },
- {
-  "name": "Patara",
-  "fact": "Likya Birliği'nin meclis binası Patara'dadır. Kentin yanındaki uzun kumsal, deniz kaplumbağalarının yuva yaptığı bir alandır.",
-  "wiki": [
-   "Patara"
-  ],
-  "match": [
-   "patara"
-  ]
- },
- {
-  "name": "Myra",
-  "fact": "Demre'deki antik kent, kayalara oyulmuş Likya mezarları ve büyük tiyatrosuyla bilinir. Noel Baba olarak tanınan Aziz Nikolaos burada piskoposluk yaptı.",
-  "wiki": [
-   "Myra"
-  ]
- },
- {
-  "name": "Termessos",
-  "fact": "Antalya yakınlarında, Güllük Dağı'nın yamaçlarında 1000 metreden yüksekte kurulan kent, Büyük İskender'in ele geçiremediği yer olarak anılır.",
-  "wiki": [
-   "Termessos"
-  ]
- },
- {
-  "name": "Perge",
-  "fact": "Antalya'daki antik kent, sütunlu caddeleri ve görkemli kent kapısıyla Pamfilya bölgesinin en önemli kentlerinden biriydi.",
-  "wiki": [
-   "Perge"
-  ]
- },
- {
-  "name": "Aspendos",
-  "fact": "2. yüzyılda yapılan Aspendos Tiyatrosu, antik dünyanın en iyi korunmuş tiyatrolarından biridir ve bugün de etkinliklere ev sahipliği yapar.",
-  "wiki": [
-   "Aspendos"
-  ],
-  "match": [
-   "theat",
-   "aspendos"
-  ]
- },
- {
-  "name": "Alanya Kalesi",
-  "fact": "Selçuklu Sultanı I. Alaeddin Keykubad döneminde 13. yüzyılda genişletilen kale, denize uzanan bir yarımadada yükselir. Kızıl Kule de bu döneme aittir.",
-  "wiki": [
-   "Alanya Castle"
-  ]
- },
- {
-  "name": "Sagalassos",
-  "fact": "Burdur'da yaklaşık 1500 metre yükseklikteki antik kent, yeniden ayağa kaldırılan Antoninler Çeşmesi ile ünlüdür.",
-  "wiki": [
-   "Sagalassos"
+   "tuz",
+   "salt lake"
   ]
  },
  {
@@ -307,13 +259,6 @@
   ]
  },
  {
-  "name": "Çatalhöyük",
-  "fact": "Konya'daki yaklaşık 9.000 yıllık Neolitik yerleşim, bilinen en eski kentsel yerleşimlerden biridir ve 2012'de UNESCO listesine girdi.",
-  "wiki": [
-   "Çatalhöyük"
-  ]
- },
- {
   "name": "Kapadokya",
   "fact": "Volkanik tüflerin rüzgâr ve yağmurla aşınmasıyla oluşan peribacaları, Göreme Milli Parkı ile birlikte 1985'te UNESCO listesine alındı.",
   "wiki": [
@@ -321,43 +266,116 @@
   ]
  },
  {
-  "name": "Derinkuyu Yeraltı Şehri",
-  "fact": "Kayalara oyulmuş çok katlı yeraltı şehri, binlerce kişiyi hayvanlarıyla birlikte barındırabilecek büyüklüktedir.",
+  "name": "Erciyes Dağı",
+  "fact": "Kayseri'deki yaklaşık 3.900 metrelik sönmüş volkan, Türkiye'nin önemli kayak merkezlerinden birine ev sahipliği yapar.",
   "wiki": [
-   "Derinkuyu underground city"
+   "Mount Erciyes"
   ],
   "match": [
-   "derinkuyu"
+   "erciyes"
   ]
  },
  {
-  "name": "Göreme Açık Hava Müzesi",
-  "fact": "Kayalara oyulmuş kiliselerdeki renkli freskler, Bizans dönemi sanatının en güzel örneklerindendir.",
+  "name": "Meryem Ana Evi",
+  "fact": "Efes yakınlarındaki Bülbül Dağı'nda bulunan ev, hem Hristiyanların hem de Müslümanların ziyaret ettiği bir hac yeridir.",
   "wiki": [
-   "Göreme Open Air Museum",
-   "Göreme Open-Air Museum",
-   "Göreme"
+   "House of the Virgin Mary"
+  ],
+  "match": [
+   "virgin",
+   "meryem",
+   "mary"
   ]
  },
  {
-  "name": "Hattuşa",
-  "fact": "Çorum'daki Hattuşa, Hitit İmparatorluğu'nun başkentiydi. Aslanlı Kapı'sıyla ünlü kent 1986'da UNESCO listesine girdi.",
+  "name": "Pamukkale",
+  "fact": "Denizli'deki bembeyaz travertenler, sıcak su kaynaklarından akan mineralli suyun binlerce yılda bıraktığı kireç tortularıyla oluştu.",
   "wiki": [
-   "Hattusa"
+   "Pamukkale"
+  ],
+  "match": [
+   "pamukkale",
+   "travert"
   ]
  },
  {
-  "name": "Anıtkabir",
-  "fact": "Ankara'daki Anıtkabir, Türkiye Cumhuriyeti'nin kurucusu Mustafa Kemal Atatürk'ün anıt mezarıdır ve 1953'te tamamlandı.",
+  "name": "Salda Gölü",
+  "fact": "Burdur'daki gölün bembeyaz kıyıları ve turkuaz suyu, NASA'nın Mars'taki Jezero kraterini anlamak için incelediği yerlerden biri olmasını sağladı.",
   "wiki": [
-   "Anıtkabir"
+   "Lake Salda"
+  ],
+  "match": [
+   "salda"
   ]
  },
  {
-  "name": "Safranbolu",
-  "fact": "Karabük'teki ilçe, iyi korunmuş geleneksel Osmanlı konaklarıyla 1994'te UNESCO Dünya Mirası Listesi'ne alındı.",
+  "name": "Bodrum Kalesi",
+  "fact": "15. yüzyılda St. Jean Şövalyeleri tarafından inşa edilen kale, bugün Bodrum Sualtı Arkeoloji Müzesi'ne ev sahipliği yapar.",
   "wiki": [
-   "Safranbolu"
+   "Bodrum Castle"
+  ],
+  "match": [
+   "castle",
+   "kalesi",
+   "st. peter",
+   "st._peter",
+   "saint peter"
+  ]
+ },
+ {
+  "name": "Ölüdeniz",
+  "fact": "Fethiye'deki turkuaz lagün, Babadağ'dan yapılan yamaç paraşütü uçuşlarıyla dünyaca ünlüdür.",
+  "wiki": [
+   "Ölüdeniz"
+  ],
+  "match": [
+   "ölüdeniz",
+   "oludeniz",
+   "olu deniz",
+   "ölü deniz",
+   "blue lagoon"
+  ]
+ },
+ {
+  "name": "Saklıkent Kanyonu",
+  "fact": "Fethiye ile Kaş arasındaki kanyon yaklaşık 18 km uzunluğundadır ve yer yer 300 metre derinliğe ulaşır. Yazın bile buz gibi sularında yürünür.",
+  "wiki": [
+   "Saklıkent Gorge"
+  ],
+  "match": [
+   "saklıkent",
+   "saklikent"
+  ]
+ },
+ {
+  "name": "Kaputaş Plajı",
+  "fact": "Kaş ile Kalkan arasında, iki yamacın arasına sıkışmış turkuaz sulu küçük koya yoldan merdivenlerle inilir.",
+  "wiki": [
+   "Kaputaş Beach"
+  ],
+  "match": [
+   "kaputaş",
+   "kaputas"
+  ]
+ },
+ {
+  "name": "Köprülü Kanyon",
+  "fact": "Antalya'daki milli parkta Köprüçay'ın oyduğu kanyon rafting tutkunlarının gözdesidir; adını Roma döneminden kalma Oluk Köprüsü'nden alır.",
+  "wiki": [
+   "Köprülü Canyon"
+  ],
+  "match": [
+   "köprülü",
+   "koprulu",
+   "köprüçay",
+   "kopru"
+  ]
+ },
+ {
+  "name": "Alanya Kalesi",
+  "fact": "Selçuklu Sultanı I. Alaeddin Keykubad döneminde 13. yüzyılda genişletilen kale, denize uzanan bir yarımadada yükselir. Kızıl Kule de bu döneme aittir.",
+  "wiki": [
+   "Alanya Castle"
   ]
  },
  {
@@ -370,14 +388,83 @@
   ]
  },
  {
-  "name": "Sümela Manastırı",
-  "fact": "Trabzon'da Karadağ'ın sarp kayalıklarına kurulan manastır, yaklaşık 1200 metre yükseklikte ormanlarla çevrilidir.",
+  "name": "Keban Barajı",
+  "fact": "Fırat Nehri üzerinde 1974'te tamamlanan baraj, Türkiye'nin ilk büyük hidroelektrik santrallerindendir.",
   "wiki": [
-   "Sumela Monastery"
+   "Keban Dam"
   ],
   "match": [
-   "sumela",
-   "sümela"
+   "keban"
+  ]
+ },
+ {
+  "name": "Atatürk Barajı",
+  "fact": "Fırat Nehri üzerindeki baraj, Güneydoğu Anadolu Projesi'nin (GAP) kalbidir ve Türkiye'nin en büyük barajıdır.",
+  "wiki": [
+   "Atatürk Dam"
+  ],
+  "match": [
+   "atatürk dam",
+   "ataturk dam",
+   "atatürk baraj",
+   "ataturk baraj",
+   "atatürk-staudamm",
+   "atatürk staudamm"
+  ]
+ },
+ {
+  "name": "Ilısu Barajı",
+  "fact": "Dicle Nehri üzerindeki baraj 2020'de elektrik üretmeye başladı ve Türkiye'nin en büyük barajlarındandır.",
+  "wiki": [
+   "Ilısu Dam"
+  ],
+  "match": [
+   "ilisu",
+   "ılısu",
+   "ilısu"
+  ]
+ },
+ {
+  "name": "Akdamar Adası",
+  "fact": "Van Gölü'ndeki adada 10. yüzyıldan kalma Surp Haç (Kutsal Haç) Kilisesi bulunur; dış duvarları kabartmalarla süslüdür.",
+  "wiki": [
+   "Cathedral of the Holy Cross, Aghtamar",
+   "Akdamar Island"
+  ],
+  "match": [
+   "akdamar",
+   "aghtamar",
+   "holy cross",
+   "santa croce"
+  ]
+ },
+ {
+  "name": "Van Gölü",
+  "fact": "Türkiye'nin en büyük gölüdür. Sodalı suyunda inci kefali gibi yalnızca az sayıda canlı yaşayabilir.",
+  "wiki": [
+   "Lake Van"
+  ],
+  "match": [
+   "van"
+  ]
+ },
+ {
+  "name": "İshak Paşa Sarayı",
+  "fact": "Ağrı'nın Doğubayazıt ilçesindeki saray 18. yüzyılda tamamlandı ve Ağrı Dağı'na bakan bir yamaçta yer alır.",
+  "wiki": [
+   "Ishak Pasha Palace"
+  ]
+ },
+ {
+  "name": "Ağrı Dağı",
+  "fact": "5.137 metreyle Türkiye'nin en yüksek dağıdır; zirvesi yıl boyu karla kaplıdır.",
+  "wiki": [
+   "Mount Ararat"
+  ],
+  "match": [
+   "ararat",
+   "ağrı",
+   "agri"
   ]
  },
  {
@@ -389,49 +476,46 @@
   ]
  },
  {
-  "name": "Ani Harabeleri",
-  "fact": "Kars'taki ortaçağ kenti \"bin bir kilise şehri\" olarak anılır ve 2016'da UNESCO Dünya Mirası Listesi'ne alındı.",
+  "name": "Deriner Barajı",
+  "fact": "Artvin'de Çoruh Nehri üzerindeki çift eğrilikli kemer baraj, yaklaşık 250 metre yüksekliğiyle Türkiye'nin en yüksek barajıdır.",
   "wiki": [
-   "Ani"
-  ]
- },
- {
-  "name": "İshak Paşa Sarayı",
-  "fact": "Ağrı'nın Doğubayazıt ilçesindeki saray 18. yüzyılda tamamlandı ve Ağrı Dağı'na bakan bir yamaçta yer alır.",
-  "wiki": [
-   "Ishak Pasha Palace"
-  ]
- },
- {
-  "name": "Akdamar Adası",
-  "fact": "Van Gölü'ndeki adada 10. yüzyıldan kalma Surp Haç (Kutsal Haç) Kilisesi bulunur; dış duvarları kabartmalarla süslüdür.",
-  "wiki": [
-   "Cathedral of the Holy Cross, Aghtamar",
-   "Akdamar Island"
-  ]
- },
- {
-  "name": "Nemrut Dağı",
-  "fact": "Kommagene Kralı I. Antiokhos'un yaptırdığı dev heykeller 2.134 metredeki zirvede bulunur. 1987'de UNESCO listesine alındı.",
-  "wiki": [
-   "Mount Nemrut"
-  ]
- },
- {
-  "name": "Harran",
-  "fact": "Şanlıurfa'daki Harran, kerpiçten yapılmış konik kubbeli evleriyle bilinir ve dünyanın en eski yerleşim yerlerinden biridir.",
-  "wiki": [
-   "Harran"
+   "Deriner Dam"
   ],
   "match": [
-   "harran"
+   "deriner"
   ]
  },
  {
-  "name": "Göbekli Tepe",
-  "fact": "Yaklaşık 11.000 yıl önce dikilen T biçimli taşlarıyla bilinen en eski anıtsal yapılardandır; 2018'de UNESCO listesine alındı.",
+  "name": "Ayder Yaylası",
+  "fact": "Rize'nin Çamlıhemşin ilçesinde, Kaçkar Dağları'nın eteklerindeki yayla şelaleleri ve kaplıcasıyla bilinir.",
   "wiki": [
-   "Göbekli Tepe"
+   "Ayder"
+  ],
+  "match": [
+   "ayder"
+  ]
+ },
+ {
+  "name": "Uzungöl",
+  "fact": "Trabzon'un Çaykara ilçesinde, yeşil dağlarla çevrili göl; dere yatağının heyelanla kapanmasıyla oluştuğu düşünülür.",
+  "wiki": [
+   "Uzungöl"
+  ],
+  "match": [
+   "uzungöl",
+   "uzungol",
+   "uzun göl"
+  ]
+ },
+ {
+  "name": "Sümela Manastırı",
+  "fact": "Trabzon'da Karadağ'ın sarp kayalıklarına kurulan manastır, yaklaşık 1200 metre yükseklikte ormanlarla çevrilidir.",
+  "wiki": [
+   "Sumela Monastery"
+  ],
+  "match": [
+   "sumela",
+   "sümela"
   ]
  }
 ]

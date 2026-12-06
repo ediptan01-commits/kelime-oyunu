@@ -4,13 +4,13 @@
 Kelime Bul
 
 ## Kısa açıklama
-Harfleri birleştir, kelimeleri bul, Türkiye'nin tarihi yerlerini gez!
+Harfleri birleştir, kelimeleri bul, Türkiye'yi baştan sona gez!
 
 ## Uzun açıklama
-Kelime Bul ile harf çarkında parmağını gezdir, Türkçe kelimeleri bul ve kesişen bulmacaları tamamla. Her durak seni Türkiye'nin bir tarihi yerine götürür: Ayasofya'dan Efes'e, Kapadokya'dan Nemrut Dağı'na!
+Kelime Bul ile harf çarkında parmağını gezdir, Türkçe kelimeleri bul ve kesişen bulmacaları tamamla. Her durak seni Türkiye'nin bir güzelliğine götürür: Ayasofya'dan 1915 Çanakkale Köprüsü'ne, Kapadokya'dan Uzungöl'e!
 
 • 800 bölüm: kolaydan zora, 4 harften 7 harfe
-• Türkiye'nin 50 tarihi yeri ve her durakta kazanılan fotoğraflı kartpostal
+• 50 durak: tarihi yapılar, dev köprü ve barajlar, eşsiz doğal güzellikler; her durakta fotoğraflı kartpostal
 • Her gün yeni günlük bulmaca, seri ödülleri ve paylaşılabilir sonuç
 • 28.000 kelimelik sözlük: bulmacada olmayan kelimeler de bonus altın kazandırır
 • İki tür ipucu ve karıştırma; ipucusuz bitir, 3 yıldız kazan
@@ -22,7 +22,7 @@ Kelime Bul ile harf çarkında parmağını gezdir, Türkçe kelimeleri bul ve k
 Oyunlar → Kelime
 
 ## Sürüm notları (1.3.0)
-• 18 bölüm yerine 800 bölüm ve Türkiye'nin 50 tarihi yeri
+• 18 bölüm yerine 800 bölüm ve Türkiye'den 50 durak
 • Günlük bulmaca ve seri ödülleri
 • Bonus kelimeler ve bonus kavanozu
 • Yıldızlar, kartpostal albümü ve başarı rozetleri

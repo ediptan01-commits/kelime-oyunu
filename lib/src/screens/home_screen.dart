@@ -444,7 +444,7 @@ void _howToPlay(BuildContext context) {
           '• Bulmacada olmayan ama sözlükte bulunan kelimeler bonus sayılır ve altın kazandırır. '
           '${Economy.bonusJarSize} bonus kelimede kavanoz dolar.\n\n'
           '• 💡 ilk boş harfi açar, 🎯 seçtiğin kutuyu açar.\n\n'
-          '• Türkiye\'nin 50 tarihi yerinde 16\'şar bölüm var; bir durağı bitirince o yerin kartpostalını kazanırsın. Her gün yeni bir günlük bulmaca açılır; '
+          '• Türkiye\'nin 50 güzel durağında 16\'şar bölüm var; bir durağı bitirince o yerin kartpostalını kazanırsın. Her gün yeni bir günlük bulmaca açılır; '
           'üst üste çözdüğün her gün serini ve ödülünü büyütür.',
         ),
       ),
