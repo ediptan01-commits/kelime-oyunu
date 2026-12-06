@@ -5,8 +5,8 @@ Yeni bir bölüm için genelde yalnızca KONU'yu değiştirmek yeterlidir.
 
 KONU = "Yapay zekâ öğretmenlerin yerini alacak mı?"
 
-# Tartışma uzunluğu: moderatörün soru sorduğu tur sayısı. 3 tur ≈ 2,5 dakika.
-TUR_SAYISI = 3
+# Tartışma uzunluğu: moderatörün soru sorduğu tur sayısı. 2 tur ≈ 2,5 dakika.
+TUR_SAYISI = 2
 
 # Her konuşmanın uzunluk sınırı (videonun süresini belirler).
 KONUSMA_SINIRI = "En fazla 2 kısa cümle kur; toplamda 30 kelimeyi asla geçme."
@@ -14,6 +14,11 @@ KONUSMA_SINIRI = "En fazla 2 kısa cümle kur; toplamda 30 kelimeyi asla geçme.
 # Video biçimi: dikey (Reels/TikTok/Shorts) için 1080x1920, yatay için 1920x1080.
 GENISLIK, YUKSEKLIK = 1080, 1920
 FPS = 30
+# 3D sahnenin iç çözünürlük oranı (yazılar her zaman tam çözünürlükte). Düşürmek çizimi hızlandırır.
+SAHNE_OLCEGI = 0.75
+
+# Seslerin hızlandırma oranı (1.0 = olduğu gibi).
+SES_HIZI = 1.06
 
 # OpenAI modelleri
 METIN_MODELI = "gpt-5.4-mini"

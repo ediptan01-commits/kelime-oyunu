@@ -78,7 +78,7 @@ const parlak = (renk, opak = 1) => new THREE.MeshBasicMaterial({ color: renk, tr
 
 // ---------- sahne ----------
 const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('sahne'), antialias: true, preserveDrawingBuffer: true });
-renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.setPixelRatio(Z.olcek || 1); renderer.setSize(W, H);
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
 const scene = new THREE.Scene();
 scene.background = new THREE.Color('#02040b');
@@ -207,6 +207,7 @@ function genlik(t) {
 
 // ---------- son işlem (bloom) ----------
 const composer = new EffectComposer(renderer);
+composer.setPixelRatio(Z.olcek || 1);
 composer.addPass(new RenderPass(scene, camera));
 composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 1.15, 0.55, 0.12));
 composer.addPass(new OutputPass());

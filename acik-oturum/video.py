@@ -14,9 +14,9 @@ from openai import OpenAI
 import ayarlar
 
 SAHNE = Path(__file__).parent / "sahne"
-GIRIS = 1.6  # ilk konuşmadan önce kamera açılışı (sn)
+GIRIS = 1.3  # ilk konuşmadan önce kamera açılışı (sn)
 DURAKLAMA = 0.35  # konuşmalar arası sessizlik (sn)
-CIKIS = 3.6  # kapanış yazısı ve kararma (sn)
+CIKIS = 3.2  # kapanış yazısı ve kararma (sn)
 PARCA_SINIRI = 44  # bir altyazı karesindeki en fazla harf
 
 
@@ -131,7 +131,7 @@ def zaman_cizelgesi(senaryo, klasor: Path):
                      key=lambda a: a["yer"])
     zaman = {
         "konu": senaryo["konu"], "fps": ayarlar.FPS, "sure": sure,
-        "genislik": ayarlar.GENISLIK, "yukseklik": ayarlar.YUKSEKLIK,
+        "genislik": ayarlar.GENISLIK, "yukseklik": ayarlar.YUKSEKLIK, "olcek": ayarlar.SAHNE_OLCEGI,
         "ajanlar": ajanlar, "bolumler": bolumler, "parcalar": parcalar,
         "genlik": genlik_zarfi(ses, ayarlar.FPS),
     }
@@ -144,7 +144,7 @@ def olustur(senaryo, klasor: Path, cikti: Path, paralel=None):
         subprocess.run(["npm", "install", "--silent"], cwd=SAHNE, check=True)
     zaman = zaman_cizelgesi(senaryo, klasor)
     print(f"  süre: {int(zaman['sure'] // 60)} dk {int(zaman['sure'] % 60)} sn", flush=True)
-    n = paralel or max(1, min(4, (os.cpu_count() or 2) - 1))
+    n = paralel or max(1, min(2, (os.cpu_count() or 2) // 2))  # yazılım WebGL'de 2 işlem en verimlisi
     goruntuler = [klasor / f"goruntu_{i}.mp4" for i in range(n)]
 
     def kaydet(i):

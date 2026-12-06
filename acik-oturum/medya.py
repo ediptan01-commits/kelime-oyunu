@@ -26,13 +26,23 @@ def seslendir(konusmalar, klasor: Path):
         if not dosya.exists():
             ajan = ajanlar[satir["konusmaci"]]
             print(f"  ses {i + 1}/{len(konusmalar)} ({ajan['ad']})", flush=True)
-            with istemci.audio.speech.with_streaming_response.create(
-                model=ayarlar.SES_MODELI,
-                voice=ajan["ses"],
-                input=satir["metin"],
-                instructions=ajan["ses_tarzi"],
-                response_format="wav",
-            ) as cevap:
-                cevap.stream_to_file(dosya)
+            ham = klasor / f"{i:03d}_ham.wav"
+            for deneme in range(3):  # model nadiren boş ses döndürebiliyor
+                with istemci.audio.speech.with_streaming_response.create(
+                    model=ayarlar.SES_MODELI,
+                    voice=ajan["ses"],
+                    input=satir["metin"],
+                    instructions=ajan["ses_tarzi"] + " Tempolu konuş, gereksiz duraklama yapma.",
+                    response_format="wav",
+                ) as cevap:
+                    cevap.stream_to_file(ham)
+                if sure(ham) > 0.4 * len(satir["metin"].split()) / 3:
+                    break
+                print(f"    ses çok kısa geldi, yeniden deneniyor ({deneme + 1})", flush=True)
+            else:
+                raise RuntimeError(f"{i}. konuşma seslendirilemedi")
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(ham), "-af", f"atempo={ayarlar.SES_HIZI}",
+                            str(dosya)], check=True)
+            ham.unlink()
         satir["ses"] = str(dosya)
         satir["sure"] = sure(dosya)
