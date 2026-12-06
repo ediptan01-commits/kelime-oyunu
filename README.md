@@ -3,7 +3,7 @@
 Harf çarkında parmağını gezdirerek Türkçe kelimeler oluşturduğun, kesişen bulmacaları tamamlayarak Türkiye'nin 50 tarihi yerini, dev projesini ve doğal güzelliğini gezdiğin çevrimdışı bir Flutter mobil oyunu.
 
 ## Oyunda neler var?
-- **800 bölüm, 50 durak.** Ayasofya'dan Selimiye'ye tarihi yapılar; 1915 Çanakkale Köprüsü, Marmaray, Atatürk Barajı gibi dev projeler; Kapadokya, Pamukkale, Ölüdeniz, Uzungöl gibi doğal güzellikler. 4 harfli kolay bulmacalarla başlar, 7 harfli büyük bulmacalara kadar zorlaşır.
+- **800 bölüm, 50 durak.** Ayasofya'dan Selimiye'ye tarihi yapılar; 1915 Çanakkale Köprüsü, Marmaray, Keban Barajı gibi dev projeler; Kapadokya, Pamukkale, Ölüdeniz, Uzungöl gibi doğal güzellikler. 4 harfli kolay bulmacalarla başlar, 7 harfli büyük bulmacalara kadar zorlaşır.
 - **Bonus kelimeler.** Bulmacada olmayan ama sözlükte bulunan her kelime (≈28.000 kelimelik çevrimdışı sözlük) altın kazandırır. 10 bonus kelimede kavanoz dolar ve ek altın verir.
 - **Günlük bulmaca.** Her gün herkes için aynı yeni bulmaca; üst üste çözülen günler seriyi ve ödülü büyütür, sonuç panoya kopyalanıp paylaşılabilir.
 - **İki tür ipucu.** 💡 sıradaki boş harfi açar, 🎯 seçilen kutuyu açar. İpucusuz bitirilen bölüm 3 yıldız verir.

@@ -41,7 +41,7 @@
  },
  {
   "name": "Dolmabahçe Sarayı",
-  "fact": "Sultan Abdülmecid döneminde 1843–1856 yıllarında yapıldı. Atatürk, 10 Kasım 1938'de bu sarayda hayata gözlerini yumdu.",
+  "fact": "Sultan Abdülmecid döneminde 1843–1856 yıllarında yapıldı. 285 odası ve dev kristal avizesiyle Osmanlı'nın en görkemli saraylarındandır.",
   "unsplash": [
    "photo-1665465651786-988659be475c",
    "QLLZhLf27QE"
@@ -245,10 +245,24 @@
   ]
  },
  {
-  "name": "Anıtkabir",
-  "fact": "Ankara'daki Anıtkabir, Türkiye Cumhuriyeti'nin kurucusu Mustafa Kemal Atatürk'ün anıt mezarıdır ve 1953'te tamamlandı.",
+  "name": "Ankara Kalesi",
+  "fact": "Ankara'nın tarihi merkezindeki kale, eski şehrin kurulduğu tepede yükselir ve surlarından başkentin dört bir yanı görülür.",
   "wiki": [
-   "Anıtkabir"
+   "Ankara Castle"
+  ],
+  "match": [
+   "ankara castle",
+   "ankara kalesi",
+   "ankara_castle",
+   "citadel",
+   "hisar"
+  ],
+  "exclude": [
+   "anıtkabir",
+   "anitkabir",
+   "atatürk",
+   "ataturk",
+   "mausoleum"
   ]
  },
  {
@@ -294,15 +308,15 @@
   ]
  },
  {
-  "name": "Meryem Ana Evi",
-  "fact": "Efes yakınlarındaki Bülbül Dağı'nda bulunan ev, hem Hristiyanların hem de Müslümanların ziyaret ettiği bir hac yeridir.",
+  "name": "İzmir Saat Kulesi",
+  "fact": "Konak Meydanı'ndaki saat kulesi 1901'de yapıldı ve zarif Osmanlı süslemeleriyle İzmir'in simgesi olmuştur.",
   "wiki": [
-   "House of the Virgin Mary"
+   "İzmir Clock Tower",
+   "Izmir Clock Tower"
   ],
   "match": [
-   "virgin",
-   "meryem",
-   "mary"
+   "clock",
+   "saat"
   ]
  },
  {
@@ -416,18 +430,13 @@
   ]
  },
  {
-  "name": "Atatürk Barajı",
-  "fact": "Fırat Nehri üzerindeki baraj, Güneydoğu Anadolu Projesi'nin (GAP) kalbidir ve Türkiye'nin en büyük barajıdır.",
+  "name": "Karakaya Barajı",
+  "fact": "Fırat Nehri üzerinde 1987'de tamamlanan baraj, Keban'ın ardından Fırat üzerinde kurulan büyük hidroelektrik santrallerindendir.",
   "wiki": [
-   "Atatürk Dam"
+   "Karakaya Dam"
   ],
   "match": [
-   "atatürk dam",
-   "ataturk dam",
-   "atatürk baraj",
-   "ataturk baraj",
-   "atatürk-staudamm",
-   "atatürk staudamm"
+   "karakaya"
   ]
  },
  {
@@ -450,17 +459,23 @@
   ]
  },
  {
-  "name": "Akdamar Adası",
-  "fact": "Van Gölü'ndeki adada 10. yüzyıldan kalma Surp Haç (Kutsal Haç) Kilisesi bulunur; dış duvarları kabartmalarla süslüdür.",
+  "name": "Nemrut Krater Gölü",
+  "fact": "Bitlis'teki sönmüş Nemrut volkanının kraterinde oluşan göl, dünyanın en büyük krater göllerinden biridir; kıyısında sıcak su kaynakları bulunur.",
   "wiki": [
-   "Cathedral of the Holy Cross, Aghtamar",
-   "Akdamar Island"
+   "Lake Nemrut",
+   "Nemrut Lake",
+   "Nemrut (volcano)"
   ],
   "match": [
+   "nemrut",
+   "crater",
+   "krater"
+  ],
+  "exclude": [
+   "church",
+   "kilise",
    "akdamar",
-   "aghtamar",
-   "holy cross",
-   "santa croce"
+   "aghtamar"
   ]
  },
  {
@@ -544,14 +559,22 @@
   ]
  },
  {
-  "name": "Sümela Manastırı",
-  "fact": "Trabzon'da Karadağ'ın sarp kayalıklarına kurulan manastır, yaklaşık 1200 metre yükseklikte ormanlarla çevrilidir.",
+  "name": "Kaçkar Dağları",
+  "fact": "Karadeniz'in en yüksek sıradağlarıdır. Yaklaşık 3.937 metrelik Kaçkar Dağı zirvesi ve buzul gölleriyle doğaseverlerin gözdesidir.",
   "wiki": [
-   "Sumela Monastery"
+   "Kaçkar Mountains"
   ],
   "match": [
+   "kaçkar",
+   "kackar",
+   "kaçkar"
+  ],
+  "exclude": [
    "sumela",
-   "sümela"
+   "sümela",
+   "monastery",
+   "manastır",
+   "church"
   ]
  }
 ]
