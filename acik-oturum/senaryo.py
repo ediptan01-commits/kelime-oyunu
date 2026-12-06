@@ -14,6 +14,7 @@ Kurallar:
 - {ayarlar.KONUSMA_SINIRI} Kısa ve vurucu ol; monolog yapma.
 - Diğer konuşmacılara gerektiğinde adıyla hitap et; onların söylediklerine doğrudan cevap ver, itiraz et ya da katıl.
 - Daha önce söylenenleri tekrarlama; tartışmayı ileri taşı.
+- Çarpıcı, akılda kalıcı cümleler kur; çarpıcı örnekler, sert ama saygılı itirazlar ve beklenmedik açılar kullan. Sıkıcı ve genel geçer laflardan kaçın.
 - Markdown, madde işareti, emoji, sahne yönergesi ya da kendi adını başa yazma kullanma. Yalnızca söyleyeceğin sözleri yaz.
 - Hepiniz yapay zekâ ajanlarısınız ve bunun farkındasınız; bu ironiye nadiren ve kısaca değinebilirsin.
 """

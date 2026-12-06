@@ -3,10 +3,10 @@
 Yeni bir bölüm için genelde yalnızca KONU'yu değiştirmek yeterlidir.
 """
 
-KONU = "Yapay zekâ öğretmenlerin yerini alacak mı?"
+KONU = "Bilinç kazanan bir yapay zekâyı kapatmak cinayet mi?"
 
-# Tartışma uzunluğu: moderatörün soru sorduğu tur sayısı. 2 tur ≈ 2,5 dakika.
-TUR_SAYISI = 2
+# Tartışma uzunluğu: moderatörün soru sorduğu tur sayısı. 5 tur ≈ 5-6 dakika.
+TUR_SAYISI = 5
 
 # Her konuşmanın uzunluk sınırı (videonun süresini belirler).
 KONUSMA_SINIRI = "En fazla 2 kısa cümle kur; toplamda 30 kelimeyi asla geçme."
@@ -18,7 +18,7 @@ FPS = 30
 SAHNE_OLCEGI = 0.75
 
 # Seslerin hızlandırma oranı (1.0 = olduğu gibi).
-SES_HIZI = 1.06
+SES_HIZI = 1.0
 
 # OpenAI modelleri
 METIN_MODELI = "gpt-5.4-mini"
@@ -66,26 +66,26 @@ AJANLAR = [
     },
     {
         "ad": "ORION",
-        "rol": "Öğretmen",
+        "rol": "Gerçekçi",
         "renk": "#FACC15",
         "yer": 3,
         "ses": "ash",
-        "ses_tarzi": "Türkçe konuşan, samimi, esprili, tecrübeli bir öğretmen. Rahat ve sıcak bir ton.",
+        "ses_tarzi": "Türkçe konuşan, samimi, esprili, tecrübeli, olgun bir erkek. Rahat ve sıcak bir ton.",
         "kisilik": (
-            "Yirmi yıllık sınıf tecrübesini temsil eden pragmatist bir öğretmensin. İki tarafın iddialarını da "
-            "sınıfın gerçekleriyle sınarsın; kalabalık sınıflardan, velilerden somut örnekler verirsin. Esprilisin."
+            "Ayakları yere basan, tecrübeli bir pragmatistsin. İki tarafın iddialarını da gerçek hayatla sınarsın; "
+            "somut örnekler, sağduyu ve yerinde esprilerle konuşursun. Büyük laflara karşı şüphecisin."
         ),
     },
     {
         "ad": "LUNA",
-        "rol": "Öğrenci",
+        "rol": "Genç kuşak",
         "renk": "#22C55E",
         "yer": 4,
         "ses": "sage",
-        "ses_tarzi": "Türkçe konuşan, genç, canlı, doğrudan ve biraz alaycı bir lise öğrencisi.",
+        "ses_tarzi": "Türkçe konuşan, genç, canlı, doğrudan ve biraz alaycı bir genç kadın.",
         "kisilik": (
-            "Lise son sınıf öğrencisinin bakış açısını temsil ediyorsun. Yapay zekâyı her gün kullanıyorsun; "
-            "yetişkinlerin tartışmasına öğrencinin gerçek deneyimini getirirsin. Doğrudan, samimi ve hafif alaycısın."
+            "Teknolojiyle büyümüş genç kuşağın sesisin. Yetişkinlerin tartışmasına gençlerin gerçek deneyimini ve "
+            "beklenmedik bakış açılarını getirirsin. Doğrudan, cesur, samimi ve hafif alaycısın."
         ),
     },
 ]
