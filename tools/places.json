@@ -109,7 +109,13 @@
    "dome from",
    "mihrab",
    "mosaic",
-   "room"
+   "room",
+   "window",
+   "floor",
+   "pencere",
+   "detail",
+   "door",
+   "plaque"
   ]
  },
  {
@@ -175,7 +181,15 @@
    "dome from",
    "mihrab",
    "mosaic",
-   "room"
+   "room",
+   "rp-f",
+   "gezicht",
+   "rijks",
+   "18",
+   "19th",
+   "abdullah",
+   "sebah",
+   "photochrom"
   ]
  },
  {
