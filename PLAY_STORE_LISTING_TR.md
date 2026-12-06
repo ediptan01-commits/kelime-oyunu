@@ -20,7 +20,7 @@ Kelime Bul ile harf çarkında parmağını gezdir, Türkçe kelimeleri bul ve k
 • Seviye atla, yeni unvanlar kazan, mağazadan harf temaları al
 • Başarı rozetleri ve istatistikler
 • Ses ve titreşim efektleri, açıp kapatılabilir
-• İnternetsiz oyna; hesap, reklam ve takip yok
+• İnternetsiz oyna, üyelik gerekmez
 
 ## Kategori
 Oyunlar → Kelime
@@ -57,3 +57,12 @@ Oyunlar → Kelime
 - Veri güvenliği, içerik derecelendirmesi, hedef kitle, reklam beyanı ve gizlilik politikası URL'si Play Console'da tamamlanmalı
 - Güncel Google Play targetSdk şartı: API 36 veya üstü (2026-08-31 itibarıyla). AAB hedef API ayrıca doğrulanmalı
 - Sözlük ve bulmaca verisi CC BY-SA lisanslı kaynaklardan türetilmiştir; atıflar uygulamada Ayarlar → Gizlilik ve kaynaklar ekranındadır
+
+## Reklam eklendiğinde yapılacaklar
+- Play Console → Uygulama içeriği → Reklamlar: "Evet, uygulamam reklam içeriyor" olarak güncellenmeli (mağazada "Reklam içerir" etiketi çıkar)
+- Veri güvenliği formu: reklam SDK'sının topladığı veriler (reklam kimliği, cihaz bilgisi, yaklaşık konum vb.) ve üçüncü tarafla paylaşım beyan edilmeli
+- `PRIVACY_POLICY.md` ve uygulamadaki "Gizlilik ve kaynaklar" metni: reklam sağlayıcısının adı, toplanan veriler ve gizlilik politikası bağlantısı eklenmeli
+- Android 13+ için `com.google.android.gms.permission.AD_ID` izni (AdMob kendi ekler) ve Play'deki reklam kimliği beyanı
+- Avrupa/İngiltere kullanıcıları için Google'ın onay formu (UMP / CMP) gösterilmeli
+- Hedef kitle çocukları da kapsıyorsa yalnızca "aileler için onaylı" reklam ayarları kullanılmalı
+- Uzun açıklamadaki özellik listesi reklam durumuyla çelişmemeli

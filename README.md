@@ -17,7 +17,7 @@ Harf çarkında parmağını gezdirerek Türkçe kelimeler oluşturduğun, kesi�
 - **Mağaza.** Oyun içi altınla harf ve kutu temaları.
 - **İlk açılış eğitimi**, animasyonlu harf uçuşları, konfeti, başarılar ve istatistikler, ses/titreşim ayarları.
 - **Günlük hatırlatma (isteğe bağlı).** Akşam 19:30'da cihazda oluşturulan yerel bildirim; Ayarlar'dan kapatılabilir.
-- Hesap, reklam, satın alma veya analiz yoktur; ilerleme yalnızca cihazda saklanır, oyun internetsiz oynanır.
+- Bu sürümde hesap, reklam, satın alma veya analiz yoktur; ilerleme yalnızca cihazda saklanır, oyun internetsiz oynanır.
 
 ## Proje yapısı
 | Yol | İçerik |
