@@ -110,6 +110,7 @@ class RoundButton extends StatelessWidget {
   final String tooltip;
   final double size;
   final bool active;
+  final Color? badgeColor;
   const RoundButton({
     super.key,
     required this.icon,
@@ -118,6 +119,7 @@ class RoundButton extends StatelessWidget {
     this.badge,
     this.size = 52,
     this.active = false,
+    this.badgeColor,
   });
 
   @override
@@ -146,7 +148,7 @@ class RoundButton extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
               decoration: BoxDecoration(
-                color: Palette.ivory,
+                color: badgeColor ?? Palette.ivory,
                 borderRadius: BorderRadius.circular(10),
                 border: Border.all(color: Palette.goldDeep),
               ),

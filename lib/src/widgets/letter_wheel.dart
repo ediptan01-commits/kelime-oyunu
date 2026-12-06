@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../board_theme.dart';
 import '../theme.dart';
 
 /// Circular letter wheel: drag across letters, or tap them one by one.
@@ -14,6 +15,7 @@ class LetterWheel extends StatefulWidget {
   final ValueChanged<String> onChanged;
   final ValueChanged<String> onSubmit;
   final VoidCallback onLetter;
+  final BoardTheme theme;
 
   const LetterWheel({
     super.key,
@@ -22,6 +24,7 @@ class LetterWheel extends StatefulWidget {
     required this.onChanged,
     required this.onSubmit,
     required this.onLetter,
+    this.theme = classicTheme,
   });
 
   @override
@@ -159,7 +162,7 @@ class _LetterWheelState extends State<LetterWheel> {
             ),
           ),
           Positioned.fill(
-            child: CustomPaint(painter: _LinePainter(points, dragging ? finger : null, tile * .22)),
+            child: CustomPaint(painter: _LinePainter(points, dragging ? finger : null, tile * .22, widget.theme.line)),
           ),
           Center(
             child: AnimatedSwitcher(
@@ -192,14 +195,14 @@ class _LetterWheelState extends State<LetterWheel> {
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
                       colors: picked.contains(i)
-                          ? const [Color(0xffffe08a), Color(0xffffb73b)]
-                          : const [Color(0xffffffff), Color(0xffffeccc)],
+                          ? [widget.theme.pickedTop, widget.theme.pickedBottom]
+                          : [widget.theme.wheelTop, widget.theme.wheelBottom],
                     ),
-                    border: Border.all(color: Palette.goldDeep, width: 2),
+                    border: Border.all(color: widget.theme.border, width: 2),
                     boxShadow: const [BoxShadow(color: Color(0x66000000), offset: Offset(0, 3), blurRadius: 4)],
                   ),
                   child: Text(widget.letters[i],
-                      style: TextStyle(fontSize: tile * .5, fontWeight: FontWeight.w900, color: Palette.ink)),
+                      style: TextStyle(fontSize: tile * .5, fontWeight: FontWeight.w900, color: widget.theme.letter)),
                 ),
               ),
             ),
@@ -213,13 +216,14 @@ class _LinePainter extends CustomPainter {
   final List<Offset> points;
   final Offset? finger;
   final double width;
-  const _LinePainter(this.points, this.finger, this.width);
+  final Color color;
+  const _LinePainter(this.points, this.finger, this.width, this.color);
 
   @override
   void paint(Canvas canvas, Size size) {
     if (points.isEmpty) return;
     final paint = Paint()
-      ..color = const Color(0xddffb73b)
+      ..color = color
       ..strokeWidth = width
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round

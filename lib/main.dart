@@ -7,6 +7,7 @@ import 'src/feedback.dart';
 import 'src/models.dart';
 import 'src/progress.dart';
 import 'src/screens/home_screen.dart';
+import 'src/screens/intro_screen.dart';
 import 'src/theme.dart';
 
 Future<void> main() async {
@@ -52,7 +53,7 @@ class _KelimeBulAppState extends State<KelimeBulApp> {
         title: 'Kelime Bul',
         debugShowCheckedModeBanner: false,
         theme: buildTheme(),
-        home: const HomeScreen(),
+        home: widget.progress.introSeen ? const HomeScreen() : const IntroScreen(),
       ),
     );
   }

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'models.dart';
 import 'turkish.dart';
 
@@ -89,6 +91,30 @@ class GameSession {
       return _reveal(hidden.first);
     }
     return null;
+  }
+
+  /// Opens every hidden letter of the first unsolved word; counts as one hint.
+  List<String> revealWord() {
+    final shown = visibleCells;
+    for (final s in puzzle.slots) {
+      if (state.solved.contains(s.word)) continue;
+      final hidden = [for (final c in s.cells) if (!shown.contains(c)) c];
+      if (hidden.isEmpty) continue;
+      state.revealed.addAll(hidden);
+      state.hintsUsed++;
+      return hidden;
+    }
+    return const [];
+  }
+
+  /// Opens up to [count] random hidden letters; counts as one hint.
+  List<String> revealRandom(int count, math.Random random) {
+    final hidden = hiddenCells..shuffle(random);
+    final opened = hidden.take(count).toList();
+    if (opened.isEmpty) return opened;
+    state.revealed.addAll(opened);
+    state.hintsUsed++;
+    return opened;
   }
 
   /// Opens a chosen cell; returns null when it is already visible.

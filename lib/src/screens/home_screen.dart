@@ -4,16 +4,45 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app_scope.dart';
+import '../meta.dart';
 import '../progress.dart';
+import '../reminders.dart';
 import '../theme.dart';
 import '../widgets/dialogs.dart';
 import 'achievements_screen.dart';
 import 'album_screen.dart';
 import 'chapters_screen.dart';
 import 'game_screen.dart';
+import 'map_screen.dart';
+import 'rewards.dart';
+import 'shop_screen.dart';
+import 'spin_screen.dart';
+import 'time_attack_screen.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+
+  /// The login calendar opens by itself once per app start.
+  static bool calendarShown = false;
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final progress = AppScope.of(context).progress;
+      Reminders.instance.reschedule(progress);
+      if (!HomeScreen.calendarShown && progress.canClaimLogin) {
+        HomeScreen.calendarShown = true;
+        showLoginCalendar(context);
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -36,11 +65,24 @@ class HomeScreen extends StatelessWidget {
               child: Column(children: [
                 Padding(
                   padding: const EdgeInsets.fromLTRB(14, 12, 14, 0),
-                  child: Row(children: [
-                    _StatChip(icon: Icons.star_rounded, text: '${progress.totalStars}'),
-                    const Spacer(),
-                    CoinChip(progress.coins),
-                  ]),
+                  child: LayoutBuilder(
+                    builder: (context, box) => Row(children: [
+                      _LevelChip(progress: progress),
+                      if (box.maxWidth >= 360) ...[
+                        const SizedBox(width: 8),
+                        _StatChip(icon: Icons.star_rounded, text: '${progress.totalStars}'),
+                      ],
+                      const Spacer(),
+                      CoinChip(progress.coins),
+                      const SizedBox(width: 8),
+                      RoundButton(
+                        icon: Icons.settings_rounded,
+                        tooltip: 'Ayarlar',
+                        size: 40,
+                        onTap: () => showSettings(context),
+                      ),
+                    ]),
+                  ),
                 ),
                 Expanded(
                   child: LayoutBuilder(
@@ -48,9 +90,9 @@ class HomeScreen extends StatelessWidget {
                       child: ConstrainedBox(
                         constraints: BoxConstraints(minHeight: box.maxHeight),
                         child: Column(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
-                          const SizedBox(height: 8),
+                          const SizedBox(height: 4),
                           const Logo(),
-                          const SizedBox(height: 18),
+                          const SizedBox(height: 12),
                           _ChapterCard(
                             name: chapter.name,
                             detail: allDone
@@ -71,6 +113,31 @@ class HomeScreen extends StatelessWidget {
                           ),
                           _DailyCard(onTap: () => _openDaily(context)),
                           const SizedBox(height: 12),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 28),
+                            child: Row(children: [
+                              _Feature(
+                                icon: Icons.task_alt_rounded,
+                                label: 'Görevler',
+                                badge: progress.questRewardsWaiting > 0 ? '${progress.questRewardsWaiting}' : null,
+                                onTap: () => showQuests(context),
+                              ),
+                              const SizedBox(width: 10),
+                              _Feature(
+                                icon: Icons.casino_rounded,
+                                label: 'Şans Çarkı',
+                                badge: progress.canSpin ? '!' : null,
+                                onTap: () => _open(context, const SpinScreen()),
+                              ),
+                              const SizedBox(width: 10),
+                              _Feature(
+                                icon: Icons.timer_rounded,
+                                label: 'Zamana Karşı',
+                                onTap: () => _open(context, const TimeAttackScreen()),
+                              ),
+                            ]),
+                          ),
+                          const SizedBox(height: 12),
                         ]),
                       ),
                     ),
@@ -81,12 +148,12 @@ class HomeScreen extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 4),
                   decoration: royalBox(),
                   child: Row(children: [
-                    _NavItem(Icons.map_rounded, 'Bölümler', () => _open(context, const ChaptersScreen())),
-                    _NavItem(Icons.calendar_month_rounded, 'Günlük', () => _openDaily(context)),
+                    _NavItem(Icons.grid_view_rounded, 'Bölümler', () => _open(context, const ChaptersScreen())),
+                    _NavItem(Icons.map_rounded, 'Harita', () => _open(context, const MapScreen())),
                     _NavItem(Icons.photo_album_rounded, 'Albüm', () => _open(context, const AlbumScreen())),
                     _NavItem(Icons.emoji_events_rounded, 'Başarılar',
                         () => _open(context, const AchievementsScreen())),
-                    _NavItem(Icons.settings_rounded, 'Ayarlar', () => showSettings(context)),
+                    _NavItem(Icons.storefront_rounded, 'Mağaza', () => _open(context, const ShopScreen())),
                   ]),
                 ),
               ]),
@@ -102,7 +169,7 @@ class HomeScreen extends StatelessWidget {
     Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => screen));
   }
 
-  static void _openDaily(BuildContext context) {
+  static Future<void> _openDaily(BuildContext context) async {
     final scope = AppScope.of(context);
     final today = DateTime.now();
     if (scope.progress.isDailyDone(today)) {
@@ -112,7 +179,147 @@ class HomeScreen extends StatelessWidget {
       ));
       return;
     }
-    _open(context, GameScreen.daily(today));
+    scope.feedback.play('button');
+    final solved = await Navigator.of(context).push<bool>(MaterialPageRoute(builder: (_) => GameScreen.daily(today)));
+    if (solved != true || !context.mounted) return;
+    final progress = scope.progress;
+    if (!progress.reminderAsked) {
+      progress.reminderAsked = true;
+      progress.save();
+      final yes = await askReminders(context);
+      if (yes) await enableReminders(progress);
+    } else {
+      await Reminders.instance.reschedule(progress);
+    }
+  }
+}
+
+/// "Shall I remind you tomorrow?" asked once, after the first daily puzzle.
+Future<bool> askReminders(BuildContext context) async {
+  final result = await showDialog<bool>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      icon: const Icon(Icons.notifications_active_rounded, color: Palette.goldDeep, size: 40),
+      title: const Text('Yarın hatırlatayım mı?'),
+      content: const Text(
+          'Her akşam ${Reminders.hour}:${Reminders.minute}\'da yeni günlük bulmacayı ve serini hatırlatan bir bildirim gönderebilirim. '
+          'İstediğin zaman Ayarlar\'dan kapatabilirsin.'),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Hayır')),
+        FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Evet, hatırlat')),
+      ],
+    ),
+  );
+  return result ?? false;
+}
+
+Future<void> enableReminders(Progress progress) async {
+  await Reminders.instance.requestPermission();
+  progress.remindersOn = true;
+  progress.save();
+  await Reminders.instance.reschedule(progress);
+}
+
+/// Player level, title and progress to the next level.
+class _LevelChip extends StatelessWidget {
+  final Progress progress;
+  const _LevelChip({required this.progress});
+
+  @override
+  Widget build(BuildContext context) {
+    final level = progress.level;
+    final from = pointsForLevel(level), to = pointsForLevel(level + 1);
+    return Tooltip(
+      message: 'Seviye $level · ${progress.title} · ${progress.score}/$to puan',
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(4, 4, 10, 4),
+        decoration: royalBox(radius: 18),
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          Container(
+            width: 30,
+            height: 30,
+            alignment: Alignment.center,
+            decoration: const BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: LinearGradient(colors: [Color(0xffffefae), Color(0xffffad26)]),
+            ),
+            child: Text('$level',
+                style: const TextStyle(color: Palette.ink, fontWeight: FontWeight.w900, fontSize: 14)),
+          ),
+          const SizedBox(width: 6),
+          Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+            Text(progress.title,
+                style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 12)),
+            const SizedBox(height: 3),
+            SizedBox(
+              width: 58,
+              child: LinearProgressIndicator(
+                value: ((progress.score - from) / (to - from)).clamp(0.0, 1.0),
+                minHeight: 4,
+                borderRadius: BorderRadius.circular(3),
+                color: Palette.gold,
+                backgroundColor: const Color(0xff31577c),
+              ),
+            ),
+          ]),
+        ]),
+      ),
+    );
+  }
+}
+
+/// A shortcut tile on the home screen with an optional red badge.
+class _Feature extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final String? badge;
+  final VoidCallback onTap;
+  const _Feature({required this.icon, required this.label, required this.onTap, this.badge});
+
+  @override
+  Widget build(BuildContext context) {
+    return Expanded(
+      child: Stack(clipBehavior: Clip.none, children: [
+        Material(
+          color: Colors.transparent,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(16),
+            onTap: onTap,
+            child: Ink(
+              height: 72,
+              width: double.infinity,
+              decoration: royalBox(radius: 16),
+              child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                Icon(icon, color: Palette.gold, size: 28),
+                const SizedBox(height: 4),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(label,
+                      style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w800)),
+                ),
+              ]),
+            ),
+          ),
+        ),
+        if (badge != null)
+          Positioned(
+            right: -4,
+            top: -6,
+            child: IgnorePointer(
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                decoration: BoxDecoration(
+                  color: Palette.red,
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: Colors.white, width: 1.5),
+                ),
+                child: Text(badge!,
+                    style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w900)),
+              ),
+            ),
+          ),
+      ]),
+    );
   }
 }
 
@@ -381,10 +588,11 @@ void showSettings(BuildContext context) {
     context: context,
     showDragHandle: true,
     backgroundColor: Palette.ivory,
+    isScrollControlled: true,
     builder: (ctx) => SafeArea(
       child: ListenableBuilder(
         listenable: progress,
-        builder: (ctx, _) => Column(mainAxisSize: MainAxisSize.min, children: [
+        builder: (ctx, _) => SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, children: [
           const Text('Ayarlar', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 21)),
           SwitchListTile(
             value: progress.soundOn,
@@ -405,10 +613,31 @@ void showSettings(BuildContext context) {
             title: const Text('Titreşim'),
             secondary: const Icon(Icons.vibration_rounded),
           ),
+          SwitchListTile(
+            value: progress.remindersOn,
+            onChanged: (v) async {
+              progress.reminderAsked = true;
+              if (v) {
+                await enableReminders(progress);
+              } else {
+                progress.remindersOn = false;
+                progress.save();
+                await Reminders.instance.reschedule(progress);
+              }
+            },
+            title: const Text('Günlük hatırlatma'),
+            subtitle: Text('Her akşam ${Reminders.hour}:${Reminders.minute}'),
+            secondary: const Icon(Icons.notifications_rounded),
+          ),
           ListTile(
             leading: const Icon(Icons.help_outline_rounded),
             title: const Text('Nasıl oynanır?'),
             onTap: () => _howToPlay(ctx),
+          ),
+          ListTile(
+            leading: const Icon(Icons.share_rounded),
+            title: const Text('Arkadaşına öner'),
+            onTap: () => shareText('Türkiye\'yi gezerek kelime bulduğum bu oyunu sen de dene: Kelime Bul 🧩\n$storeLink'),
           ),
           ListTile(
             leading: const Icon(Icons.privacy_tip_outlined),
@@ -425,7 +654,7 @@ void showSettings(BuildContext context) {
             },
           ),
           const SizedBox(height: 8),
-        ]),
+        ])),
       ),
     ),
   );
@@ -443,9 +672,14 @@ void _howToPlay(BuildContext context) {
           '• Bulmacadaki tüm kelimeleri bulunca bölüm biter. İpucu kullanmazsan 3 yıldız kazanırsın.\n\n'
           '• Bulmacada olmayan ama sözlükte bulunan kelimeler bonus sayılır ve TL kazandırır. '
           '${Economy.bonusJarSize} bonus kelimede kavanoz dolar.\n\n'
-          '• 💡 ilk boş harfi açar, 🎯 seçtiğin kutuyu açar.\n\n'
-          '• Türkiye\'nin 50 güzel durağında 16\'şar bölüm var; bir durağı bitirince o yerin kartpostalını kazanırsın. Her gün yeni bir günlük bulmaca açılır; '
-          'üst üste çözdüğün her gün serini ve ödülünü büyütür.',
+          '• Kelimeleri ${Economy.comboWindowSeconds} saniye içinde art arda bulursan kombo yaparsın ve ekstra TL kazanırsın.\n\n'
+          '• İpuçları: 💡 ilk boş harfi, 🎯 seçtiğin kutuyu, 🚀 ${Economy.rocketLetters} rastgele harfi, '
+          '🔤 bütün bir kelimeyi açar. Ücretsiz ipucun varsa önce o kullanılır.\n\n'
+          '• Türkiye\'nin 50 güzel durağında 16\'şar bölüm var; bir durağı bitirince o yerin kartpostalını kazanır, '
+          '"Biliyor muydun?" sorusunu cevaplarsın. Haritada rotanı izleyebilirsin.\n\n'
+          '• Her gün: günlük bulmaca, 3 görev, giriş ödülü ve bir bedava şans çarkı. Zamana karşı modda '
+          '$timeAttackSeconds saniyede rekor kırmaya çalış.\n\n'
+          '• Puan topladıkça seviye atlar, yeni unvanlar kazanırsın. TL ile mağazadan harf temaları alabilirsin.',
         ),
       ),
       actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Anladım'))],
@@ -475,11 +709,11 @@ void _credits(BuildContext context) {
           builder: (ctx, snap) => ListView(shrinkWrap: true, children: [
             const Text(
               'Kelime Bul tamamen çevrimdışı çalışır. Üyelik, reklam veya analiz aracı yoktur. '
-              'İlerlemen, paran ve ayarların yalnızca bu cihazda saklanır ve kimseye gönderilmez. '
+              'İlerlemen, paran ve ayarların yalnızca bu cihazda saklanır ve kimseye gönderilmez. Hatırlatma bildirimleri de cihazda oluşturulur. '
               'Uygulamayı kaldırmak bu kayıtları siler.\n\n'
               'Sözlük: Kelime listesi Vikisözlük (CC BY-SA) madde başlıklarından, kelime sıklıkları '
               'hermitdave/FrequencyWords (OpenSubtitles, CC BY-SA 4.0) verisinden türetilmiştir.\n\n'
-              'Ses efektleri oyun için özgün olarak üretilmiştir. Geliştirici: Teknolojix\n\n'
+              'Harita: Natural Earth (kamu malı). Ses efektleri oyun için özgün olarak üretilmiştir. Geliştirici: Teknolojix\n\n'
               'Fotoğraflar (oyun ekranı için kırpılmış ve karartılmıştır):',
             ),
             const SizedBox(height: 8),

@@ -21,6 +21,12 @@ int _cards(Progress p) => p.postcards.length;
 int _streak(Progress p) => p.bestStreak;
 int _perfect(Progress p) => p.perfectLevels;
 int _stars(Progress p) => p.totalStars;
+int _quests(Progress p) => p.questsCompleted;
+int _combo(Progress p) => p.bestCombo;
+int _quiz(Progress p) => p.quizCorrect;
+int _time(Progress p) => p.timeBest;
+int _level(Progress p) => p.level;
+int _themes(Progress p) => p.ownedThemes.length - 1;
 
 const achievements = <Achievement>[
   Achievement('İlk Adım', 'İlk kelimeni bul', Icons.flag_rounded, 1, _words),
@@ -43,4 +49,15 @@ const achievements = <Achievement>[
   Achievement('Alışkanlık', '3 gün üst üste günlük bulmaca çöz', Icons.local_fire_department_rounded, 3, _streak),
   Achievement('Kararlı', '7 gün üst üste günlük bulmaca çöz', Icons.whatshot_rounded, 7, _streak),
   Achievement('Efsane Seri', '30 gün üst üste günlük bulmaca çöz', Icons.emoji_events_rounded, 30, _streak),
+  Achievement('Görev Avcısı', '10 günlük görev tamamla', Icons.task_alt_rounded, 10, _quests),
+  Achievement('Görev Ustası', '60 günlük görev tamamla', Icons.military_tech_rounded, 60, _quests),
+  Achievement('Kombo', '3\'lü kombo yap', Icons.bolt_rounded, 3, _combo),
+  Achievement('Kombo Ustası', '6\'lı kombo yap', Icons.flash_on_rounded, 6, _combo),
+  Achievement('Coğrafya Meraklısı', '5 durak sorusunu doğru bil', Icons.quiz_rounded, 5, _quiz),
+  Achievement('Coğrafya Bilgini', '25 durak sorusunu doğru bil', Icons.public_rounded, 25, _quiz),
+  Achievement('Hızlı Parmaklar', 'Zamana karşı modda 300 puan yap', Icons.timer_rounded, 300, _time),
+  Achievement('Şimşek', 'Zamana karşı modda 800 puan yap', Icons.speed_rounded, 800, _time),
+  Achievement('Gezgin Unvanı', '10. seviyeye ulaş', Icons.workspace_premium_rounded, 10, _level),
+  Achievement('Kelime Ustası', '30. seviyeye ulaş', Icons.school_rounded, 30, _level),
+  Achievement('Stil Sahibi', 'Mağazadan bir tema al', Icons.palette_rounded, 1, _themes),
 ];

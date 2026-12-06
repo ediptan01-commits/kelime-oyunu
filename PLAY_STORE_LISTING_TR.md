@@ -12,14 +12,27 @@ Kelime Bul ile harf çarkında parmağını gezdir, Türkçe kelimeleri bul ve k
 • 800 bölüm: kolaydan zora, 4 harften 7 harfe
 • 50 durak: tarihi yapılar, dev köprü ve barajlar, eşsiz doğal güzellikler; her durakta fotoğraflı kartpostal
 • Her gün yeni günlük bulmaca, seri ödülleri ve paylaşılabilir sonuç
+• Günlük görevler, 7 günlük giriş ödülü ve her gün bedava şans çarkı
+• Zamana karşı modu: 60 saniyede rekor kır
+• Türkiye haritasında rotanı izle, her durakta "Hangi ilimizde?" sorusunu bil
 • 28.000 kelimelik sözlük: bulmacada olmayan kelimeler de bonus TL kazandırır
-• İki tür ipucu ve karıştırma; ipucusuz bitir, 3 yıldız kazan
+• Kombo yap, ekstra TL kazan; dört farklı ipucu
+• Seviye atla, yeni unvanlar kazan, mağazadan harf temaları al
 • Başarı rozetleri ve istatistikler
 • Ses ve titreşim efektleri, açıp kapatılabilir
 • İnternetsiz oyna; hesap, reklam ve takip yok
 
 ## Kategori
 Oyunlar → Kelime
+
+## Sürüm notları (1.4.0)
+• Günlük görevler, giriş ödülü takvimi ve şans çarkı
+• Zamana karşı modu
+• Türkiye haritası ve durak bilgi yarışması
+• Yeni ipuçları (rastgele harfler, kelime aç) ve kombo ödülü
+• Oyuncu seviyesi, unvanlar ve tema mağazası
+• İlk açılış eğitimi, uçan harfler ve konfeti animasyonları
+• Sonuç paylaşma ve isteğe bağlı günlük hatırlatma
 
 ## Sürüm notları (1.3.0)
 • 18 bölüm yerine 800 bölüm ve Türkiye'den 50 durak
@@ -33,7 +46,8 @@ Oyunlar → Kelime
 - Giriş/hesap: yok
 - Reklam: yok
 - Bulut senkronizasyonu: yok
-- Uygulama içi satın alma: yok
+- Uygulama içi satın alma: yok (oyun içi TL yalnızca oynayarak kazanılır)
+- Bildirimler: isteğe bağlı, cihazda planlanan yerel hatırlatma; veri toplanmaz
 - Oyun ilerlemesi: yalnızca cihazda
 
 ## Mağaza yayını kontrolü

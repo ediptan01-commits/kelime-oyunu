@@ -69,8 +69,8 @@ efendim abi abla ağabey moruk hoşça hoş olmaz olmak etmek demek değin
 NOT_WORDS = set("abd tbmm tdk".split())
 
 # The 50 stops of the journey, shared with scripts/download_backgrounds.py.
-CHAPTERS = [(p["name"], p["fact"]) for p in json.loads(
-    (Path(__file__).resolve().parents[1] / "places.json").read_text(encoding="utf8"))]
+PLACES = json.loads((Path(__file__).resolve().parents[1] / "places.json").read_text(encoding="utf8"))
+CHAPTERS = [(p["name"], p["fact"]) for p in PLACES]
 LEVELS_PER_CHAPTER = 16
 DAILY_COUNT = 366
 
@@ -432,6 +432,10 @@ def main():
             "name": name,
             "fact": fact,
             "photo": f"assets/backgrounds/level_{c + 1:02}.jpg",
+            "city": PLACES[c]["city"],
+            "also": PLACES[c]["also"],
+            "lat": PLACES[c]["lat"],
+            "lon": PLACES[c]["lon"],
             "levels": levels[c * LEVELS_PER_CHAPTER:(c + 1) * LEVELS_PER_CHAPTER],
         })
 
