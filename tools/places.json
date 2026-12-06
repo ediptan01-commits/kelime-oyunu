@@ -84,7 +84,10 @@
   ],
   "exclude": [
    "mosque",
-   "camii"
+   "camii",
+   "interior",
+   "inside",
+   "içi"
   ]
  },
  {
@@ -183,7 +186,13 @@
   "exclude": [
    "interior",
    "inside",
-   "mihrab"
+   "mihrab",
+   "view from",
+   "view_from",
+   "from the top",
+   "minaret of",
+   "dome",
+   "kubbe"
   ]
  },
  {
@@ -428,16 +437,16 @@
    "Ilısu Dam"
   ],
   "match": [
-   "ilisu",
-   "ılısu",
-   "ilısu"
+   "dam",
+   "baraj"
   ],
   "exclude": [
    "museum",
    "grave",
    "jewel",
    "boncuklu",
-   "hasankeyf"
+   "hasankeyf",
+   "house"
   ]
  },
  {
