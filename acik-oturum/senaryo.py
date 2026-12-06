@@ -70,6 +70,15 @@ def moderator_konussun(gecmis, gorev, adaylar):
     return veri["metin"].strip(), siradaki
 
 
+def moderator_kapanis(gecmis):
+    kullanici = (
+        f"Şu ana kadarki tartışma:\n{_dokum(gecmis)}\n\n"
+        "Programı kapat: tartışmanın ana fikrini tek cümleyle özetle, panelistlere ve izleyicilere teşekkür et. "
+        "Kimseye söz verme, soru sorma; program burada bitiyor."
+    )
+    return _sor(_sistem(MODERATOR), kullanici)
+
+
 def panelist_konussun(ajan, gecmis, talimat):
     kullanici = f"Şu ana kadarki tartışma:\n{_dokum(gecmis)}\n\nŞimdi söz sende. {talimat}"
     return _sor(_sistem(ajan), kullanici)
@@ -150,12 +159,6 @@ def uret():
     for p in PANELISTLER:
         ekle(p["ad"], panelist_konussun(p, gecmis, "Tek cümlelik, akılda kalıcı son sözünü söyle."))
 
-    metin, _ = moderator_konussun(
-        gecmis,
-        "Programı kapat: tartışmayı iki cümleyle özetle, panelistlere ve izleyicilere teşekkür et. "
-        "Sözü kimseye vermeyeceksin; 'siradaki' için herhangi bir ad yazabilirsin ama metinde hitap etme.",
-        ADLAR,
-    )
-    ekle(MODERATOR["ad"], metin)
+    ekle(MODERATOR["ad"], moderator_kapanis(gecmis))
 
     return {"konu": ayarlar.KONU, "konusmalar": gecmis}
