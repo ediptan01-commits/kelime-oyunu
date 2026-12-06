@@ -71,6 +71,35 @@ def moderator_konussun(gecmis, gorev, adaylar):
     return veri["metin"].strip(), siradaki
 
 
+def moderator_metin(gecmis, gorev):
+    """Moderatörün söz vermeden konuştuğu bölümler (açılış, tanıtımlar)."""
+    kullanici = f"Şu ana kadarki program:\n{_dokum(gecmis)}\n\nGörevin: {gorev}"
+    return _sor(_sistem(MODERATOR), kullanici)
+
+
+def acilis(gecmis, ekle):
+    """Gerçek bir oturum gibi açılış: konu, ardından konukların tek tek tanıtımı ve selamları."""
+    ekle(MODERATOR["ad"], moderator_metin(
+        gecmis,
+        "Programı aç. İzleyicileri sıcak bir şekilde selamla, programın adının 'Açık Oturum' olduğunu söyle, "
+        "bu akşamki konuyu çarpıcı bir girişle tanıt ve neden önemli olduğunu anlat. Sonunda konuklarını "
+        "tanıtacağını söyle ama henüz kimseyi tanıtma. Bu açılış için 3-4 cümle kurabilirsin, en fazla 60 kelime.",
+    ))
+    for i, p in enumerate(PANELISTLER):
+        sira = "İlk konuğunu" if i == 0 else ("Son konuğunu" if i == len(PANELISTLER) - 1 else "Sıradaki konuğunu")
+        ekle(MODERATOR["ad"], moderator_metin(
+            gecmis,
+            f"{sira} tanıt: {p['ad']} ({p['rol']}). Kim olduğunu ve konuya hangi bakışla geldiğini "
+            "bir televizyon sunucusu gibi doğal ve kısa anlat, sonra adıyla hoş geldin de. "
+            "Önceki tanıtımlardaki kalıpları tekrarlama. En fazla 2 cümle.",
+        ))
+        ekle(p["ad"], panelist_konussun(
+            p, gecmis,
+            "Moderatör seni az önce tanıttı. Kısaca teşekkür edip izleyicileri selamla ve bu konuya bakışını "
+            "tek cümleyle sezdir; tartışmaya henüz girme. En fazla 20 kelime.",
+        ))
+
+
 def moderator_kapanis(gecmis):
     kullanici = (
         f"Şu ana kadarki tartışma:\n{_dokum(gecmis)}\n\n"
@@ -120,10 +149,10 @@ def uret():
 
     sorulmayanlar = list(ADLAR)
 
+    acilis(gecmis, ekle)
     metin, siradaki = moderator_konussun(
         gecmis,
-        "Programı aç: izleyicileri selamla, konuyu çarpıcı bir girişle tanıt, panelistleri tek cümleyle tanıt "
-        "ve ilk soruyu bir paneliste yönelt.",
+        "Tanıtımlar bitti. Tartışmayı başlat: ilk soruyu bir paneliste yönelt.",
         sorulmayanlar,
     )
     ekle(MODERATOR["ad"], metin)
