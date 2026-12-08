@@ -1,6 +1,9 @@
 """2. adım: Seslendirme (TTS)."""
 
+import json
+import os
 import subprocess
+import urllib.request
 from pathlib import Path
 
 from openai import OpenAI
@@ -16,6 +19,21 @@ def sure(dosya):
     return float(cikti.strip())
 
 
+def _elevenlabs(ajan, metin, cikti: Path):
+    """ElevenLabs ile seslendirir. Anahtarı ağ vekili ekler; burada yalnızca yer tutucu gönderilir."""
+    istek = urllib.request.Request(
+        f"https://api.elevenlabs.io/v1/text-to-speech/{ajan['el_ses']}?output_format=mp3_44100_128",
+        data=json.dumps({"text": metin, "model_id": ayarlar.ELEVENLABS_MODELI, "language_code": "tr"}).encode(),
+        headers={"xi-api-key": os.environ.get("ELEVENLABS_API_KEY", "proxy-injected"),
+                 "Content-Type": "application/json"},
+    )
+    mp3 = cikti.with_suffix(".mp3")
+    with urllib.request.urlopen(istek, timeout=120) as cevap:
+        mp3.write_bytes(cevap.read())
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(mp3), str(cikti)], check=True)
+    mp3.unlink()
+
+
 def seslendir(konusmalar, klasor: Path):
     """Her konuşma satırını konuşmacının sesiyle WAV dosyasına çevirir."""
     klasor.mkdir(parents=True, exist_ok=True)
@@ -28,6 +46,9 @@ def seslendir(konusmalar, klasor: Path):
             print(f"  ses {i + 1}/{len(konusmalar)} ({ajan['ad']})", flush=True)
             ham = klasor / f"{i:03d}_ham.wav"
             for deneme in range(3):  # model nadiren boş ses döndürebiliyor
+                if ayarlar.SES_SAGLAYICI == "elevenlabs":
+                    _elevenlabs(ajan, satir["metin"], ham)
+                    break
                 ek = {}
                 if ayarlar.SES_MODELI.startswith("gpt-"):  # tts-1 ses tarzı talimatı almaz
                     ek["instructions"] = ajan["ses_tarzi"] + " Tempolu konuş, gereksiz duraklama yapma."

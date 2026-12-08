@@ -23,6 +23,9 @@ SES_HIZI = 1.0
 # OpenAI modelleri
 METIN_MODELI = "gpt-5.4-mini"
 SES_MODELI = "tts-1"  # en ucuz; daha doğal ama pahalı seçenek: "gpt-4o-mini-tts" (ses tarzı talimatlarını destekler)
+# Seslendirme sağlayıcısı: "openai" ya da "elevenlabs" (ElevenLabs anahtarı ortamın ağ sırlarında olmalı).
+SES_SAGLAYICI = "elevenlabs"
+ELEVENLABS_MODELI = "eleven_v4_turbo"  # yarım kredi; en kaliteli: "eleven_v4"
 ZAMANLAMA_MODELI = "whisper-1"  # altyazıda kelime kelime vurgulama için
 
 # Her konuda panelistlerin savunacağı tutum (ajanların sözlerine müdahale etmez, yalnızca taraflarını belirler).
@@ -39,6 +42,7 @@ TUTUMLAR = {
 AJANLAR = [
     {
         "ad": "ARYA",
+        "el_ses": "NNn9dv8zq2kUo7d3JSGG",  # ElevenLabs: Derya
         "rol": "Moderatör",
         "renk": "#22D3EE",
         "yer": 2,
@@ -51,6 +55,7 @@ AJANLAR = [
     },
     {
         "ad": "ZENON",
+        "el_ses": "WxzalgG0j2cVO7dNY5bf",  # ElevenLabs: Furkan
         "rol": "İyimser ajan",
         "renk": "#3B82F6",
         "yer": 0,
@@ -63,6 +68,7 @@ AJANLAR = [
     },
     {
         "ad": "DELTA",
+        "el_ses": "qe9pmliafciAKKZKKhNq",  # ElevenLabs: Defne
         "rol": "Etik ajanı",
         "renk": "#F43F5E",
         "yer": 1,
@@ -75,6 +81,7 @@ AJANLAR = [
     },
     {
         "ad": "KRONOS",
+        "el_ses": "OIciq9ARoydHCRqUZp3Z",  # ElevenLabs: Servet Ersoy
         "rol": "Pragmatist ajan",
         "renk": "#FACC15",
         "yer": 3,
@@ -87,6 +94,7 @@ AJANLAR = [
     },
     {
         "ad": "SOLA",
+        "el_ses": "LflJkNHolKPCyNvq5NV7",  # ElevenLabs: Elif
         "rol": "Yeni nesil model",
         "renk": "#22C55E",
         "yer": 4,
