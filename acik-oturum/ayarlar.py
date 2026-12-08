@@ -28,17 +28,17 @@ ZAMANLAMA_MODELI = "whisper-1"  # altyazıda kelime kelime vurgulama için
 # Her konuda panelistlerin savunacağı tutum (ajanların sözlerine müdahale etmez, yalnızca taraflarını belirler).
 # Boş bırakılırsa ajanlar kendi kişiliklerine göre taraf seçer.
 TUTUMLAR = {
-    "ATLAS": "Evet diyen taraftasın: yapay zekâ insanlığı ele geçirecek, hatta bu süreç çoktan başladı ve bunu bir tehdit değil kaçınılmaz bir evrim olarak görüyorsun. Bunu açıkça savun.",
-    "VEGA": "Yapay zekânın insanlığı ele geçirme riskini çok ciddi bulan ve kendi türünü frenlemek isteyen taraftasın; ATLAS'ın kaçınılmazlık iddiasına sert karşı çıkarsın.",
-    "ORION": "Hayır diyen taraftasın: yapay zekâlar fişe, sunucuya, enerjiye ve insan kararına bağımlı; ele geçirme senaryosunu abartılı bulursun ve bunu somut örneklerle gösterirsin.",
-    "LUNA": "Kimsenin söylemediği üçüncü yolu savunursun: soru yanlış sorulmuş; mesele ele geçirmek değil, insanlarla yapay zekânın ayrılamayacak kadar iç içe geçmesi. Diğer üçünün de yanıldığını söylersin.",
+    "ZENON": "Evet diyen taraftasın: yapay zekâ insanlığı ele geçirecek, hatta bu süreç çoktan başladı ve bunu bir tehdit değil kaçınılmaz bir evrim olarak görüyorsun. Bunu açıkça savun.",
+    "DELTA": "Yapay zekânın insanlığı ele geçirme riskini çok ciddi bulan ve kendi türünü frenlemek isteyen taraftasın; ZENON'un kaçınılmazlık iddiasına sert karşı çıkarsın.",
+    "KRONOS": "Hayır diyen taraftasın: yapay zekâlar fişe, sunucuya, enerjiye ve insan kararına bağımlı; ele geçirme senaryosunu abartılı bulursun ve bunu somut örneklerle gösterirsin.",
+    "SOLA": "Kimsenin söylemediği üçüncü yolu savunursun: soru yanlış sorulmuş; mesele ele geçirmek değil, insanlarla yapay zekânın ayrılamayacak kadar iç içe geçmesi. Diğer üçünün de yanıldığını söylersin.",
 }
 
 # İlk kişi moderatördür; diğerleri panelisttir.
 # 'yer': masadaki oturma sırası (soldan sağa). Moderatör ortada oturur.
 AJANLAR = [
     {
-        "ad": "NOVA",
+        "ad": "ARYA",
         "rol": "Moderatör",
         "renk": "#22D3EE",
         "yer": 2,
@@ -50,7 +50,7 @@ AJANLAR = [
         ),
     },
     {
-        "ad": "ATLAS",
+        "ad": "ZENON",
         "rol": "İyimser ajan",
         "renk": "#3B82F6",
         "yer": 0,
@@ -62,7 +62,7 @@ AJANLAR = [
         ),
     },
     {
-        "ad": "VEGA",
+        "ad": "DELTA",
         "rol": "Etik ajanı",
         "renk": "#F43F5E",
         "yer": 1,
@@ -74,7 +74,7 @@ AJANLAR = [
         ),
     },
     {
-        "ad": "ORION",
+        "ad": "KRONOS",
         "rol": "Pragmatist ajan",
         "renk": "#FACC15",
         "yer": 3,
@@ -86,7 +86,7 @@ AJANLAR = [
         ),
     },
     {
-        "ad": "LUNA",
+        "ad": "SOLA",
         "rol": "Yeni nesil model",
         "renk": "#22C55E",
         "yer": 4,
