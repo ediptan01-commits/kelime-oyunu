@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>YZ TV profil</title>
+<style>
+  html,body{margin:0;width:1080px;height:1080px;background:#000;overflow:hidden;font-family:Inter,"Segoe UI",Arial,sans-serif}
+  .kart{position:relative;width:1080px;height:1080px;
+        background:radial-gradient(circle at 50% 45%,#0b2a3c 0%,#041019 45%,#01040a 75%)}
+  svg{position:absolute;inset:0}
+  .yazi{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center}
+  .yz{font-weight:900;font-size:330px;line-height:.9;color:#fff;letter-spacing:-.01em;
+      text-shadow:0 0 28px rgba(103,232,249,.95),0 0 80px rgba(34,211,238,.6)}
+  .tv{margin-top:26px;font-weight:900;font-size:150px;line-height:1;color:#020617;background:#67e8f9;
+      padding:10px 46px 16px;border-radius:34px;letter-spacing:.06em;box-shadow:0 0 50px #22d3ee,0 0 120px rgba(34,211,238,.5)}
+  .ikon .yazi{top:56%}
+  .ikon .yz{font-size:270px}
+  .ikon .tv{font-size:120px;margin-top:20px;border-radius:28px}
+</style></head>
+<body><div class="kart" id="kart">
+<svg viewBox="0 0 1080 1080">
+  <defs><filter id="p" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <g fill="none" stroke="#22d3ee" filter="url(#p)">
+    <circle cx="540" cy="540" r="470" stroke-width="7" opacity=".95"/>
+    <circle cx="540" cy="540" r="430" stroke-width="2" opacity=".45"/>
+  </g>
+  <g id="bas" fill="none" stroke="#a5f3fc" stroke-width="5" filter="url(#p)" opacity=".95"></g>
+</svg>
+<div class="yazi"><div class="yz">YZ</div><div class="tv">TV</div></div>
+</div>
+<script>
+// "ikon" sürümü: yazının üstünde küçük bir hologram kafa (ikosahedron tel kafes izdüşümü)
+if (location.hash === '#ikon') {
+  document.getElementById('kart').classList.add('ikon');
+  const g = document.getElementById('bas'), cx = 540, cy = 225, r = 88, ns = 'http://www.w3.org/2000/svg';
+  const t = (1 + Math.sqrt(5)) / 2;
+  let v = [[-1,t,0],[1,t,0],[-1,-t,0],[1,-t,0],[0,-1,t],[0,1,t],[0,-1,-t],[0,1,-t],[t,0,-1],[t,0,1],[-t,0,-1],[-t,0,1]];
+  const a = 0.5, b = 0.35;
+  v = v.map(([x,y,z]) => { const n = Math.hypot(x,y,z); x/=n; y/=n; z/=n;
+    let x1 = x*Math.cos(a)+z*Math.sin(a), z1 = -x*Math.sin(a)+z*Math.cos(a);
+    let y1 = y*Math.cos(b)-z1*Math.sin(b); return [cx + x1*r, cy - y1*r]; });
+  for (let i = 0; i < 12; i++) for (let j = i + 1; j < 12; j++) {
+    const d = Math.hypot(v[i][0]-v[j][0], v[i][1]-v[j][1]);
+    if (d < r * 1.13) { const l = document.createElementNS(ns, 'line');
+      l.setAttribute('x1', v[i][0]); l.setAttribute('y1', v[i][1]); l.setAttribute('x2', v[j][0]); l.setAttribute('y2', v[j][1]); g.append(l); }
+  }
+  const o = document.createElementNS(ns, 'circle'); o.setAttribute('cx', cx); o.setAttribute('cy', cy); o.setAttribute('r', r + 14);
+  o.setAttribute('stroke', '#22d3ee'); o.setAttribute('stroke-width', '3'); o.setAttribute('opacity', '.6'); g.append(o);
+}
+</script></body></html>

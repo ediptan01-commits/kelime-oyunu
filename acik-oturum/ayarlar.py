@@ -11,6 +11,9 @@ TUR_SAYISI = 4
 # Her konuşmanın uzunluk sınırı (videonun süresini belirler).
 KONUSMA_SINIRI = "En fazla 2 kısa cümle kur; toplamda 30 kelimeyi asla geçme."
 
+# Videoda görünen kanal logosu (son kelime kutu içinde gösterilir). Boş bırakılırsa logo çıkmaz.
+KANAL_ADI = "YZ TV"
+
 # Video biçimi: dikey (Reels/TikTok/Shorts) için 1080x1920, yatay için 1920x1080.
 GENISLIK, YUKSEKLIK = 1080, 1920
 FPS = 30

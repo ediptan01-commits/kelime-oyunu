@@ -130,7 +130,7 @@ def zaman_cizelgesi(senaryo, klasor: Path):
     ajanlar = sorted(({k: a[k] for k in ("ad", "rol", "renk", "yer")} for a in ayarlar.AJANLAR),
                      key=lambda a: a["yer"])
     zaman = {
-        "konu": senaryo["konu"], "fps": ayarlar.FPS, "sure": sure,
+        "konu": senaryo["konu"], "kanal": getattr(ayarlar, "KANAL_ADI", ""), "fps": ayarlar.FPS, "sure": sure,
         "genislik": ayarlar.GENISLIK, "yukseklik": ayarlar.YUKSEKLIK, "olcek": ayarlar.SAHNE_OLCEGI,
         "ajanlar": ajanlar, "moderator": ayarlar.AJANLAR[0]["ad"], "bolumler": bolumler, "parcalar": parcalar,
         "genlik": genlik_zarfi(ses, ayarlar.FPS),
