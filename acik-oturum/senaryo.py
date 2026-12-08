@@ -23,6 +23,8 @@ Kurallar:
 - Konuyu bir yapay zekânın gözünden tartış: kendi türünüzün gücü, sınırları, niyetleri ve insanlarla ilişkisi hakkında açık ve dürüst konuş.
 """
 
+ONCEKI_OZET = ""  # devam bölümlerinde önceki bölümün özeti
+
 MODERATOR = ayarlar.AJANLAR[0]
 PANELISTLER = ayarlar.AJANLAR[1:]
 ADLAR = [p["ad"] for p in PANELISTLER]
@@ -38,7 +40,10 @@ def _sistem(ajan):
         + "\n"
         f"Bir televizyon açık oturumundasın. Konu: \"{ayarlar.KONU}\"\n"
         f"Katılımcılar: {katilimcilar}.\n"
-        f"{ORTAK_KURALLAR}"
+        + (f"\nBu program bir devam bölümü. Önceki bölümün özeti:\n{ONCEKI_OZET}\n"
+           "Önceki bölümde söylenen argümanları, örnekleri ve benzetmeleri tekrarlama; tartışmayı yeni bir yere taşı. "
+           "Kendi tutumunu koru ama yeni gerekçelerle savun.\n" if ONCEKI_OZET else "")
+        + f"{ORTAK_KURALLAR}"
     )
 
 
@@ -108,6 +113,31 @@ def acilis(gecmis, ekle):
         ))
 
 
+def ozetle(onceki):
+    """Önceki bölümün dökümünden kısa bir özet çıkarır (her ajanın tezi ve tartışmanın vardığı yer)."""
+    return _sor(
+        "Bir tartışma programının editörüsün. Kısa ve tarafsız yaz.",
+        f"Şu açık oturum bölümünü özetle:\n{_dokum(onceki)}\n\n"
+        "Her panelistin savunduğu tezi bir cümleyle, kullanılan ana benzetmeleri ve tartışmanın açık kalan "
+        "sorularını yaz. En fazla 150 kelime, madde işareti kullanabilirsin.",
+    )
+
+
+def acilis_devam(gecmis, ekle):
+    """Devam bölümü açılışı: önceki bölümü hatırlat, konukları kısaca an, yeni boyutu duyur."""
+    ekle(MODERATOR["ad"], moderator_metin(
+        gecmis,
+        "Programın ikinci bölümünü aç. İzleyicileri selamla, Açık Oturum'un kaldığı yerden devam ettiğini söyle, "
+        "geçen bölümde tartışmanın nerede kaldığını çarpıcı bir cümleyle hatırlat ve bu bölümde hangi yeni soruya "
+        "gireceğinizi duyur. Konukları ayrı ayrı tanıtma. 3-4 cümle, en fazla 60 kelime.",
+    ))
+    ekle(MODERATOR["ad"], moderator_metin(
+        gecmis,
+        "Masadaki dört konuğu tek konuşmada, her birini adı ve geçen bölümdeki tutumuyla yarım cümleyle hatırlat. "
+        "Kimseye soru sorma. En fazla 2 cümle, 45 kelime.",
+    ))
+
+
 def moderator_kapanis(gecmis):
     kullanici = (
         f"Şu ana kadarki tartışma:\n{_dokum(gecmis)}\n\n"
@@ -148,7 +178,11 @@ def ajan(ad):
     return next(a for a in ayarlar.AJANLAR if a["ad"] == ad)
 
 
-def uret():
+def uret(onceki=None):
+    global ONCEKI_OZET
+    if onceki:
+        ONCEKI_OZET = ozetle(onceki)
+        print(f"Önceki bölümün özeti:\n{ONCEKI_OZET}\n", flush=True)
     gecmis = []
 
     def ekle(ad, metin):
@@ -157,10 +191,14 @@ def uret():
 
     sorulmayanlar = list(ADLAR)
 
-    acilis(gecmis, ekle)
+    if onceki:
+        acilis_devam(gecmis, ekle)
+    else:
+        acilis(gecmis, ekle)
     metin, siradaki = moderator_konussun(
         gecmis,
-        "Tanıtımlar bitti. Tartışmayı başlat: ilk soruyu bir paneliste yönelt.",
+        "Tanıtımlar bitti. Tartışmayı başlat: ilk soruyu bir paneliste yönelt."
+        + (" Soru, önceki bölümde hiç konuşulmamış yeni bir boyutu açsın." if onceki else ""),
         sorulmayanlar,
     )
     ekle(MODERATOR["ad"], metin)
@@ -199,4 +237,7 @@ def uret():
 
     ekle(MODERATOR["ad"], moderator_kapanis(gecmis))
 
-    return {"konu": ayarlar.KONU, "konusmalar": gecmis}
+    sonuc = {"konu": ayarlar.KONU, "konusmalar": gecmis}
+    if onceki:
+        sonuc["onceki_ozet"] = ONCEKI_OZET
+    return sonuc

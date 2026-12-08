@@ -5,6 +5,7 @@ Kullanım:
     python uret.py --konu "Sosyal medya yasaklanmalı mı?"
     python uret.py --yeni-senaryo       # mevcut senaryoyu silip baştan yazdırır
     python uret.py --yatay              # 1920x1080 yatay video (varsayılan dikey 1080x1920)
+    python uret.py --bolum 2 --onceki senaryolar/x.json   # önceki bölümün devamı
 
 Adımlar önbelleklidir: bir adım yarıda kalırsa tekrar çalıştırınca kaldığı yerden devam eder.
 """
@@ -30,6 +31,9 @@ def main():
     p.add_argument("--tur", type=int, default=ayarlar.TUR_SAYISI)
     p.add_argument("--yeni-senaryo", action="store_true")
     p.add_argument("--yatay", action="store_true")
+    p.add_argument("--bolum", type=int, default=1, help="bölüm numarası (2 ve sonrası devam bölümüdür)")
+    p.add_argument("--onceki", help="önceki bölümün senaryo.json dosyası")
+    p.add_argument("--sadece-senaryo", action="store_true", help="yalnızca metni yazdırıp dur")
     a = p.parse_args()
     ayarlar.KONU, ayarlar.TUR_SAYISI = a.konu, a.tur
     if a.yatay:
@@ -39,7 +43,7 @@ def main():
     import senaryo
     import video
 
-    kok = Path(__file__).parent / "cikti" / kisa_ad(a.konu)
+    kok = Path(__file__).parent / "cikti" / (kisa_ad(a.konu) + (f"-bolum-{a.bolum}" if a.bolum > 1 else ""))
     kok.mkdir(parents=True, exist_ok=True)
     senaryo_dosyasi = kok / "senaryo.json"
 
@@ -52,8 +56,13 @@ def main():
         sen = json.loads(senaryo_dosyasi.read_text())
         print("  (kayıtlı senaryo kullanılıyor)")
     else:
-        sen = senaryo.uret()
+        onceki = json.loads(Path(a.onceki).read_text())["konusmalar"] if a.onceki else None
+        sen = senaryo.uret(onceki)
+        if a.bolum > 1:
+            sen["konu"] = f"{a.konu} · {a.bolum}. Bölüm"
         senaryo_dosyasi.write_text(json.dumps(sen, ensure_ascii=False, indent=2))
+    if a.sadece_senaryo:
+        return
 
     print("2/3 Seslendiriliyor...")
     medya.seslendir(sen["konusmalar"], kok / "sesler")
