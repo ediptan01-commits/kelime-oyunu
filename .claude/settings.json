@@ -1,12 +1,12 @@
 {
   "enabledPlugins": {
-    "ecc@ecc": true
+    "ecc-lite@ecc-lite": true
   },
   "extraKnownMarketplaces": {
-    "ecc": {
+    "ecc-lite": {
       "source": {
         "source": "github",
-        "repo": "affaan-m/everything-claude-code"
+        "repo": "ediptan01-commits/ecc-lite"
       }
     }
   }
