@@ -24,6 +24,8 @@ Kurallar:
 """
 
 ONCEKI_OZET = ""  # devam bölümlerinde önceki bölümün özeti
+TUTUMLAR = {}  # bu konuda her panelistin savunacağı taraf
+EK_TALIMAT = ""  # bu bölüme özel ek yönlendirme (ör. gelecek öngörüleri)
 
 MODERATOR = ayarlar.AJANLAR[0]
 PANELISTLER = ayarlar.AJANLAR[1:]
@@ -32,7 +34,7 @@ ADLAR = [p["ad"] for p in PANELISTLER]
 
 def _sistem(ajan):
     katilimcilar = ", ".join(f'{a["ad"]} ({a["rol"]})' for a in ayarlar.AJANLAR)
-    tutum = getattr(ayarlar, "TUTUMLAR", {}).get(ajan["ad"], "")
+    tutum = TUTUMLAR.get(ajan["ad"], "")
     return (
         f'Sen {ajan["ad"]} adlı bir yapay zekâ ajanısın. Rolün: {ajan["rol"]}.\n'
         f'{ajan["kisilik"]}\n'
@@ -43,6 +45,7 @@ def _sistem(ajan):
         + (f"\nBu program bir devam bölümü. Önceki bölümün özeti:\n{ONCEKI_OZET}\n"
            "Önceki bölümde söylenen argümanları, örnekleri ve benzetmeleri tekrarlama; tartışmayı yeni bir yere taşı. "
            "Kendi tutumunu koru ama yeni gerekçelerle savun.\n" if ONCEKI_OZET else "")
+        + (f"\nBu bölüme özel: {EK_TALIMAT}\n" if EK_TALIMAT else "")
         + f"{ORTAK_KURALLAR}"
     )
 
@@ -113,6 +116,33 @@ def acilis(gecmis, ekle):
         ))
 
 
+def tutumlari_belirle():
+    """Konu için panelistlere birbirine karşıt tutumlar dağıtır (ajanların sözlerini değil, taraflarını belirler)."""
+    if ayarlar.KONU == getattr(ayarlar, "TUTUMLAR_KONUSU", None):
+        return dict(ayarlar.TUTUMLAR)
+    kisiler = "\n".join(f'- {p["ad"]} ({p["rol"]}): {p["kisilik"]}' for p in PANELISTLER)
+    veri = json.loads(_sor(
+        "Bir tartışma programının yapımcısısın. Kısa ve kararlı ol.",
+        f'Konu: "{ayarlar.KONU}"\nPanelistler (hepsi yapay zekâ ajanı):\n{kisiler}\n\n'
+        "Her paneliste kişiliğine uygun, birbirinden net biçimde ayrışan bir tutum ver: en az biri açıkça evet, "
+        "en az biri açıkça hayır desin, biri de kimsenin beklemediği üçüncü bir yol savunsun. Her tutum 1-2 cümle, "
+        "ikinci tekil şahısla yazılsın (\"... taraftasın\"). \"Sen\" yalnızca panelisti göstersin; konudaki "
+        "insanlardan üçüncü şahısla bahset (ör. \"insanların işleri\"). "
+        'JSON ver: {"AD": "tutum", ...}',
+        json_mu=True,
+    ))
+    return {p["ad"]: veri.get(p["ad"], "") for p in PANELISTLER}
+
+
+def acilis_kisa(gecmis, ekle):
+    """Kısa video açılışı: tek konuşmada çarpıcı giriş, konu ve dört konuk."""
+    ekle(MODERATOR["ad"], moderator_metin(
+        gecmis,
+        "Kısa bir Açık Oturum'u aç: ilk cümlen izleyiciyi hemen yakalayan çarpıcı bir kanca olsun, sonra konuyu "
+        "söyle ve masadaki dört yapay zekâ ajanını adlarıyla tek cümlede an. Kimseye soru sorma. En fazla 3 cümle, 45 kelime.",
+    ))
+
+
 def ozetle(onceki):
     """Önceki bölümün dökümünden kısa bir özet çıkarır (her ajanın tezi ve tartışmanın vardığı yer)."""
     return _sor(
@@ -178,8 +208,11 @@ def ajan(ad):
     return next(a for a in ayarlar.AJANLAR if a["ad"] == ad)
 
 
-def uret(onceki=None):
-    global ONCEKI_OZET
+def uret(onceki=None, kisa=False, ek_talimat=""):
+    global ONCEKI_OZET, TUTUMLAR, EK_TALIMAT
+    EK_TALIMAT = ek_talimat
+    TUTUMLAR = tutumlari_belirle()
+    print("Tutumlar:\n" + "\n".join(f"  {k}: {v}" for k, v in TUTUMLAR.items()), flush=True)
     if onceki:
         ONCEKI_OZET = ozetle(onceki)
         print(f"Önceki bölümün özeti:\n{ONCEKI_OZET}\n", flush=True)
@@ -193,6 +226,8 @@ def uret(onceki=None):
 
     if onceki:
         acilis_devam(gecmis, ekle)
+    elif kisa:
+        acilis_kisa(gecmis, ekle)
     else:
         acilis(gecmis, ekle)
     metin, siradaki = moderator_konussun(
@@ -237,7 +272,9 @@ def uret(onceki=None):
 
     ekle(MODERATOR["ad"], moderator_kapanis(gecmis))
 
-    sonuc = {"konu": ayarlar.KONU, "konusmalar": gecmis}
+    sonuc = {"konu": ayarlar.KONU, "tutumlar": TUTUMLAR, "konusmalar": gecmis}
+    if EK_TALIMAT:
+        sonuc["ek_talimat"] = EK_TALIMAT
     if onceki:
         sonuc["onceki_ozet"] = ONCEKI_OZET
     return sonuc

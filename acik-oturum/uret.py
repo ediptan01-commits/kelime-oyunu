@@ -33,9 +33,11 @@ def main():
     p.add_argument("--yatay", action="store_true")
     p.add_argument("--bolum", type=int, default=1, help="bölüm numarası (2 ve sonrası devam bölümüdür)")
     p.add_argument("--onceki", help="önceki bölümün senaryo.json dosyası")
+    p.add_argument("--kisa", action="store_true", help="3 dakikanın altında kısa video (Shorts/Reels)")
+    p.add_argument("--ek-talimat", default="", help="bu bölüme özel ek yönlendirme")
     p.add_argument("--sadece-senaryo", action="store_true", help="yalnızca metni yazdırıp dur")
     a = p.parse_args()
-    ayarlar.KONU, ayarlar.TUR_SAYISI = a.konu, a.tur
+    ayarlar.KONU, ayarlar.TUR_SAYISI = a.konu, (2 if a.kisa and a.tur == ayarlar.TUR_SAYISI else a.tur)
     if a.yatay:
         ayarlar.GENISLIK, ayarlar.YUKSEKLIK = 1920, 1080
 
@@ -43,7 +45,7 @@ def main():
     import senaryo
     import video
 
-    kok = Path(__file__).parent / "cikti" / (kisa_ad(a.konu) + (f"-bolum-{a.bolum}" if a.bolum > 1 else ""))
+    kok = Path(__file__).parent / "cikti" / (kisa_ad(a.konu) + (f"-bolum-{a.bolum}" if a.bolum > 1 else "") + ("-kisa" if a.kisa else ""))
     kok.mkdir(parents=True, exist_ok=True)
     senaryo_dosyasi = kok / "senaryo.json"
 
@@ -57,7 +59,7 @@ def main():
         print("  (kayıtlı senaryo kullanılıyor)")
     else:
         onceki = json.loads(Path(a.onceki).read_text())["konusmalar"] if a.onceki else None
-        sen = senaryo.uret(onceki)
+        sen = senaryo.uret(onceki, kisa=a.kisa, ek_talimat=a.ek_talimat)
         if a.bolum > 1:
             sen["konu"] = f"{a.konu} · {a.bolum}. Bölüm"
         senaryo_dosyasi.write_text(json.dumps(sen, ensure_ascii=False, indent=2))
@@ -66,6 +68,12 @@ def main():
 
     print("2/3 Seslendiriliyor...")
     medya.seslendir(sen["konusmalar"], kok / "sesler")
+
+    tahmini = video.GIRIS + video.CIKIS + sum(s["sure"] for s in sen["konusmalar"]) \
+        + video.DURAKLAMA * (len(sen["konusmalar"]) - 1)
+    print(f"  tahmini süre: {int(tahmini // 60)} dk {int(tahmini % 60)} sn")
+    if a.kisa and tahmini > ayarlar.KISA_SURE_SINIRI:
+        raise SystemExit(f"Kısa video sınırı aşılıyor ({tahmini:.0f} sn > {ayarlar.KISA_SURE_SINIRI} sn); çizim yapılmadı.")
 
     print("3/3 3D sahne kaydediliyor...")
     cikti = kok / f"acik-oturum-{'yatay' if a.yatay else 'dikey'}.mp4"

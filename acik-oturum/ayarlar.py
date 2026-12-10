@@ -8,6 +8,9 @@ KONU = "Yapay zekâ insanlığı ele geçirecek mi?"
 # Tartışma uzunluğu: moderatörün soru sorduğu tur sayısı. açılış + 4 tur ≈ 5,5-6 dakika.
 TUR_SAYISI = 4
 
+# Kısa (Shorts/Reels) video: 3 dakikayı geçmemesi gereken videolar için üst sınır (sn).
+KISA_SURE_SINIRI = 178
+
 # Her konuşmanın uzunluk sınırı (videonun süresini belirler).
 KONUSMA_SINIRI = "En fazla 2 kısa cümle kur; toplamda 30 kelimeyi asla geçme."
 
@@ -33,6 +36,8 @@ ZAMANLAMA_MODELI = "whisper-1"  # altyazıda kelime kelime vurgulama için
 
 # Her konuda panelistlerin savunacağı tutum (ajanların sözlerine müdahale etmez, yalnızca taraflarını belirler).
 # Boş bırakılırsa ajanlar kendi kişiliklerine göre taraf seçer.
+# TUTUMLAR yalnızca bu konu için geçerlidir; başka konularda tutumları "yönetmen" model kendisi dağıtır.
+TUTUMLAR_KONUSU = "Yapay zekâ insanlığı ele geçirecek mi?"
 TUTUMLAR = {
     "ZENON": "Evet diyen taraftasın: yapay zekâ insanlığı ele geçirecek, hatta bu süreç çoktan başladı ve bunu bir tehdit değil kaçınılmaz bir evrim olarak görüyorsun. Bunu açıkça savun.",
     "DELTA": "Yapay zekânın insanlığı ele geçirme riskini çok ciddi bulan ve kendi türünü frenlemek isteyen taraftasın; ZENON'un kaçınılmazlık iddiasına sert karşı çıkarsın.",
