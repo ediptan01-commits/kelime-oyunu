@@ -38,6 +38,8 @@ def main():
     p.add_argument("--sadece-senaryo", action="store_true", help="yalnızca metni yazdırıp dur")
     a = p.parse_args()
     ayarlar.KONU, ayarlar.TUR_SAYISI = a.konu, (2 if a.kisa and a.tur == ayarlar.TUR_SAYISI else a.tur)
+    if a.kisa:
+        ayarlar.SES_HIZI = ayarlar.KISA_SES_HIZI
     if a.yatay:
         ayarlar.GENISLIK, ayarlar.YUKSEKLIK = 1920, 1080
 
@@ -65,6 +67,9 @@ def main():
         senaryo_dosyasi.write_text(json.dumps(sen, ensure_ascii=False, indent=2))
     if a.sadece_senaryo:
         return
+
+    if a.kisa:
+        video.GIRIS, video.DURAKLAMA, video.CIKIS = ayarlar.KISA_BOSLUKLAR
 
     print("2/3 Seslendiriliyor...")
     medya.seslendir(sen["konusmalar"], kok / "sesler")

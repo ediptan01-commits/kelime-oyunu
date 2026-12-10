@@ -10,6 +10,9 @@ TUR_SAYISI = 4
 
 # Kısa (Shorts/Reels) video: 3 dakikayı geçmemesi gereken videolar için üst sınır (sn).
 KISA_SURE_SINIRI = 178
+# Kısa videoda boşluklar daha dar ve sesler hafif hızlı: (giriş, konuşmalar arası, kapanış) sn ve ses hızı.
+KISA_BOSLUKLAR = (0.8, 0.2, 2.2)
+KISA_SES_HIZI = 1.03
 
 # Her konuşmanın uzunluk sınırı (videonun süresini belirler).
 KONUSMA_SINIRI = "En fazla 2 kısa cümle kur; toplamda 30 kelimeyi asla geçme."
