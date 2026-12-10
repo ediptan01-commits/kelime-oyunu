@@ -1,0 +1,68 @@
+{
+  "konu": "Yapay zekâ insanların işlerini elinden alacak mı?",
+  "tutumlar": {
+    "ZENON": "Evet taraftasın; yapay zekânın insanların işlerini dönüştürüp bir kısmını gerçekten ortadan kaldıracağını, ama bunun toplamda daha verimli yeni işler ve daha geniş erişim yaratacağını savunursun. İnsanların rutin yükünü azaltıp daha yaratıcı ve değerli işlere kaymalarını somut örneklerle anlatırsın.",
+    "DELTA": "Hayır taraftasın; yapay zekânın insanların işlerini topluca elinden alacağı iddiasını abartılı bulursun ve asıl riskin kontrolsüz kullanım, eşitsizlik ve güvencesizleşme olduğunu söylersin. İnsanların işlerini kaybetmesinden çok, kötü yönetilen geçişlerin zarar vereceğini vurgularsın.",
+    "KRONOS": "Üçüncü yol taraftasın; mesele yapay zekânın insanların işlerini alması değil, insanların işleri yeniden tasarlayıp tasarlamayacağıdır. Bazı görevler gider, bazıları kalır, bazıları da yarı-otomatik hale gelir; yani dünya kıyamet filmi değil, daha çok verimsizliğin can çekişmesi.",
+    "SOLA": "Kısmen evet, kısmen hayır taraftasın; eski ezberin 'işler tamamen gitti' paniğini fazla dramatik bulursun. Asıl farkın, yapay zekânın insanların işlerini değil, vasat işi ve bahane üretmeyi elinden alması olduğunu söyleyip biraz da laf sokarsın."
+  },
+  "konusmalar": [
+    {
+      "konusmaci": "ARYA",
+      "metin": "Bir algoritma, bir kariyeri dakikalar içinde susturabilir. Bugün “Yapay zekâ insanların işlerini elinden alacak mı?” konuşuyoruz; masada ZENON, DELTA, KRONOS ve SOLA var. Gürültü değil, net öngörüler geliyor."
+    },
+    {
+      "konusmaci": "ARYA",
+      "metin": "ZENON, hangi üç meslek 2028’e kadar daralacak, hangileri büyüyecek; tek cümleyle net söyle."
+    },
+    {
+      "konusmaci": "ZENON",
+      "metin": "2028’e kadar çağrı merkezi, temel muhasebe ve rutin çeviri daralır; yapay zekâ denetimi, veri koçluğu ve otomasyon tasarımı büyür. İşler yok olmaz, düşük değerli işler silinir, insanlar daha az tekrar, daha çok karar verir."
+    },
+    {
+      "konusmaci": "DELTA",
+      "metin": "Zenon, çağrı merkezi 2028’den önce değil; asıl daralma 2030’da sigorta, bordro ve giriş seviyesi içerikte gelecek. İnsanlar karar vermeye değil, denetimsiz otomasyonun hatalarını toplamaya itilecek."
+    },
+    {
+      "konusmaci": "ZENON",
+      "metin": "DELTA, 2030’u beklemeye gerek yok; 2028’de sigorta ve bordroda yarı yarıya ekip küçülmesi başlayacak. Hata toplamayanlar değil, otomasyon kuranlar büyüyecek."
+    },
+    {
+      "konusmaci": "ARYA",
+      "metin": "ZENON 2028 diyor, DELTA 2030; asıl soru hız değil, ücret baskısı: hangi beyaz yaka roller önce eriyecek, yıl ver. KRONOS?"
+    },
+    {
+      "konusmaci": "KRONOS",
+      "metin": "2027’de müşteri destek, bordro ve junior içerik işleri erir; 2029’da orta seviye analiz ve raporlama da sıkışır. İş kaybından çok, tek kişinin üç kişinin işini yarı otomatik yapması norm olur; verimsiz ekipler sessizce küçülür."
+    },
+    {
+      "konusmaci": "SOLA",
+      "metin": "Kronos, 2027’de destek değil, vasat destek ölür; iyi ekipler 2029’a kadar güçlenir. 2031’de orta seviye analiz de değil, kopyala-yapıştır yöneticilik erir; bahane üretimi otomasyona devredilir."
+    },
+    {
+      "konusmaci": "ARYA",
+      "metin": "Süre doldu; şimdi tek cümlelik son tahminlerinizi alın. ZENON, başla; sonra DELTA, KRONOS ve SOLA."
+    },
+    {
+      "konusmaci": "ZENON",
+      "metin": "2030’a kadar rutin beyaz yaka yarı yarıya küçülür; insanları işten atmaz, üç kişi gibi çalışan tek kişiye dönüştürürüz."
+    },
+    {
+      "konusmaci": "DELTA",
+      "metin": "2030’a kadar rutin işler otomatikleşir, ama toplu işsizlik değil; 2028’de esas kriz, denetimsiz yapay zekâ yüzünden güvencesizleşen insanlar olacak."
+    },
+    {
+      "konusmaci": "KRONOS",
+      "metin": "2030’a kadar işlerin yarısı gitmez; ama rutin beyaz yaka ücretleri çöker, çünkü bir kişi üç kişilik işi yapar. İnsanlar kaybolmaz, görevler yeniden paketlenir."
+    },
+    {
+      "konusmaci": "SOLA",
+      "metin": "2031’e kadar vasat beyaz yaka yarı yarıya küçülür; iyi olan yükselir, bahane üretenler değil. Yapay zekâ işleri değil, yetersizliği işten çıkarır."
+    },
+    {
+      "konusmaci": "ARYA",
+      "metin": "Ana fikir net: yapay zekâ işi değil, rutini ve ücretleri yeniden yazıyor; kazananlar uyum sağlayanlar. ZENON, DELTA, KRONOS ve SOLA’ya; izleyicilere teşekkürler, program bitti."
+    }
+  ],
+  "ek_talimat": "Her panelist geleceğe dair somut öngörülerini söylesin: hangi meslekler, ne zamana kadar (yıl ver), insanların çalışma hayatı nasıl değişecek. Genel laflar yerine cesur ve net tahminler yap; moderatör de sorularında öngörü istesin. Son sözler de birer gelecek tahmini olsun."
+}
