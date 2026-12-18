@@ -2,7 +2,9 @@
 """Download one licensed photo for each of the 50 stops in tools/places.json.
 
 * Entries with "unsplash" use the Unsplash image CDN (Unsplash License).
-* Entries with "wiki" use the lead photo of the English Wikipedia article,
+* Entries with "file" use that Wikimedia Commons file (the photo chosen once
+  and pinned, so builds do not depend on Commons search).
+* Otherwise entries with "wiki" use the lead photo of the English Wikipedia article,
   taken from Wikimedia Commons, and only when its licence is free to reuse
   (public domain, CC0, CC BY or CC BY-SA; never NC or ND).
 
@@ -129,7 +131,13 @@ def commons_search(query):
     return [hit["title"].split(":", 1)[1] for hit in data["query"]["search"]]
 
 
-def from_wikipedia(titles, match, exclude=()):
+def from_wikipedia(titles, match, exclude=(), pinned=None):
+    if pinned:  # the photo chosen once and kept, so builds need no search
+        found = commons_file(pinned)
+        if found:
+            USED.add(pinned)
+            return found
+        print(f"  pinned file unusable, searching: {pinned}", flush=True)
     tried = set()
     sources = [lambda t=t: wiki_candidates(t) for t in titles]
     sources += [lambda t=t: commons_search(t + " Turkey") for t in titles]
@@ -171,7 +179,7 @@ def main():
     credits, failed = [], []
     for i, place in enumerate(PLACES, 1):
         try:
-            source = from_unsplash(*place["unsplash"]) if "unsplash" in place else from_wikipedia(place["wiki"], place.get("match"), place.get("exclude", ()))
+            source = from_unsplash(*place["unsplash"]) if "unsplash" in place else from_wikipedia(place["wiki"], place.get("match"), place.get("exclude", ()), place.get("file"))
             if not source:
                 raise RuntimeError("no free-licensed JPEG photo found")
             blob = get(source.pop("url"), binary=True)
