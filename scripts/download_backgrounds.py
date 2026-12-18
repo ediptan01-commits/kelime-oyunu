@@ -54,8 +54,16 @@ def get(url, binary=False):
 
 
 def api(host, **params):
-    params.update(format="json", formatversion="2")
-    return get(f"https://{host}/w/api.php?" + urllib.parse.urlencode(params))
+    params.update(format="json", formatversion="2", maxlag="5")
+    url = f"https://{host}/w/api.php?" + urllib.parse.urlencode(params)
+    for attempt in range(6):
+        data = get(url)
+        if "query" in data:
+            return data
+        # Rate limits and lag come back as HTTP 200 with an "error" object.
+        print(f"  retry {host}: {data.get('error', {}).get('code', 'no query')}", flush=True)
+        time.sleep(10 * (attempt + 1))
+    raise RuntimeError(f"{url}: {data.get('error', data)}")
 
 
 def strip_html(text):

@@ -3,7 +3,7 @@ name: Play Store screenshots
 on:
   push:
     branches: ['claude/**']
-    paths: ['tools/store_screenshots/**', '.github/workflows/store-screenshots.yml']
+    paths: ['tools/store_screenshots/**', 'scripts/download_backgrounds.py', '.github/workflows/store-screenshots.yml']
   workflow_dispatch:
 
 permissions:
