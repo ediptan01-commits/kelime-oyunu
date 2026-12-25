@@ -6,10 +6,8 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 /// AdMob ad units of Kelime Bul. The app id lives in
 /// scripts/configure_android.py (AndroidManifest meta-data).
-/// The rewarded unit is still Google's public test unit until the real one
-/// is created in AdMob.
 abstract final class AdIds {
-  static const rewardedAndroid = 'ca-app-pub-3940256099942544/5224354917';
+  static const rewardedAndroid = 'ca-app-pub-5866785474078079/1193404262';
   static const bannerAndroid = 'ca-app-pub-5866785474078079/4069005732';
 }
 
