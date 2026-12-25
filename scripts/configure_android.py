@@ -16,9 +16,9 @@ from pathlib import Path
 
 APP_NAME = "Kelime Bul"
 PLAY_APPLICATION_ID = "com.teknolojix.kelime_rotalari"
-# AdMob app id (ca-app-pub-...~...). This is Google's public test app id;
-# replace it with the real one together with the ad units in lib/src/ads.dart.
-ADMOB_APP_ID = "ca-app-pub-3940256099942544~3347511713"
+# AdMob app id of Kelime Bul (ca-app-pub-...~...). Change it together with
+# the ad units in lib/src/ads.dart.
+ADMOB_APP_ID = "ca-app-pub-5866785474078079~1125634859"
 
 manifest = Path("android/app/src/main/AndroidManifest.xml")
 gradle = Path("android/app/build.gradle.kts")

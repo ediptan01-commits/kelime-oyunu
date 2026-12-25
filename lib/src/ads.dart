@@ -4,12 +4,13 @@ import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
-/// AdMob identifiers. The units below are Google's public test units;
-/// replace them with the real units from AdMob before a release. The app id
-/// lives in scripts/configure_android.py (AndroidManifest meta-data).
+/// AdMob ad units of Kelime Bul. The app id lives in
+/// scripts/configure_android.py (AndroidManifest meta-data).
+/// The rewarded unit is still Google's public test unit until the real one
+/// is created in AdMob.
 abstract final class AdIds {
   static const rewardedAndroid = 'ca-app-pub-3940256099942544/5224354917';
-  static const bannerAndroid = 'ca-app-pub-3940256099942544/9214589741';
+  static const bannerAndroid = 'ca-app-pub-5866785474078079/4069005732';
 }
 
 /// The game's ads: optional rewarded videos the player chooses to watch, and
