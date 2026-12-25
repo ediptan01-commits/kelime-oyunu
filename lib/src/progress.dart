@@ -28,6 +28,8 @@ abstract final class Economy {
   static const rocketLetters = 4;
   static const comboWindowSeconds = 10;
   static const comboMaxBonus = 5;
+  static const adCoins = 30; // gold for watching an optional ad
+  static const adsPerDay = 10;
 }
 
 /// The local calendar day as "yyyy-mm-dd".
@@ -88,6 +90,9 @@ class Progress extends ChangeNotifier {
   bool introSeen = false;
   bool remindersOn = false;
   bool reminderAsked = false;
+  // Optional rewarded ads watched today
+  String adDay = '';
+  int adsToday = 0;
 
   /// The clock, replaceable in tests.
   DateTime Function() clock = DateTime.now;
@@ -176,6 +181,8 @@ class Progress extends ChangeNotifier {
     introSeen = j['intro'] as bool? ?? (tutorialDone || stars.isNotEmpty);
     remindersOn = j['reminders'] as bool? ?? false;
     reminderAsked = j['reminderAsked'] as bool? ?? false;
+    adDay = j['adDay'] as String? ?? '';
+    adsToday = j['adsToday'] as int? ?? 0;
   }
 
   Map<String, dynamic> toJson() => {
@@ -218,6 +225,8 @@ class Progress extends ChangeNotifier {
         'intro': introSeen,
         'reminders': remindersOn,
         'reminderAsked': reminderAsked,
+        'adDay': adDay,
+        'adsToday': adsToday,
       };
 
   void save() {
@@ -261,6 +270,31 @@ class Progress extends ChangeNotifier {
   }
 
   bool canPayHint(int price) => freeHints > 0 || coins >= price;
+
+  /// Rewarded ads left today; the count starts again every day.
+  int get adsLeft => Economy.adsPerDay - (adDay == _today ? adsToday : 0);
+
+  void _countAd() {
+    if (adDay != _today) {
+      adDay = _today;
+      adsToday = 0;
+    }
+    adsToday++;
+  }
+
+  /// Reward for an ad watched from the shop.
+  void rewardAdCoins() {
+    _countAd();
+    coins += Economy.adCoins;
+    save();
+  }
+
+  /// Reward for an ad watched when a hint was too expensive.
+  void rewardAdHint() {
+    _countAd();
+    freeHints++;
+    save();
+  }
 
   void recordWord(String word) {
     wordsFound++;

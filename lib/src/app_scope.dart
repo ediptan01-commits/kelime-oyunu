@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import 'ads.dart';
 import 'feedback.dart';
 import 'models.dart';
 import 'progress.dart';
@@ -9,12 +10,14 @@ class AppScope extends InheritedWidget {
   final GameContent content;
   final Progress progress;
   final GameFeedback feedback;
+  final Ads ads;
 
   const AppScope({
     super.key,
     required this.content,
     required this.progress,
     required this.feedback,
+    required this.ads,
     required super.child,
   });
 

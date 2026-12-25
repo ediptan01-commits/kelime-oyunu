@@ -17,7 +17,9 @@ Harf çarkında parmağını gezdirerek Türkçe kelimeler oluşturduğun, kesi�
 - **Mağaza.** Oyun içi altınla harf ve kutu temaları.
 - **İlk açılış eğitimi**, animasyonlu harf uçuşları, konfeti, başarılar ve istatistikler, ses/titreşim ayarları.
 - **Günlük hatırlatma (isteğe bağlı).** Akşam 19:30'da cihazda oluşturulan yerel bildirim; Ayarlar'dan kapatılabilir.
-- Bu sürümde hesap, reklam, satın alma veya analiz yoktur; ilerleme yalnızca cihazda saklanır, oyun internetsiz oynanır.
+- Google AdMob reklamları: menü ekranlarının altında banner ve isteğe bağlı ödüllü reklam (günde en fazla 10; altın veya ipucu verir). Bulmaca ekranında reklam yoktur. Avrupa için Google'ın izin formu (UMP) gösterilir.
+- Hesap, satın alma veya analiz yoktur; ilerleme yalnızca cihazda saklanır, oyun internetsiz de oynanır.
+- Reklam kimlikleri: `lib/src/ads.dart` (reklam birimleri) ve `scripts/configure_android.py` (AdMob uygulama kimliği). Şu an Google'ın test kimlikleri kullanılıyor.
 
 ## Proje yapısı
 | Yol | İçerik |

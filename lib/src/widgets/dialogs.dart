@@ -357,6 +357,29 @@ class _QuizBodyState extends State<_QuizBody> {
   }
 }
 
+/// Offers an optional rewarded ad; true when the player wants to watch it.
+Future<bool> offerAd(BuildContext context, {required String title, required String message}) async {
+  final result = await _show<bool>(
+    context,
+    _frame(children: [
+      Text(title, style: _title, textAlign: TextAlign.center),
+      const SizedBox(height: 12),
+      const Icon(Icons.ondemand_video_rounded, color: Palette.gold, size: 56),
+      const SizedBox(height: 12),
+      Text(message, style: _body, textAlign: TextAlign.center),
+      const SizedBox(height: 18),
+      Builder(builder: (ctx) => _primary('Reklam izle', () => Navigator.pop(ctx, true))),
+      Builder(
+        builder: (ctx) => TextButton(
+          onPressed: () => Navigator.pop(ctx, false),
+          child: const Text('Vazgeç', style: TextStyle(color: Colors.white70, fontWeight: FontWeight.w800)),
+        ),
+      ),
+    ]),
+  );
+  return result ?? false;
+}
+
 Future<bool> confirm(BuildContext context, String title, String message, String action) async {
   final result = await showDialog<bool>(
     context: context,

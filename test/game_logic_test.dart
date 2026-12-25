@@ -340,6 +340,25 @@ void main() {
       expect(Progress().introSeen, isFalse);
     });
 
+    test('rewarded ads are limited per day', () {
+      var now = DateTime(2026, 12, 20, 10);
+      final p = Progress()..clock = (() => now);
+      final coins = p.coins;
+      for (var i = 0; i < Economy.adsPerDay - 1; i++) {
+        p.rewardAdCoins();
+      }
+      p.rewardAdHint();
+      expect(p.adsLeft, 0);
+      expect(p.coins, coins + Economy.adCoins * (Economy.adsPerDay - 1));
+      expect(p.freeHints, 1);
+      final copy = Progress()
+        ..clock = p.clock
+        ..readJson(p.toJson());
+      expect(copy.adsLeft, 0);
+      now = DateTime(2026, 12, 21, 9);
+      expect(p.adsLeft, Economy.adsPerDay, reason: 'a new day starts the count again');
+    });
+
     test('everything survives JSON', () {
       final p = Progress()
         ..completeLevel(4, 2, levelCount: 800)

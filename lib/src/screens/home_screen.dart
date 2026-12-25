@@ -8,6 +8,7 @@ import '../meta.dart';
 import '../progress.dart';
 import '../reminders.dart';
 import '../theme.dart';
+import '../widgets/ad_banner.dart';
 import '../widgets/dialogs.dart';
 import 'achievements_screen.dart';
 import 'album_screen.dart';
@@ -58,6 +59,7 @@ class _HomeScreenState extends State<HomeScreen> {
         final inChapter = content.levelInChapter(level);
         final allDone = progress.levelsCompleted >= content.levelCount;
         return Scaffold(
+          bottomNavigationBar: const AdBanner(),
           body: PhotoBackground(
             photo: chapter.photo,
             darken: .45,
@@ -644,6 +646,12 @@ void showSettings(BuildContext context) {
             title: const Text('Gizlilik ve kaynaklar'),
             onTap: () => _credits(ctx),
           ),
+          if (scope.ads.privacyOptionsRequired)
+            ListTile(
+              leading: const Icon(Icons.ads_click_rounded),
+              title: const Text('Reklam gizlilik seçenekleri'),
+              onTap: () => scope.ads.showPrivacyOptions(),
+            ),
           ListTile(
             leading: const Icon(Icons.restart_alt_rounded, color: Palette.red),
             title: const Text('İlerlemeyi sıfırla', style: TextStyle(color: Palette.red)),
@@ -708,9 +716,12 @@ void _credits(BuildContext context) {
           future: _loadPhotoCredits(),
           builder: (ctx, snap) => ListView(shrinkWrap: true, children: [
             const Text(
-              'Kelime Bul\'un bu sürümü internetsiz çalışır; üyelik, reklam veya analiz aracı içermez. '
-              'İlerlemen, altınların ve ayarların yalnızca bu cihazda saklanır ve kimseye gönderilmez. Hatırlatma bildirimleri de cihazda oluşturulur. '
-              'Uygulamayı kaldırmak bu kayıtları siler.\n\n'
+              'Kelime Bul üyelik istemez ve analiz aracı içermez. İlerlemen, altınların ve ayarların yalnızca bu cihazda '
+              'saklanır ve kimseye gönderilmez. Hatırlatma bildirimleri de cihazda oluşturulur. Uygulamayı kaldırmak bu kayıtları siler.\n\n'
+              'Reklamlar: Oyun Google AdMob ile menü ekranlarının altında banner reklam ve isteğe bağlı ödüllü reklam gösterir. '
+              'İnternet bağlıyken AdMob reklam sunmak için cihaz reklam kimliği ve IP adresi gibi bilgileri kullanabilir. '
+              'Avrupa\'da izin penceresiyle seçim yapabilir, sonra Ayarlar\'dan değiştirebilirsin. Reklam kimliğini '
+              'telefonunun Google ayarlarından sıfırlayabilir veya silebilirsin. Oyunun kendisi internetsiz de oynanır.\n\n'
               'Sözlük: Kelime listesi Vikisözlük (CC BY-SA) madde başlıklarından, kelime sıklıkları '
               'hermitdave/FrequencyWords (OpenSubtitles, CC BY-SA 4.0) verisinden türetilmiştir.\n\n'
               'Harita: Natural Earth (kamu malı). Ses efektleri oyun için özgün olarak üretilmiştir. Geliştirici: Teknolojix\n\n'

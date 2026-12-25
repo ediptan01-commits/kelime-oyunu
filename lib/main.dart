@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'src/ads.dart';
 import 'src/app_scope.dart';
 import 'src/feedback.dart';
 import 'src/models.dart';
@@ -22,13 +23,14 @@ Future<void> main() async {
   final progress = Progress.load(results[0] as SharedPreferences);
   final content = results[1] as GameContent;
   if (progress.unlocked >= content.levelCount) progress.unlocked = content.levelCount - 1;
-  runApp(KelimeBulApp(content: content, progress: progress));
+  runApp(KelimeBulApp(content: content, progress: progress, ads: AdMobAds.forPlatform()));
 }
 
 class KelimeBulApp extends StatefulWidget {
   final GameContent content;
   final Progress progress;
-  const KelimeBulApp({super.key, required this.content, required this.progress});
+  final Ads? ads;
+  const KelimeBulApp({super.key, required this.content, required this.progress, this.ads});
 
   @override
   State<KelimeBulApp> createState() => _KelimeBulAppState();
@@ -36,10 +38,19 @@ class KelimeBulApp extends StatefulWidget {
 
 class _KelimeBulAppState extends State<KelimeBulApp> {
   late final feedback = GameFeedback(widget.progress);
+  late final Ads ads = widget.ads ?? NoAds();
+
+  @override
+  void initState() {
+    super.initState();
+    // Ask for consent (where required) once the first screen is up.
+    WidgetsBinding.instance.addPostFrameCallback((_) => ads.start());
+  }
 
   @override
   void dispose() {
     feedback.dispose();
+    ads.dispose();
     super.dispose();
   }
 
@@ -49,6 +60,7 @@ class _KelimeBulAppState extends State<KelimeBulApp> {
       content: widget.content,
       progress: widget.progress,
       feedback: feedback,
+      ads: ads,
       child: MaterialApp(
         title: 'Kelime Bul',
         debugShowCheckedModeBanner: false,

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app_scope.dart';
 import '../theme.dart';
+import '../widgets/ad_banner.dart';
 import '../widgets/dialogs.dart';
 
 /// Postcards earned by finishing chapters.
@@ -14,6 +15,7 @@ class AlbumScreen extends StatelessWidget {
     final content = scope.content;
     final progress = scope.progress;
     return Scaffold(
+      bottomNavigationBar: const AdBanner(),
       backgroundColor: Palette.navy,
       appBar: AppBar(
         backgroundColor: Palette.navy,
