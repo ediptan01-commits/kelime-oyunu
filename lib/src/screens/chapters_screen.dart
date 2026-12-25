@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app_scope.dart';
 import '../theme.dart';
+import '../widgets/ad_banner.dart';
 import 'game_screen.dart';
 
 /// All chapters as photo cards; locked chapters stay dimmed.
@@ -13,6 +14,7 @@ class ChaptersScreen extends StatelessWidget {
     final scope = AppScope.of(context);
     final content = scope.content;
     return Scaffold(
+      bottomNavigationBar: const AdBanner(),
       backgroundColor: Palette.navy,
       appBar: _bar('Bölümler'),
       body: ListenableBuilder(
@@ -169,6 +171,7 @@ class LevelsScreen extends StatelessWidget {
     final content = scope.content;
     final data = content.chapters[chapter];
     return Scaffold(
+      bottomNavigationBar: const AdBanner(),
       appBar: _bar(data.name),
       body: PhotoBackground(
         photo: data.photo,

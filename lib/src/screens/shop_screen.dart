@@ -2,7 +2,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app_scope.dart';
 import '../board_theme.dart';
+import '../progress.dart';
 import '../theme.dart';
+import '../widgets/ad_banner.dart';
 
 /// Board themes the player can buy with in-game gold.
 class ShopScreen extends StatelessWidget {
@@ -12,10 +14,11 @@ class ShopScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final scope = AppScope.of(context);
     return ListenableBuilder(
-      listenable: scope.progress,
+      listenable: Listenable.merge([scope.progress, scope.ads]),
       builder: (context, _) {
         final p = scope.progress;
         return Scaffold(
+          bottomNavigationBar: const AdBanner(),
           backgroundColor: Palette.navy,
           appBar: AppBar(
             backgroundColor: Palette.navy,
@@ -25,6 +28,19 @@ class ShopScreen extends StatelessWidget {
             actions: [Padding(padding: const EdgeInsets.only(right: 12), child: CoinChip(p.coins))],
           ),
           body: ListView(padding: const EdgeInsets.all(16), children: [
+            if (scope.ads.canShowBanners) ...[
+              _FreeGoldCard(
+                left: p.adsLeft,
+                ready: scope.ads.ready,
+                onWatch: () async {
+                  if (await scope.ads.show()) {
+                    p.rewardAdCoins();
+                    scope.feedback.play('complete');
+                  }
+                },
+              ),
+              const SizedBox(height: 20),
+            ],
             const Text('Harf temaları',
                 style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w900)),
             const SizedBox(height: 4),
@@ -137,6 +153,51 @@ class _ThemeCard extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Watch an optional ad for gold, a few times a day.
+class _FreeGoldCard extends StatelessWidget {
+  final int left;
+  final bool ready;
+  final VoidCallback onWatch;
+  const _FreeGoldCard({required this.left, required this.ready, required this.onWatch});
+
+  @override
+  Widget build(BuildContext context) {
+    final canWatch = ready && left > 0;
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: royalBox(radius: 18),
+      child: Row(children: [
+        const GoldCoin(size: 44),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            const Text('Bedava altın',
+                style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w900)),
+            const SizedBox(height: 2),
+            Text(
+              left <= 0
+                  ? 'Bugünlük bitti, yarın yine gel.'
+                  : 'Kısa bir reklam izle, ${Economy.adCoins} altın kazan. Bugün kalan: $left',
+              style: const TextStyle(color: Colors.white70, fontSize: 12.5),
+            ),
+          ]),
+        ),
+        const SizedBox(width: 8),
+        FilledButton.icon(
+          style: FilledButton.styleFrom(
+            backgroundColor: Palette.green,
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+          ),
+          onPressed: canWatch ? onWatch : null,
+          icon: const Icon(Icons.ondemand_video_rounded, size: 18),
+          label: Text(ready || left <= 0 ? 'İzle' : 'Hazırlanıyor',
+              style: const TextStyle(fontWeight: FontWeight.w900)),
+        ),
+      ]),
     );
   }
 }

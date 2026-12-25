@@ -209,7 +209,7 @@ class _GameScreenState extends State<GameScreen> {
   void letterHint() {
     if (finished) return;
     setState(() => targeting = false);
-    if (!progress.canPayHint(Economy.letterHint)) return _noCoins();
+    if (!progress.canPayHint(Economy.letterHint)) return unawaited(_noCoins());
     final cell = session.revealLetter();
     if (cell == null) return;
     progress.payHint(Economy.letterHint);
@@ -220,7 +220,7 @@ class _GameScreenState extends State<GameScreen> {
   void wordHint() {
     if (finished) return;
     setState(() => targeting = false);
-    if (!progress.canPayHint(Economy.wordHint)) return _noCoins();
+    if (!progress.canPayHint(Economy.wordHint)) return unawaited(_noCoins());
     final cells = session.revealWord();
     if (cells.isEmpty) return;
     progress.payHint(Economy.wordHint);
@@ -231,7 +231,7 @@ class _GameScreenState extends State<GameScreen> {
   void rocketHint() {
     if (finished) return;
     setState(() => targeting = false);
-    if (!progress.canPayHint(Economy.rocketHint)) return _noCoins();
+    if (!progress.canPayHint(Economy.rocketHint)) return unawaited(_noCoins());
     final cells = session.revealRandom(Economy.rocketLetters, random);
     if (cells.isEmpty) return;
     progress.payHint(Economy.rocketHint);
@@ -240,7 +240,7 @@ class _GameScreenState extends State<GameScreen> {
 
   void toggleTarget() {
     if (finished) return;
-    if (!targeting && !progress.canPayHint(Economy.targetHint)) return _noCoins();
+    if (!targeting && !progress.canPayHint(Economy.targetHint)) return unawaited(_noCoins());
     scope.feedback.play('button');
     setState(() => targeting = !targeting);
     if (targeting) showToast('Açmak istediğin kutuya dokun');
@@ -261,9 +261,26 @@ class _GameScreenState extends State<GameScreen> {
     if (session.isComplete) _finish();
   }
 
-  void _noCoins() {
+  Future<void> _noCoins() async {
     scope.feedback.error();
-    showToast('Yeterli altının yok. Bonus kelimeler altın kazandırır!');
+    final ads = scope.ads;
+    if (!ads.ready || progress.adsLeft <= 0) {
+      showToast('Yeterli altının yok. Bonus kelimeler altın kazandırır!');
+      return;
+    }
+    final watch = await offerAd(context,
+        title: 'Altının yetmiyor',
+        message: 'Kısa bir reklam izle, 1 ücretsiz ipucu kazan. '
+            'Sonraki ipucunu bedava kullanırsın.');
+    if (!watch || !mounted) return;
+    if (await ads.show()) {
+      progress.rewardAdHint();
+      scope.feedback.play('complete');
+      if (mounted) setState(() {});
+      showToast('1 ücretsiz ipucu kazandın!');
+    } else {
+      showToast('Reklam tamamlanmadı, ödül verilmedi.');
+    }
   }
 
   Future<void> _finish() async {

@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kelime_bul/main.dart';
+import 'package:kelime_bul/src/ads.dart';
 import 'package:kelime_bul/src/models.dart';
 import 'package:kelime_bul/src/progress.dart';
 import 'package:kelime_bul/src/screens/home_screen.dart';
@@ -136,6 +137,54 @@ void main() {
     expect(find.text('Süre doldu!'), findsOneWidget);
   });
 
+  testWidgets('a rewarded ad in the shop pays gold', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(400, 860));
+    final progress = player();
+    final ads = FakeAds();
+    await tester.pumpWidget(KelimeBulApp(content: content(), progress: progress, ads: ads));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Mağaza').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Bedava altın'), findsOneWidget);
+    final coins = progress.coins;
+    await tester.tap(find.text('İzle'));
+    await tester.pumpAndSettle();
+    expect(ads.shown, 1);
+    expect(progress.coins, coins + Economy.adCoins);
+    expect(progress.adsLeft, Economy.adsPerDay - 1);
+  });
+
+  testWidgets('without ads the shop shows no free gold card', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(400, 860));
+    await tester.pumpWidget(KelimeBulApp(content: content(), progress: player()));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Mağaza').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Bedava altın'), findsNothing);
+  });
+
+  testWidgets('short of gold, an ad can pay for a hint', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(400, 860));
+    final progress = player()..coins = 0;
+    final ads = FakeAds();
+    await tester.pumpWidget(KelimeBulApp(content: content(), progress: progress, ads: ads));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Oyna'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.lightbulb_rounded));
+    await tester.pumpAndSettle();
+    expect(find.text('Altının yetmiyor'), findsOneWidget);
+    await tester.tap(find.text('Reklam izle'));
+    await tester.pumpAndSettle();
+    expect(ads.shown, 1);
+    expect(progress.freeHints, 1);
+    // The free hint is spent on the next hint.
+    await tester.pump(const Duration(seconds: 3));
+    await tester.tap(find.byIcon(Icons.lightbulb_rounded));
+    await tester.pumpAndSettle();
+    expect(progress.freeHints, 0);
+  });
+
   testWidgets('playing the first level and solving it by typing', (tester) async {
     await tester.binding.setSurfaceSize(const Size(400, 860));
     final data = content();
@@ -179,4 +228,25 @@ bool _inWheel(Element e) {
     return true;
   });
   return inWheel;
+}
+
+/// Rewarded ads that are always ready and always pay out.
+class FakeAds extends Ads {
+  int shown = 0;
+  @override
+  bool get canShowBanners => true;
+  @override
+  bool get ready => true;
+  @override
+  bool get privacyOptionsRequired => false;
+  @override
+  Future<void> start() async {}
+  @override
+  Future<bool> show() async {
+    shown++;
+    return true;
+  }
+
+  @override
+  Future<void> showPrivacyOptions() async {}
 }

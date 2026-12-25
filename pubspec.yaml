@@ -1,7 +1,7 @@
 name: kelime_bul
 description: Kelime Bul - Türkçe kelime çarkı ve çapraz bulmaca oyunu.
 publish_to: none
-version: 1.4.0+9
+version: 1.5.0+10
 
 environment:
   sdk: ^3.13.0
@@ -17,6 +17,7 @@ dependencies:
   flutter_local_notifications: ^23.0.4
   timezone: ^0.11.2
   flutter_timezone: ^5.1.1
+  google_mobile_ads: ^9.3.0
 
 dev_dependencies:
   flutter_test:

@@ -20,10 +20,15 @@ Kelime Bul ile harf çarkında parmağını gezdir, Türkçe kelimeleri bul ve k
 • Seviye atla, yeni unvanlar kazan, mağazadan harf temaları al
 • Başarı rozetleri ve istatistikler
 • Ses ve titreşim efektleri, açıp kapatılabilir
-• İnternetsiz oyna, üyelik gerekmez
+• İnternetsiz de oynanır, üyelik gerekmez
 
 ## Kategori
 Oyunlar → Kelime
+
+## Sürüm notları (1.5.0)
+• Mağazada reklam izleyerek bedava altın kazan
+• Altının yetmediğinde reklam izleyip ücretsiz ipucu al
+• Avrupa'daki oyuncular için reklam gizlilik seçenekleri
 
 ## Sürüm notları (1.4.0)
 • Günlük görevler, giriş ödülü takvimi ve şans çarkı
@@ -43,8 +48,16 @@ Oyunlar → Kelime
 • Yenilenen oyun ekranı, animasyonlar, titreşim
 
 ## Önerilen veri güvenliği yanıtları — nihai AAB denetiminden sonra onaylanmalı
+(AdMob için Google'ın rehberi: https://developers.google.com/admob/android/privacy/play-data-disclosure)
+- Veri toplanıyor mu: Evet (AdMob SDK'sı). Paylaşılıyor mu: Evet (Google, reklam amacıyla)
+- Konum → Yaklaşık konum (IP'den): toplanır/paylaşılır — Reklam veya pazarlama, Dolandırıcılık önleme
+- Uygulama etkinliği → Uygulama etkileşimleri: toplanır/paylaşılır — Reklam, Analiz
+- Uygulama bilgileri ve performans → Kilitlenme günlükleri, Teşhis: toplanır/paylaşılır — Analiz
+- Cihaz veya diğer kimlikler → Reklam kimliği: toplanır/paylaşılır — Reklam, Dolandırıcılık önleme
+- Veriler aktarım sırasında şifrelenir: Evet
+- Kullanıcı veri silme isteyebilir mi: Reklam kimliği cihaz ayarlarından sıfırlanabilir/silinebilir
 - Giriş/hesap: yok
-- Reklam: yok
+- Reklam: VAR (Google AdMob — banner + isteğe bağlı ödüllü)
 - Bulut senkronizasyonu: yok
 - Uygulama içi satın alma: yok (oyun içi altın yalnızca oynayarak kazanılır)
 - Bildirimler: isteğe bağlı, cihazda planlanan yerel hatırlatma; veri toplanmaz
@@ -52,13 +65,13 @@ Oyunlar → Kelime
 
 ## Mağaza yayını kontrolü
 - Uygulama paket kimliği: com.teknolojix.kelime_rotalari (yayımlanmış uygulamanın kimliği; değiştirilmemeli)
-- Sürüm: 1.3.0 (versionCode 8)
+- Sürüm: 1.5.0 (versionCode 10)
 - Google Play App Signing: etkinleştirilmeli
 - Veri güvenliği, içerik derecelendirmesi, hedef kitle, reklam beyanı ve gizlilik politikası URL'si Play Console'da tamamlanmalı
 - Güncel Google Play targetSdk şartı: API 36 veya üstü (2026-08-31 itibarıyla). AAB hedef API ayrıca doğrulanmalı
 - Sözlük ve bulmaca verisi CC BY-SA lisanslı kaynaklardan türetilmiştir; atıflar uygulamada Ayarlar → Gizlilik ve kaynaklar ekranındadır
 
-## Reklam eklendiğinde yapılacaklar
+## Reklam eklendiğinde yapılacaklar (1.5.0 ile kod tarafı yapıldı; Play Console adımları senin)
 - Play Console → Uygulama içeriği → Reklamlar: "Evet, uygulamam reklam içeriyor" olarak güncellenmeli (mağazada "Reklam içerir" etiketi çıkar)
 - Veri güvenliği formu: reklam SDK'sının topladığı veriler (reklam kimliği, cihaz bilgisi, yaklaşık konum vb.) ve üçüncü tarafla paylaşım beyan edilmeli
 - `PRIVACY_POLICY.md` ve uygulamadaki "Gizlilik ve kaynaklar" metni: reklam sağlayıcısının adı, toplanan veriler ve gizlilik politikası bağlantısı eklenmeli

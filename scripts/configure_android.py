@@ -8,6 +8,7 @@
 * Sets up the daily reminder notifications (flutter_local_notifications):
   compile SDK 37, core library desugaring, the receivers that show scheduled
   notifications and bring them back after a restart, and the boot permission.
+* Registers the AdMob app id and the internet permission for ads.
 """
 import re
 import sys
@@ -15,6 +16,9 @@ from pathlib import Path
 
 APP_NAME = "Kelime Bul"
 PLAY_APPLICATION_ID = "com.teknolojix.kelime_rotalari"
+# AdMob app id of Kelime Bul (ca-app-pub-...~...). Change it together with
+# the ad units in lib/src/ads.dart.
+ADMOB_APP_ID = "ca-app-pub-5866785474078079~1125634859"
 
 manifest = Path("android/app/src/main/AndroidManifest.xml")
 gradle = Path("android/app/build.gradle.kts")
@@ -40,6 +44,13 @@ if "ScheduledNotificationReceiver" not in text:
         sys.exit("</application> not found in AndroidManifest.xml")
     text = text.replace("    </application>", RECEIVERS, 1)
     text = re.sub(r"(<manifest[^>]*>)", r'\1\n    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>',
+                  text, count=1)
+if "com.google.android.gms.ads.APPLICATION_ID" not in text:
+    text = text.replace("    </application>", f'''        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="{ADMOB_APP_ID}"/>
+    </application>''', 1)
+if "android.permission.INTERNET" not in text:
+    text = re.sub(r"(<manifest[^>]*>)", r'\1\n    <uses-permission android:name="android.permission.INTERNET"/>',
                   text, count=1)
 manifest.write_text(text, encoding="utf8")
 

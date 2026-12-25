@@ -4,6 +4,7 @@ import '../achievements.dart';
 import '../app_scope.dart';
 import '../progress.dart';
 import '../theme.dart';
+import '../widgets/ad_banner.dart';
 
 class AchievementsScreen extends StatelessWidget {
   const AchievementsScreen({super.key});
@@ -22,6 +23,7 @@ class AchievementsScreen extends StatelessWidget {
       ('Puan', '${p.score}'),
     ];
     return Scaffold(
+      bottomNavigationBar: const AdBanner(),
       backgroundColor: Palette.navy,
       appBar: AppBar(
         backgroundColor: Palette.navy,

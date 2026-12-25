@@ -25,7 +25,8 @@
   "city": "İstanbul",
   "also": [],
   "lat": 41.0054,
-  "lon": 28.9768
+  "lon": 28.9768,
+  "file": "Blue Mosque - Istanbul.jpg"
  },
  {
   "name": "Ayasofya",
@@ -53,7 +54,8 @@
   "city": "İstanbul",
   "also": [],
   "lat": 41.0086,
-  "lon": 28.9802
+  "lon": 28.9802,
+  "file": "Hagia Sophia (228968325).jpeg"
  },
  {
   "name": "Topkapı Sarayı",
@@ -77,7 +79,8 @@
   "city": "İstanbul",
   "also": [],
   "lat": 41.0115,
-  "lon": 28.9834
+  "lon": 28.9834,
+  "file": "Topkapı - 01.jpg"
  },
  {
   "name": "Süleymaniye Camii",
@@ -103,7 +106,8 @@
   "city": "İstanbul",
   "also": [],
   "lat": 41.0162,
-  "lon": 28.9639
+  "lon": 28.9639,
+  "file": "SüleymaniyeMosqueIstanbul (cropped).jpg"
  },
  {
   "name": "Galata Kulesi",
@@ -136,7 +140,8 @@
   "city": "İstanbul",
   "also": [],
   "lat": 41.0256,
-  "lon": 28.9741
+  "lon": 28.9741,
+  "file": "GALATA KULESİ.jpg"
  },
  {
   "name": "Beylerbeyi Sarayı",
@@ -159,7 +164,8 @@
   "city": "İstanbul",
   "also": [],
   "lat": 41.0425,
-  "lon": 29.04
+  "lon": 29.04,
+  "file": "Beylerbeyi Palace (cropped).jpg"
  },
  {
   "name": "Kız Kulesi",
@@ -188,7 +194,8 @@
   "city": "İstanbul",
   "also": [],
   "lat": 41.0211,
-  "lon": 29.0041
+  "lon": 29.0041,
+  "file": "Istanbul Kız Kulesi (54511155871) (cropped).jpg"
  },
  {
   "name": "Ortaköy Camii",
@@ -222,7 +229,8 @@
   "city": "İstanbul",
   "also": [],
   "lat": 41.0473,
-  "lon": 29.027
+  "lon": 29.027,
+  "file": "Ortakoy Mosque DSCF5570.jpg"
  },
  {
   "name": "Yerebatan Sarnıcı",
@@ -233,7 +241,8 @@
   "city": "İstanbul",
   "also": [],
   "lat": 41.0084,
-  "lon": 28.9779
+  "lon": 28.9779,
+  "file": "Cisterna Basílica, Estambul, Turquía, 2024-09-28, DD 58-60 HDR.jpg"
  },
  {
   "name": "Rumeli Hisarı",
@@ -257,7 +266,8 @@
   "city": "İstanbul",
   "also": [],
   "lat": 41.0847,
-  "lon": 29.0567
+  "lon": 29.0567,
+  "file": "Rumeli Hisari 3713.jpg"
  },
  {
   "name": "Boğaziçi Köprüsü",
@@ -276,7 +286,8 @@
   "city": "İstanbul",
   "also": [],
   "lat": 41.0452,
-  "lon": 29.0343
+  "lon": 29.0343,
+  "file": "Bosphorus Bridge (1973) in Istanbul.jpg"
  },
  {
   "name": "Fatih Sultan Mehmet Köprüsü",
@@ -291,7 +302,8 @@
   "city": "İstanbul",
   "also": [],
   "lat": 41.091,
-  "lon": 29.061
+  "lon": 29.061,
+  "file": "Fatih sultan mehmet köprüsü (cropped).jpg"
  },
  {
   "name": "Yavuz Sultan Selim Köprüsü",
@@ -308,7 +320,8 @@
   "city": "İstanbul",
   "also": [],
   "lat": 41.2026,
-  "lon": 29.1117
+  "lon": 29.1117,
+  "file": "Yavuz Sultan Selim Bridge1.JPG"
  },
  {
   "name": "Çamlıca Camii",
@@ -323,7 +336,8 @@
   "city": "İstanbul",
   "also": [],
   "lat": 41.0272,
-  "lon": 29.0686
+  "lon": 29.0686,
+  "file": "Camlica-2018-06-14.jpg"
  },
  {
   "name": "Marmaray",
@@ -337,7 +351,8 @@
   "city": "İstanbul",
   "also": [],
   "lat": 41.003,
-  "lon": 29.0
+  "lon": 29.0,
+  "file": "Marmaray Bakirköy.jpg"
  },
  {
   "name": "Avrasya Tüneli",
@@ -352,7 +367,8 @@
   "city": "İstanbul",
   "also": [],
   "lat": 40.999,
-  "lon": 28.993
+  "lon": 28.993,
+  "file": "Eurasia Tunnel2.jpg"
  },
  {
   "name": "İstanbul Havalimanı",
@@ -369,7 +385,8 @@
   "city": "İstanbul",
   "also": [],
   "lat": 41.2753,
-  "lon": 28.7519
+  "lon": 28.7519,
+  "file": "İstanbul Yeni Havalimanı airport Dec 2019.jpg"
  },
  {
   "name": "Selimiye Camii",
@@ -394,7 +411,8 @@
   "city": "Edirne",
   "also": [],
   "lat": 41.6781,
-  "lon": 26.5594
+  "lon": 26.5594,
+  "file": "Selimiye Cami, Mimar Sinan'ın Ustalık Eseri 2015.jpg"
  },
  {
   "name": "1915 Çanakkale Köprüsü",
@@ -411,7 +429,8 @@
   "city": "Çanakkale",
   "also": [],
   "lat": 40.339,
-  "lon": 26.637
+  "lon": 26.637,
+  "file": "1915 Çanakkale Bridge2.JPG"
  },
  {
   "name": "Osmangazi Köprüsü",
@@ -428,7 +447,8 @@
    "Yalova"
   ],
   "lat": 40.755,
-  "lon": 29.515
+  "lon": 29.515,
+  "file": "Osman Gazi Bridge1.JPG"
  },
  {
   "name": "Bursa Ulu Camii",
@@ -440,7 +460,8 @@
   "city": "Bursa",
   "also": [],
   "lat": 40.184,
-  "lon": 29.062
+  "lon": 29.062,
+  "file": "71 Bursa la Grande Moschea (Edited).jpg"
  },
  {
   "name": "Abant Gölü",
@@ -454,7 +475,8 @@
   "city": "Bolu",
   "also": [],
   "lat": 40.607,
-  "lon": 31.277
+  "lon": 31.277,
+  "file": "Bolu Abant Tabiat Parkı Havadan Görünüm Sonbahar - Türkiye.jpg"
  },
  {
   "name": "Safranbolu",
@@ -465,7 +487,8 @@
   "city": "Karabük",
   "also": [],
   "lat": 41.25,
-  "lon": 32.69
+  "lon": 32.69,
+  "file": "20180107 Safranbolu 1945 (39101010504).jpg"
  },
  {
   "name": "Ankara Kalesi",
@@ -490,7 +513,8 @@
   "city": "Ankara",
   "also": [],
   "lat": 39.941,
-  "lon": 32.865
+  "lon": 32.865,
+  "file": "Ankara Castle.jpg"
  },
  {
   "name": "Tuz Gölü",
@@ -508,7 +532,8 @@
    "Konya"
   ],
   "lat": 38.83,
-  "lon": 33.33
+  "lon": 33.33,
+  "file": "Ankara Tuz Gölü - panoramio.jpg"
  },
  {
   "name": "Mevlana Müzesi",
@@ -526,7 +551,8 @@
   "city": "Konya",
   "also": [],
   "lat": 37.8708,
-  "lon": 32.5047
+  "lon": 32.5047,
+  "file": "MevlanaMuseum.jpg"
  },
  {
   "name": "Kapadokya",
@@ -542,7 +568,8 @@
    "Kırşehir"
   ],
   "lat": 38.6431,
-  "lon": 34.8289
+  "lon": 34.8289,
+  "file": "Cappadocia balloon trip, Ortahisar Castle (11893715185).jpg"
  },
  {
   "name": "Erciyes Dağı",
@@ -556,7 +583,8 @@
   "city": "Kayseri",
   "also": [],
   "lat": 38.533,
-  "lon": 35.447
+  "lon": 35.447,
+  "file": "Mount Erciyes (Argaeus), Turkey (31870998063) (cropped).jpg"
  },
  {
   "name": "İzmir Saat Kulesi",
@@ -572,7 +600,8 @@
   "city": "İzmir",
   "also": [],
   "lat": 38.4189,
-  "lon": 27.1287
+  "lon": 27.1287,
+  "file": "Izmir square clock tower.jpg"
  },
  {
   "name": "Pamukkale",
@@ -587,7 +616,8 @@
   "city": "Denizli",
   "also": [],
   "lat": 37.92,
-  "lon": 29.12
+  "lon": 29.12,
+  "file": "Pamukkale, Denizli 2026 68.jpg"
  },
  {
   "name": "Salda Gölü",
@@ -601,7 +631,8 @@
   "city": "Burdur",
   "also": [],
   "lat": 37.553,
-  "lon": 29.681
+  "lon": 29.681,
+  "file": "Lake Salda .jpg"
  },
  {
   "name": "Bodrum Kalesi",
@@ -619,7 +650,8 @@
   "city": "Muğla",
   "also": [],
   "lat": 37.032,
-  "lon": 27.429
+  "lon": 27.429,
+  "file": "BodrumKalesi 2020.jpg"
  },
  {
   "name": "Ölüdeniz",
@@ -637,7 +669,8 @@
   "city": "Muğla",
   "also": [],
   "lat": 36.549,
-  "lon": 29.115
+  "lon": 29.115,
+  "file": "Paragliding view oludeniz - panoramio (2).jpg"
  },
  {
   "name": "Saklıkent Kanyonu",
@@ -654,7 +687,8 @@
    "Antalya"
   ],
   "lat": 36.471,
-  "lon": 29.405
+  "lon": 29.405,
+  "file": "Angel in the gorge Saklikent - panoramio.jpg"
  },
  {
   "name": "Kaputaş Plajı",
@@ -669,7 +703,8 @@
   "city": "Antalya",
   "also": [],
   "lat": 36.229,
-  "lon": 29.449
+  "lon": 29.449,
+  "file": "Turkiye Antalya Kaputaş Plajı.jpg"
  },
  {
   "name": "Köprülü Kanyon",
@@ -686,7 +721,8 @@
   "city": "Antalya",
   "also": [],
   "lat": 37.19,
-  "lon": 31.17
+  "lon": 31.17,
+  "file": "Köprülü Kanyon.JPG"
  },
  {
   "name": "Alanya Kalesi",
@@ -697,7 +733,8 @@
   "city": "Antalya",
   "also": [],
   "lat": 36.537,
-  "lon": 31.997
+  "lon": 31.997,
+  "file": "Alanya Castle.jpeg"
  },
  {
   "name": "Divriği Ulu Camii",
@@ -710,7 +747,8 @@
   "city": "Sivas",
   "also": [],
   "lat": 39.371,
-  "lon": 38.121
+  "lon": 38.121,
+  "file": "Divrigi Darussifa.JPG"
  },
  {
   "name": "Keban Barajı",
@@ -724,7 +762,8 @@
   "city": "Elazığ",
   "also": [],
   "lat": 38.807,
-  "lon": 38.755
+  "lon": 38.755,
+  "file": "KebanDam.JPG"
  },
  {
   "name": "Karakaya Barajı",
@@ -741,7 +780,8 @@
    "Elazığ"
   ],
   "lat": 38.227,
-  "lon": 39.13
+  "lon": 39.13,
+  "file": "Karakaya Dam from Kuşsarayı village.JPG"
  },
  {
   "name": "Ilısu Barajı",
@@ -768,7 +808,8 @@
    "Siirt"
   ],
   "lat": 37.53,
-  "lon": 41.846
+  "lon": 41.846,
+  "file": "Ilısu Baraj Havzası.jpg"
  },
  {
   "name": "Nemrut Krater Gölü",
@@ -792,7 +833,8 @@
   "city": "Bitlis",
   "also": [],
   "lat": 38.62,
-  "lon": 42.23
+  "lon": 42.23,
+  "file": "Nemrut Krateri.jpg"
  },
  {
   "name": "Van Gölü",
@@ -808,7 +850,8 @@
    "Bitlis"
   ],
   "lat": 38.64,
-  "lon": 42.85
+  "lon": 42.85,
+  "file": "050412-VanLake-Turkey-IMG 2708-2.jpg"
  },
  {
   "name": "İshak Paşa Sarayı",
@@ -819,7 +862,8 @@
   "city": "Ağrı",
   "also": [],
   "lat": 39.52,
-  "lon": 44.129
+  "lon": 44.129,
+  "file": "İshakpasa Sarayı.jpg"
  },
  {
   "name": "Ağrı Dağı",
@@ -845,7 +889,8 @@
    "Iğdır"
   ],
   "lat": 39.702,
-  "lon": 44.298
+  "lon": 44.298,
+  "file": "981122-Ararat-IMG 0791-3.jpg"
  },
  {
   "name": "Çifte Minareli Medrese",
@@ -859,7 +904,8 @@
    "Sivas"
   ],
   "lat": 39.904,
-  "lon": 41.275
+  "lon": 41.275,
+  "file": "Erzurum, madrasa dei minareti gemelli, 1253 ca., esterno 01.jpg"
  },
  {
   "name": "Deriner Barajı",
@@ -876,7 +922,8 @@
   "city": "Artvin",
   "also": [],
   "lat": 41.17,
-  "lon": 41.88
+  "lon": 41.88,
+  "file": "Deriner dam.jpg"
  },
  {
   "name": "Ayder Yaylası",
@@ -890,7 +937,8 @@
   "city": "Rize",
   "also": [],
   "lat": 40.953,
-  "lon": 41.108
+  "lon": 41.108,
+  "file": "Ayder Yaylasi @ Rize-Turkey.JPG"
  },
  {
   "name": "Uzungöl",
@@ -906,7 +954,8 @@
   "city": "Trabzon",
   "also": [],
   "lat": 40.619,
-  "lon": 40.29
+  "lon": 40.29,
+  "file": "Uzungöl, Trabzon.jpg"
  },
  {
   "name": "Kaçkar Dağları",
@@ -932,6 +981,7 @@
    "Erzurum"
   ],
   "lat": 40.835,
-  "lon": 41.16
+  "lon": 41.16,
+  "file": "KackarDagi fromNorth hory.jpg"
  }
 ]
