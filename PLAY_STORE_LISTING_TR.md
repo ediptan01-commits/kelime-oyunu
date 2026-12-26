@@ -25,7 +25,7 @@ Kelime Bul ile harf çarkında parmağını gezdir, Türkçe kelimeleri bul ve k
 ## Kategori
 Oyunlar → Kelime
 
-## Sürüm notları (1.5.0)
+## Sürüm notları (1.5.1)
 • Mağazada reklam izleyerek bedava altın kazan
 • Altının yetmediğinde reklam izleyip ücretsiz ipucu al
 • Avrupa'daki oyuncular için reklam gizlilik seçenekleri
@@ -65,7 +65,7 @@ Oyunlar → Kelime
 
 ## Mağaza yayını kontrolü
 - Uygulama paket kimliği: com.teknolojix.kelime_rotalari (yayımlanmış uygulamanın kimliği; değiştirilmemeli)
-- Sürüm: 1.5.0 (versionCode 10)
+- Sürüm: 1.5.1 (versionCode 11). 1.5.0, reklam SDK'sı yüzünden açılışta çöküyordu; yüklenmemeli.
 - Google Play App Signing: etkinleştirilmeli
 - Veri güvenliği, içerik derecelendirmesi, hedef kitle, reklam beyanı ve gizlilik politikası URL'si Play Console'da tamamlanmalı
 - Güncel Google Play targetSdk şartı: API 36 veya üstü (2026-08-31 itibarıyla). AAB hedef API ayrıca doğrulanmalı
