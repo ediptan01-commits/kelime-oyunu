@@ -3,7 +3,7 @@ name: Emulator smoke test
 on:
   push:
     branches: ['claude/**']
-    paths: ['tools/emulator/**', '.github/workflows/emulator-smoke.yml']
+    paths: ['tools/emulator/**', '.github/workflows/emulator-smoke.yml', 'scripts/configure_android.py']
   workflow_dispatch:
 
 permissions:
