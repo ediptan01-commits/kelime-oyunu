@@ -29,7 +29,7 @@ RATE = 44100
 # headline, subline. Events come from record.js: ("tap", 0) is the first tap.
 SCENES = [
     ("home", (None, 0.3), (None, 2.7), 1.0, "Türkiye'yi\nkelimelerle gez", "50 durak · 800 bölüm"),
-    ("game", ("success", -2.4), ("complete", 3.2), 1.35, "Harfleri birleştir,\nkelimeyi bul!",
+    ("game", ("success", -2.0), ("complete", 3.0), 1.8, "Harfleri birleştir,\nkelimeyi bul!",
      "Türkçe kelime bulmacası"),
     ("map", ("tap", 1.2), ("tap", 3.6), 1.0, "Rotanı haritada\ntakip et", "İstanbul'dan Kaçkarlar'a"),
     ("album", ("tap", 1.0), ("tap", 5.0), 1.2, "Her durakta\nkartpostal kazan", "Gerçek fotoğraflar, ilginç bilgiler"),
