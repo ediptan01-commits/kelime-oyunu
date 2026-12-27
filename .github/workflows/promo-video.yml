@@ -1,0 +1,58 @@
+name: Promo video
+
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['tools/promo_video/**', '.github/workflows/promo-video.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  video:
+    runs-on: ubuntu-24.04  # Playwright has no Chromium build for newer images yet
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install tools
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          python -m pip install pillow==11.3.0 numpy==2.3.4
+          npm install --no-save playwright@1.57.0
+          npx playwright install --with-deps chromium
+      - name: Download stop photos, sounds and icon
+        run: |
+          python scripts/download_backgrounds.py
+          python scripts/generate_sounds.py
+          python scripts/create_launcher_icon.py
+      - name: Build for the web
+        run: |
+          flutter create --platforms=web --project-name kelime_bul .
+          flutter build web --release
+      - name: Record and edit
+        run: |
+          (cd build/web && python -m http.server 8767 >/dev/null 2>&1 &)
+          sleep 2
+          node tools/promo_video/record.js http://localhost:8767/ build/clips
+          FONTS="$FLUTTER_ROOT/bin/cache/dart-sdk/bin/resources/devtools/assets/fonts/Roboto"
+          mkdir -p store/video
+          python tools/promo_video/make_video.py build/clips store/video/kelime-bul-tanitim.mp4 "$FONTS" \
+            assets/branding/kelime_bul_icon.png assets/sounds
+      - name: Commit video
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add store/video
+          git diff --cached --quiet || git commit -m "Tanıtım videosunu güncelle"
+          git push
