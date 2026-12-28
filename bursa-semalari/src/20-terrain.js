@@ -55,7 +55,7 @@ const Terrain = {
     const [ci, cc, co, mi, mo] = await Promise.all(['cin', 'ccity', 'cout', 'mask', 'masko'].map(k => Data.image(k))); this.img = ci;
     const cv = document.createElement('canvas'); cv.width = cv.height = 1024; const c = cv.getContext('2d', { willReadFrequently: true }); c.drawImage(mi, 0, 0, 1024, 1024); this.M = c.getImageData(0, 0, 1024, 1024).data;
     c.drawImage(mo, 0, 0, 1024, 1024); this.MO = c.getImageData(0, 0, 1024, 1024).data;
-    G.tMk.value = this.stack(mi, mo); this.u = { tCl: { value: this.stack(ci, co) }, tCC: { value: this.tex(cc) } }; G.tPh.value = this.photo(...await Promise.all([Data.image('foto'), Data.image('fotoh')])); await step('Uydu görüntüsü seriliyor');
+    G.tMk.value = this.stack(mi, mo, await Data.image('kul')); this.u = { tCl: { value: this.stack(ci, co) }, tCC: { value: this.tex(cc) } }; G.tPh.value = this.photo(...await Promise.all([Data.image('foto'), Data.image('fotoh')])); await step('Uydu görüntüsü seriliyor');
   },
   noise() { // döşenebilir 2B gürültü: R fbm, G hücre, B ince, A fbm2
     this.n2 = new T3.WebGLRenderTarget(512, 512, { wrapS: T3.RepeatWrapping, wrapT: T3.RepeatWrapping, generateMipmaps: true, minFilter: T3.LinearMipmapLinearFilter, depthBuffer: false, anisotropy: 8 });
@@ -125,9 +125,13 @@ const Terrain = {
         // yer seviyesinde ince doku
         float rs=rd.r*(1.-sn*.4),nr=1.-smoothstep(60.,240.,dist),urb=smoothstep(.10,.34,m.b),puddle=0.,rk=0.;
         vec4 e1=vec4(.5),e2=vec4(.5);if(nr>0.){e1=TG(tN2,p,2.3);e2=TG(tN2,p,11.);
-          float gm=smoothstep(.40,.64,e2.a+.25*(1.-urb)*m.g)*(.85-.35*urb),lf=tree*(1.-urb)*.85;vec4 g3=ph(p/3.3,3.),g2=ph(p/2.4,2.);gm=smoothstep(.0,.35,gm*1.35-(1.-gm)*g3.a*.6);
+          vec2 lc=(p-vec2(-2000.,0.))/24000.;vec3 U=vec3(0);if(max(abs(lc.x),abs(lc.y))<.5)U=smoothstep(.485,.515,texture(tMk,vec3(lc+.5,2.)).rgb);float gP=U.r*(1.-U.b),pP=U.g*(1.-U.r)*(1.-U.b),sP=U.b; // gerçek park, sert zemin, saha
+          float veg=smoothstep(-.10,.10,(a.g-a.r)/(a.g+a.r+.001)),yd=urb*(1.-veg*.65)*(1.-gP)*(1.-sP);
+          float gm=smoothstep(.40,.64,e2.a+.25*(1.-urb)*m.g)*(.85-.35*urb),lf=tree*(1.-urb)*.85;gm=mix(gm*(1.-.6*yd),1.,gP*.92);vec4 g3=ph(p/3.3,3.),g2=ph(p/2.4,2.);gm=smoothstep(.0,.35,gm*1.35-(1.-gm)*g3.a*.6);
           vec3 gr=mix(mix(a,mix(vec3(.15,.132,.108),vec3(.215,.192,.158),e2.r),.35+.35*urb)*g3.rgb,vec3(.112,.128,.046)*(.72+.5*e1.b)*g2.rgb,gm);float gl=gm>.5?2.:3.;if(lf>.02){vec4 g4=ph(p/1.9,4.);lf=smoothstep(.15,.75,lf+(g4.a-.5)*.35);gr=mix(gr,vec3(.105,.078,.046)*g4.rgb,lf);if(lf>.5)gl=4.;}gr*=.78+.44*e2.g;
-          a=mix(a,mix(gr,a,sn),nr*(1.-sn*.8));if(dist<55.){float k=gl>3.5?1.9:gl>2.5?3.3:2.4;vec2 q=p/k;vec2 gb=phB(q,gl,gl>3.5?ph(q,4.).a:gl>2.5?g3.a:g2.a);n=normalize(n-vec3(gb.x,0.,gb.y)*2.4*(1.-rs)*(1.-sn)*smoothstep(55.,25.,dist)*step(.0,-sd-2.*urb));}}
+          {float hw=max(pP,smoothstep(.38,.56,TG(tN2,p,37.).r*.6+e2.r*.4)*yd*.95);if(hw>.01){float kd=smoothstep(.47,.53,TG(tN2,p,260.).g);vec3 hs=mix(vec3(.235,.225,.21)*ph(p/3.6,5.).rgb*ph(p/3.4,0.).rgb,vec3(.25,.235,.215)*ph(p/1.75,1.).rgb,kd)*(.8+.4*e2.g);gr=mix(gr,hs,hw);if(hw>.5)gl=kd>.5?1.:0.;}}
+          if(sP>.01)gr=mix(gr,vec3(.065,.135,.045)*mix(vec3(1),g2.rgb,.4),sP);
+          a=mix(a,mix(gr,a,sn),nr*(1.-sn*.8));if(dist<55.){float k=gl>3.5?1.9:gl>2.5?3.3:gl>1.5?2.4:gl>.5?1.75:3.4;vec2 q=p/k;vec2 gb=phB(q,gl,gl>2.5&&gl<3.5?g3.a:gl>1.5&&gl<2.5?g2.a:ph(q,gl).a);n=normalize(n-vec3(gb.x,0.,gb.y)*2.4*(1.-rs)*(1.-sn)*smoothstep(55.,25.,dist)*step(.0,-sd-2.*urb));}}
         // kaldırım, bordür, banket
         if(sd>-4.5){float wk=urb*(1.-smoothstep(1.95-px,2.05+px,-sd))*(1.-rs);vec2 tq=p/1.75;vec4 pt=ph(tq,1.);vec3 pv=mix(vec3(.265,.252,.232),vec3(.285,.165,.125),step(.62,h21(floor(p/90.)))*.8)*pt.rgb*(.85+.3*e2.r);if(dist<45.&&wk>.3){vec2 q=phB(tq,1.,pt.a);n=normalize(n-vec3(q.x,0.,q.y)*2.2*(1.-sn*.85)*smoothstep(45.,20.,dist));}a=mix(a,mix(pv,a,sn*.85),wk);
           float cb=urb*smoothstep(.36+px,.20,-sd)*(1.-rs);a=mix(a,vec3(.44,.43,.405)*(nr>0.?ph(p/1.3,5.).rgb*ph(p/3.4,0.).rgb:vec3(1)),cb*(1.-sn*.8));a*=1.-.45*urb*smoothstep(.10+px,.0,abs(sd+.0))*(1.-smoothstep(.1,.5,px));

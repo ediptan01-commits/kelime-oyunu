@@ -6,6 +6,7 @@ const PLACES = [
   ['yesil', 'Yeşil Türbe', 1265, 2064, 380, 'Çelebi Sultan Mehmed’in türbesi, 1421. Şehre “Yeşil Bursa” dedirten turkuaz çiniler bunlar.'],
   ['emir', 'Emir Sultan', 1788, 2094, 380, 'Yıldırım Bayezid’in damadı Emir Sultan’ın külliyesi. 1855 depreminden sonra yeniden yapıldı.'],
   ['muradiye', 'Muradiye Külliyesi', -1147, 996, 380, 'II. Murad’ın külliyesi. Bahçesinde şehzade ve hanedan türbeleri sıralanır.'],
+  ['gunestepe', 'Güneştepe', -5372, -5810, 420, 'Osmangazi’nin kuzeyinde, Yunuseli’nin yanı başında bir mahalle. Sokak, dükkân ve apartman adları açık haritadaki gibi.'],
   ['timsah', 'Timsah Arena', -4296, -1189, 520, 'Bursaspor’un 43 bin kişilik evi. Dış kabuğu timsah pulu, ağzı açık kafası Uludağ’a bakıyor.'],
   ['yunuseli', 'Yunuseli Havaalanı', -4638, -3692, 700, 'Şehrin ortasındaki küçük havaalanı, pisti 1360 metre. Uçaklar buradan Marmara’ya bakarak kalkar.'],
   ['teleferik', 'Teleferik, Teferrüç', 1979, 3202, 450, 'Türkiye’nin ilk teleferiği 1963’te buradan kalktı. Kabinleri Oteller Bölgesi’ne kadar izleyebilirsin.'],

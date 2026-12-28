@@ -71,6 +71,7 @@ select{min-height:44px;padding:0 10px;font-size:16px;background:var(--deep);bord
 @media(max-width:700px),(max-height:560px){#title{padding-left:22px;padding-right:22px;background:linear-gradient(transparent 0,rgba(6,12,28,.15) 26%,rgba(6,12,28,.82) 60%)}#title #src{position:static;text-align:left;margin-top:10px;max-width:none}h1{font-size:clamp(44px,14vw,76px)}.go{margin-top:14px;margin-bottom:10px}#title p{margin-top:10px}#card{top:80px;left:20px;padding:14px 18px 16px}.go button{padding-top:5px;padding-bottom:5px}}
 @media(max-height:560px){#title{padding-top:16px;padding-bottom:12px;gap:8px}.go{flex-direction:row;flex-wrap:wrap;margin-top:4px;margin-bottom:4px}.go button{font-size:19px;min-height:44px}.go button span{display:none}h1{font-size:40px}#title p{margin-top:6px;font-size:15px}#title #src{font-size:11px;margin-top:2px}.sky .row{margin-bottom:0}.wx{margin-top:0}}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
+#hood{position:fixed;left:50%;top:17%;transform:translate(-50%,-8px);font:800 clamp(22px,3.4vw,40px)/1.1 Archivo,Arial,sans-serif;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.65);opacity:0;transition:opacity .6s,transform .6s;pointer-events:none;text-align:center;max-width:80vw;z-index:4}#hood.on{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
@@ -79,7 +80,7 @@ select{min-height:44px;padding:0 10px;font-size:16px;background:var(--deep);bord
 <div id="coach" role="status"><span></span><button type="button">Fareyle sür</button></div>
 <div id="warn" role="alert" hidden><span></span><button type="button">Kapat</button></div>
 <main id="title" class="panel">
-  <div><h1>Bursa<br>Sokakları</h1><p>Gerçek sokaklar, 249 bin gerçek bina, tepede Uludağ. Saati geceye çek, şehrin ışıkları altında sür.</p></div>
+  <div><h1>Bursa<br>Sokakları</h1><p>Gerçek sokaklar, 252 bin gerçek bina, 30 bin gerçek tabela, tepede Uludağ. Saati geceye çek, şehrin ışıkları altında sür.</p></div>
   <div>
     <div class="go">
       <button type="button" data-go="gez">Şehirde gez<span>Ulu Cami’den başla, 16 yeri bul</span></button>
@@ -87,7 +88,7 @@ select{min-height:44px;padding:0 10px;font-size:16px;background:var(--deep);bord
       <button type="button" data-go="zirve">Uludağ tırmanışı<span>Oteller’e son 9 kilometre, süreye karşı</span></button>
     </div>
     <div class="sky"><div class="row"><label for="hour">Saati seç</label><span class="clk">18:24</span></div><input id="hour" type="range" min="0" max="24" step="0.05" value="18.4"><div class="bar"><div class="wx" role="group" aria-label="Hava"></div><div class="paint" role="group" aria-label="Arabanın rengi"></div></div></div>
-    <p id="src">Arazi: Copernicus/AWS Terrain. Görüntü: Sentinel-2, ESA WorldCover 2021. Yol ve binalar: Overture Maps, © OpenStreetMap katkıcıları. Dokular: Poly Haven.</p>
+    <p id="src">Arazi: Copernicus/AWS Terrain. Görüntü: Sentinel-2, ESA WorldCover 2021. Yol, bina ve işletme adları: Overture Maps, © OpenStreetMap katkıcıları. Dokular: Poly Haven.</p>
   </div>
   <div id="keys"><b>W ↑</b><span>gaz</span><b>S ↓</b><span>fren, geri</span><b>A D / ← →</b><span>direksiyon</span><b>Boşluk</b><span>el freni</span><b>Shift</b><span>turbo</span><b>C</b><span>kamera</span><b>M</b><span>harita</span><b>N</b><span>sıradaki yer</span><b>R</b><span>yola dön</span><b>H, L</b><span>korna, farlar</span><b>T, B</b><span>saat, hava</span><b>O</b><span>radyo</span><b>K, P</b><span>sinema, fotoğraf</span></div>
 </main>
@@ -99,6 +100,7 @@ select{min-height:44px;padding:0 10px;font-size:16px;background:var(--deep);bord
   <button type="button" data-key="KeyM" aria-label="Harita"><svg viewBox="0 0 24 24"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg></button>
   <button type="button" data-key="Escape" aria-label="Duraklat"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
 </nav>
+<div id="hood" role="status"></div>
 <div id="toast" role="status"></div>
 <div id="card" role="status"><h2></h2><p></p><small></small></div>
 <div id="pause" class="panel"><section>

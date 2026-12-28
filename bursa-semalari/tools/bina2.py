@@ -4,6 +4,7 @@ LAT0,LON0=40.20,29.06; KX=111320*math.cos(math.radians(LAT0)); KY=111035.
 def sv(n,b): open('p/'+n,'wb').write(b); print(n,len(b)//1024,'KB')
 def defl(b): c=zlib.compressobj(9,zlib.DEFLATED,-15); return c.compress(b)+c.flush()
 P=lambda g:shapely.transform(shapely.from_wkb(g),lambda a:(a-[LON0,LAT0])*[KX,-KY])
+# 2. adım: kat sayısı tahmini, yola taşan parçaları kırp (python bina2.py parça toplam)
 # --- buildings
 b=pq.read_table('d/bld.parquet').to_pandas(); g=P(b.geometry); b['nm']=b.names.map(lambda x:(x or {}).get('primary') or '')
 a=shapely.area(g); r=shapely.oriented_envelope(g)
@@ -21,7 +22,7 @@ D=np.histogram2d(z,x,bins=400,range=[[-40000,40000]]*2,weights=np.minimum(a,900)
 iz=np.clip(((z+40000)/200).astype(int),0,399); ix=np.clip(((x+40000)/200).astype(int),0,399); den=D[iz,ix]
 rng=np.random.default_rng(7); u=rng.random(len(a))
 cls=b['class'].fillna('').values.astype(str)
-fl=np.where(a<90,1+u*1.8,np.where(a<170,1.6+u*2+den*7,2+u*2.5+den*10)); fl=np.where((a>170)&(a<900)&(den>.12)&(u>.93),fl+4,fl)
+fl=np.where(a<60,1+u*1.2,np.where(a<110,1.4+u*1.8+den*7,np.where(a<200,1.9+u*2+den*10,2.4+u*2.4+den*12))); fl=np.where((a>170)&(a<900)&(den>.12)&(u>.93),fl+4,fl)
 old=(np.hypot(x-300,z-1700)<1300); fl=np.where(old,np.minimum(fl,4.4),fl)
 h=np.clip(np.round(fl),1,14)*3.1
 ind=(a>1400)|np.isin(cls,['industrial','warehouse','greenhouse','retail']); h=np.where(ind,8+u*5,h)
@@ -78,9 +79,9 @@ def clear(ids,x,z,w,d,an):
 x=x.copy();z=z.copy();w2=np.array(w2);d2=np.array(d2)
 import time;t0=time.time()
 
-IDS=np.where(ok&~mos)[0]; part=int(sys.argv[1]); np_=int(sys.argv[2]); ids=IDS[part::np_]; bad=clear(ids,x,z,w2,d2,ang); g_=np.setdiff1d(ids,bad)
-np.savez(f'p/bp{part}.npz',i=g_,x=x[g_],z=z[g_],w=w2[g_],d=d2[g_],a=ang[g_],h=h[g_],ind=ind[g_])
+R=np.concatenate([np.load(f'p/r{i}.npy') for i in range(4)]); bi=R[:,0].astype(int); R=R[ok[bi]&~mos[bi]]; bi=R[:,0].astype(int)
+part,np_=int(sys.argv[1]),int(sys.argv[2]); x,z,w2,d2,ang=[R[:,k].copy() for k in range(1,6)]
+ids=np.arange(len(R))[part::np_]; bad=clear(ids,x,z,w2,d2,ang); g_=np.setdiff1d(ids,bad)
+np.savez(f'p/bq{part}.npz',i=bi[g_],x=x[g_],z=z[g_],w=w2[g_],d=d2[g_],a=ang[g_],h=h[bi[g_]],ind=ind[bi[g_]],ap=np.isin(cls,['apartments'])[bi[g_]]); print(part,len(g_),round(time.time()-t0))
 if part==0:
-    M=np.where(ok&mos)[0]; sz_=np.clip(np.sqrt(a[M]),9,60); ww=np.array(sz_*.92); xx=x[M].copy();zz=z[M].copy();aa=ang[M].copy(); I_=np.arange(len(M)); bad=clear(I_,xx,zz,ww,ww.copy(),aa); W=ww; k_=np.setdiff1d(I_,bad); s2=np.minimum(sz_,W/.92)
-    np.savez('p/mos.npz',x=xx[k_],z=zz[k_],s=s2[k_],a=aa[k_]); print('cami',len(k_),'/',len(M))
-print(time.time()-t0)
+    k=(np.hypot(b_x:=x[g_],z[g_]-1800)<3000); print('merkez kat ort',(h[bi[g_]][k]/3.1).mean(),np.percentile(h[bi[g_]][k]/3.1,[10,50,90]))
