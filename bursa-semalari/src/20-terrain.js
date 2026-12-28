@@ -21,12 +21,12 @@ const Terrain = {
     }
     const c = document.createElement('canvas'); c.width = c.height = n; c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(a.buffer), n, n), 0, 0); return c;
   },
-  tex(img) { const t = new T3.Texture(img); t.flipY = false; t.colorSpace = T3.NoColorSpace; t.minFilter = T3.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 8; t.needsUpdate = true; return t; },
+  tex(img) { const t = new T3.Texture(img); t.flipY = false; t.colorSpace = T3.NoColorSpace; t.minFilter = T3.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = Main.an; t.needsUpdate = true; return t; },
   // iç ve dış haritayı tek doku dizisinde topla: ekran kartlarının çoğunda aşama başına sınır 16 doku
   stack(...im) {
     const n = 2048, a = new Uint8Array(n * n * 4 * im.length), cv = document.createElement('canvas'); cv.width = cv.height = n; const c = cv.getContext('2d', { willReadFrequently: true }); c.imageSmoothingQuality = 'high';
     im.forEach((m, i) => { c.drawImage(m, 0, 0, n, n); a.set(c.getImageData(0, 0, n, n).data, i * n * n * 4); });
-    const t = new T3.DataArrayTexture(a, n, n, im.length); t.format = T3.RGBAFormat; t.minFilter = T3.LinearMipmapLinearFilter; t.magFilter = T3.LinearFilter; t.generateMipmaps = true; t.anisotropy = 8; t.onUpdate = () => { t.image.data = null; t.onUpdate = null; }; t.needsUpdate = true; return t;
+    const t = new T3.DataArrayTexture(a, n, n, im.length); t.format = T3.RGBAFormat; t.minFilter = T3.LinearMipmapLinearFilter; t.magFilter = T3.LinearFilter; t.generateMipmaps = true; t.anisotropy = Main.an; t.onUpdate = () => { t.image.data = null; t.onUpdate = null; }; t.needsUpdate = true; return t;
   },
   async load(step) {
     const ft = (a, n) => { const t = new T3.DataTexture(a, n, n, T3.RedFormat, T3.FloatType); t.needsUpdate = true; return t; };
@@ -63,6 +63,11 @@ const Terrain = {
     this.mat = wmat(/* glsl */`out vec3 vW;void main(){float c=18.*exp2(position.y);vec2 g=position.xz,org=floor(uCam.xz/(2.*c))*2.*c,p=org+g*c;vec2 d=abs(p-uCam.xz)/(c*64.);
        float m=smoothstep(.68,.93,max(d.x,d.y));p-=mod(g,2.)*c*m;vW=vec3(p.x,heightAt(p),p.y);gl_Position=projectionMatrix*viewMatrix*vec4(curve(vW),1.);}`,
       /* glsl */`in vec3 vW;out vec4 o;uniform highp sampler2DArray tCl;uniform sampler2D tCC;
+      // uzakta seçilmeyen katmanlar okunmaz; dallar ağırlığın sıfıra indiği yerde kesilir, türev hatası görünmez
+      #define TG(s,q,k) texture(s,(q)/(k))
+      #define TL(s,q,l,k) texture(s,vec3((q)/(k)+.5,l))
+      vec4 roadsG(vec2 p){vec2 a=(p-uR1.xy)/uR1.z,b=(p-uR0.xy)/uR0.z;float ka=smoothstep(.85,.98,max(abs(a.x),abs(a.y))),kb=smoothstep(.85,.98,max(abs(b.x),abs(b.y)));
+       vec4 r=vec4(0);if(kb>0.){if(ka>0.)r=TL(tRd,p,2.,80000.);if(ka<1.)r=mix(texture(tRd,vec3(a*.5+.5,1.)),r,ka);}if(kb<1.)r=mix(texture(tRd,vec3(b*.5+.5,0.)),r,kb);return r;}
       vec3 nrm(vec4 t){vec2 e=t.xy*2.-1.;e=sign(e)*e*e;return vec3(e.x,sqrt(max(0.,1.-dot(e,e))),e.y);}
       vec3 water(vec3 P,vec3 V,float dist,vec3 deep,float sh){
         vec2 p=P.xz;float t=uTime;vec2 g=vec2(0);float a=1.;
@@ -78,18 +83,19 @@ const Terrain = {
         return c;}
       void main(){vec2 p=vW.xz;vec3 E=curve(vW)-uCam;float dist=length(E);vec3 V=E/dist;float ed=max(abs(p.x),abs(p.y)),ko=smoothstep(38600.,39900.,ed);
         vec2 ui=p/80000.+.5,uo=p/320000.+.5;float kc=1.-smoothstep(11200.,11950.,ed);
-        vec3 a=texture(tCl,vec3(ui,0.)).rgb;a=mix(a,texture(tCC,p/24000.+.5).rgb,kc);a=mix(a,texture(tCl,vec3(uo,1.)).rgb,ko);a=a*a/2.6;
-        vec4 m=mix(texture(tMk,vec3(ui,0.)),texture(tMk,vec3(uo,1.)),ko);vec4 nt=mix(texture(tNr,vec3(ui,0.)),texture(tNr,vec3(uo,1.)),ko);vec3 n=nrm(nt);float ao=nt.b;
+        vec3 a=vec3(0);vec4 m=vec4(0),nt=vec4(.5,.5,1.,1.);if(ko<1.){if(kc<1.)a=TL(tCl,p,0.,80000.).rgb;if(kc>0.)a=mix(a,texture(tCC,p/24000.+.5).rgb,kc);m=TL(tMk,p,0.,80000.);nt=TL(tNr,p,0.,80000.);}
+        if(ko>0.){a=mix(a,TL(tCl,p,1.,320000.).rgb,ko);m=mix(m,TL(tMk,p,1.,320000.),ko);nt=mix(nt,TL(tNr,p,1.,320000.),ko);}a=a*a/2.6;
+        vec3 n=nrm(nt);float ao=nt.b;
         float cs=cloudShadow(vW),ts=terrShadow(vW),sh=cs*ts;
         float wm=smoothstep(.42,.58,m.r);
-        vec4 rd=roads(p);
+        vec4 rd=ko<1.?roadsG(p):vec4(0);
         float lum=dot(a,vec3(.3,.6,.1));a=max(mix(vec3(lum),a,1.35),vec3(.004));
-        vec4 d1=texture(tN2,p/46.),d2=texture(tN2,p/390.),d3=texture(tN2,p/4100.);float nf=exp(-dist/2600.),mf=exp(-dist/16000.);
+        float nf=exp(-dist/2600.),mf=exp(-dist/16000.);bool B1=dist<9000.,B2=dist<42000.;vec4 d1=vec4(.5),d2=vec4(.5),d3=TG(tN2,p,4100.);if(B1)d1=TG(tN2,p,46.);if(B2)d2=TG(tN2,p,390.);
         float tree=smoothstep(.25,.8,m.g);
         a*=mix(1.,.62+.76*d1.r,nf*.9)*mix(1.,.7+.6*d2.r,mf*.8);
         // orman örtüsü
-        float crown=texture(tN2,p/170.).g;a*=mix(1.,.45+.85*crown,tree*exp(-dist/7000.));a=mix(a,a*vec3(.80,.95,.72),tree*.5);
-        vec2 bump=vec2(texture(tN2,p/46.+vec2(.004,0)).r-d1.r,texture(tN2,p/46.+vec2(0,.004)).r-d1.r)*nf*2.4+vec2(texture(tN2,p/390.+vec2(.004,0)).r-d2.r,texture(tN2,p/390.+vec2(0,.004)).r-d2.r)*mf*(1.2+4.*(1.-n.y));
+        float crown=.45;if(tree>.01&&dist<24000.)crown=TG(tN2,p,170.).g;a*=mix(1.,.45+.85*crown,tree*exp(-dist/7000.));a=mix(a,a*vec3(.80,.95,.72),tree*.5);
+        vec2 bump=vec2(0);if(B1)bump+=vec2(TG(tN2,p+vec2(.184,0),46.).r-d1.r,TG(tN2,p+vec2(0,.184),46.).r-d1.r)*nf*2.4;if(B2&&dist<30000.)bump+=vec2(TG(tN2,p+vec2(1.56,0),390.).r-d2.r,TG(tN2,p+vec2(0,1.56),390.).r-d2.r)*mf*(1.2+4.*(1.-n.y));
         n=normalize(n-vec3(bump.x,0.,bump.y)*2.2);
         // kaya ve kar
         float sl=1.-n.y;a=mix(a,vec3(.16,.15,.14)*(.6+.8*d2.a),smoothstep(.22,.42,sl)*smoothstep(900.,1700.,vW.y)*(1.-tree*.7));
@@ -107,16 +113,22 @@ const Terrain = {
         c+=a*flashL(vW)*(.3+.7*max(dot(n,normalize(uFlash.xyz-vW)),0.));
         if(uLamp>.01){vec3 lc=mix(LED,SOD,rd.b/max(rd.g,.02));c+=(min(a,vec3(.30))*.8+.03)*lc*rd.g*uLamp*mix(1.1,.72,smoothstep(3000.,14000.,dist));
           // uzaktaki dış iller
-          float of=smoothstep(36000.,40000.,ed)*m.b;c+=SOD*of*uLamp*(.05+.5*smoothstep(.62,.8,texture(tN2,p/900.).g));}
+          float of=smoothstep(36000.,40000.,ed)*m.b;if(of>0.)c+=SOD*of*uLamp*(.05+.5*smoothstep(.62,.8,TG(tN2,p,900.).g));}
         // ıslak zeminde parlama
         if(uWet>.02){float f=pow(1.-max(-V.y,0.),4.);c+=sky(normalize(vec3(V.x,abs(V.y)+.02,V.z)))*f*uWet*.35*rs;}
-        if(wm>0.){vec3 deep=mix(vec3(.004,.022,.032),texture(tCl,vec3(ui,0.)).rgb,step(9000.,-1.));vec3 raw=texture(tCl,vec3(ui,0.)).rgb;raw=raw*raw/2.6;deep=mix(raw*vec3(.55,.85,.95),vec3(.006,.026,.038),ko);c=mix(c,water(vW,V,dist,deep,sh),wm);}
+        if(wm>0.){vec3 deep;vec3 raw=TL(tCl,p,0.,80000.).rgb;raw=raw*raw/2.6;deep=mix(raw*vec3(.55,.85,.95),vec3(.006,.026,.038),ko);c=mix(c,water(vW,V,dist,deep,sh),wm);}
         o=vec4(max(c,0.),1.);}`, { uniforms: this.u });
-    const mesh = new T3.Mesh(g, this.mat); mesh.frustumCulled = false; mesh.renderOrder = -5; World.add(mesh);
-    this.TS = new T3.WebGLRenderTarget(1024, 1024, { depthBuffer: false }); G.tTS.value = this.TS.texture;
+    const mesh = new T3.Mesh(g, this.mat); mesh.frustumCulled = false; mesh.renderOrder = -3; World.add(mesh);
+    this.TS = new T3.WebGLRenderTarget(1024, 1024, { depthBuffer: false }); this.TB = this.TS.clone(); G.tTS.value = this.TS.texture;
     this.pTS = new Pass(`in vec2 vUv;out vec4 o;void main(){vec2 p=(vUv-.5)*80000.;float h=heightAt(p)+4.,t=60.,s=1.;vec3 l=uKeyDir;for(int i=0;i<56;i++){vec2 q=p+l.xz*t;if(max(abs(q.x),abs(q.y))>79000.)break;
       float y=h+l.y*t+t*t*(1.-l.y*l.y)/12742000.;if(y>2700.)break;float g=max(abs(q.x),abs(q.y))<40000.?texelFetch(tHI,ivec2((q/80000.+.5)*2048.),0).r:heightAt(q);s=min(s,(y-g)/t*55.+.5);if(s<0.)break;t*=1.115;}o=vec4(smoothstep(0.,1.,s));}`);
   },
   _d: new V3(), _t: -1,
-  update(now) { const d = this._d.distanceTo(G.uKeyDir.value); if (d > .03 || d > .002 && now - this._t > .25) { this._d.copy(G.uKeyDir.value); this._t = now; this.pTS.draw(this.TS); } }
+  row: -1,
+  update(now) { // gölge haritası 32 kareye bölünerek arka planda yenilenir, bitince takas edilir
+    const d = this._d.distanceTo(G.uKeyDir.value); if (d > .03) { this._d.copy(G.uKeyDir.value); this.row = -1; this.TS.scissorTest = false; this.pTS.draw(this.TS); return; }
+    if (this.row < 0) { if (d < .004) return; this.row = 0; this._d.copy(G.uKeyDir.value); }
+    const B = this.TB, live = G.uKeyDir.value; B.scissorTest = true; B.scissor.set(0, this.row * 32, 1024, 32); G.uKeyDir.value = this._d; this.pTS.draw(B); G.uKeyDir.value = live;
+    if (++this.row === 32) { this.TB = this.TS; this.TS = B; G.tTS.value = B.texture; this.row = -1; }
+  }
 };

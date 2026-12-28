@@ -29,3 +29,11 @@ Telefonda dokunmatik kumanda çıkar, oyun kolu da çalışır.
 ## Veri kaynakları
 
 Arazi: Copernicus / AWS Terrain Tiles. Görüntü: Sentinel-2 ve ESA WorldCover 2021. Yol ve binalar: Overture Maps, © OpenStreetMap katkıcıları (ODbL). Yazı tipi: Archivo (OFL). 3B: three.js (MIT).
+
+## Performans notları
+
+- Binalar parça içinde büyükten küçüğe sıralıdır; uzak parçalarda ekranda ~2,6 pikselden küçük kalanlar çizilmez.
+- Camiler ve minareler iki ayrıntı düzeyindedir (`Props.pair`).
+- Yakın gölge haritası yalnız kamera 70 m kayınca, arazi gölgesi 32 kareye bölünerek yenilenir.
+- `Main.adapt` ortanca kare süresine bakar ve bir noktada durur. Güncel kare hızı mola menüsünde yazar.
+- `data/three.iife.min.js` içinde PMREM `GGX_SAMPLES` 256 yerine 48'dir.

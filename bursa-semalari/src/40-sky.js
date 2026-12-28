@@ -22,7 +22,7 @@ const Clouds = {
     G.tN3.value = this.n3.texture; G.tD3.value = this.d3.texture;
     this.wea = new T3.WebGLRenderTarget(512, 512, { wrapS: T3.RepeatWrapping, wrapT: T3.RepeatWrapping, minFilter: T3.LinearFilter, depthBuffer: false });
     new Pass(`in vec2 vUv;out vec4 o;void main(){float a=textureLod(tN2,vUv,0.).r,b=textureLod(tN2,vUv*2.+.3,0.).a,c=textureLod(tN2,vUv*3.+.7,0.).r;float w=smoothstep(.28,.72,a*.6+b*.4);o=vec4(w,smoothstep(.3,.7,c)*.7+.3*w,0.,1.);}`).draw(this.wea); G.tWea.value = this.wea.texture;
-    this.u = { tDepth: { value: null }, uSteps: { value: [36, 44, 64, 96][q] }, uJit: { value: 0 } };
+    this.u = { tDepth: { value: null }, uSteps: { value: [26, 36, 48, 88][q] }, uJit: { value: 0 } };
     this.march = new Pass(CLOUDF + /* glsl */`in vec2 vUv;layout(location=0) out vec4 oC;layout(location=1) out vec4 oD;uniform sampler2D tDepth;uniform int uSteps;uniform float uJit;
      const float SG=.034;
      vec2 seg(float y,float a,float b){ // yükseklik kabuğu kesişimi: a*t²+b*t+(y-H)=0
@@ -51,7 +51,7 @@ const Clouds = {
       if(sd>9e5&&rd.y>.015&&T>.01){float t=(9200.-uCam.y)/(rd.y+.035);vec2 p=(uCam.xz+rd.xz*t+uWind*2.)/1000.;float c=texture(tN2,p*vec2(.010,.031)+.1*texture(tN2,p*.013).ra).r*.65+texture(tN2,p*vec2(.041,.11)).a*.35;c=smoothstep(.50,.78,c+.06*uCloud.z)*.5*smoothstep(.015,.16,rd.y);
        vec3 K=uKeyE*(uKeySun>.5?trLUT(Rg+9.2,uKeyDir.y):vec3(1))*(p1*1.6+.05)+aU*.9;L+=T*c*K;T*=1.-c*.8;}
       // alçak pus + şehir ışığı saçılması
-      {float mt=min(sd,42000.);vec3 M=vec3(0);float mT=1.;for(int i=0;i<10;i++){float x=(float(i)+jit)/10.;float t=mt*x*x,dt=mt*2.*x/10.;vec3 p=uCam+rd*t;float al=p.y+a*t*t;if(al>2600.)continue;
+      {float mt=min(sd,42000.);vec3 M=vec3(0);float mT=1.;for(int i=0;i<7;i++){float x=(float(i)+jit)/7.;float t=mt*x*x,dt=mt*2.*x/7.;vec3 p=uCam+rd*t;float al=p.y+a*t*t;if(al>2600.)continue;
         float hz=exp(-max(al,0.)/520.);float g=uLamp>.01?cityGlow(p.xz,3.4)*uLamp:0.;vec3 S=mix(LED,SOD,.66)*g*hz*(.7e-5+.45e-5*uHaze+uMist*2.5e-5);float e=0.;
         if(uMist>.01&&al<900.){float m=mistAt(p,heightAt(p.xz))*.0011;e=m;S+=m*(uKeyE*keyTr(al)*(p1*2.2+.03)+aU*.9);}
         float Ts=exp(-e*dt);M+=mT*S*dt*(e>0.?(1.-Ts)/max(e*dt,1e-6):1.);mT*=Ts;}
@@ -116,9 +116,9 @@ const Post = {
   },
   size(w, h, W, H, q) {
     [this.W, this.Air, this.HDR, this.LDR, this.G, ...(this.B || [])].forEach(r => r && r.dispose());
-    const d = new T3.DepthTexture(w, h, T3.FloatType); this.W = mkRT(w, h, { depthBuffer: true, depthTexture: d, samples: q >= 2 ? 4 : 0, minFilter: T3.NearestFilter, magFilter: T3.NearestFilter });
-    this.Air = mkRT(w, h, { depthBuffer: true, samples: q >= 1 ? 4 : 0 }); this.HDR = mkRT(w, h); this.LDR = new T3.WebGLRenderTarget(W, H, { depthBuffer: false }); this.G = mkRT(w >> 2, h >> 2); this.B = []; let a = w >> 1, b = h >> 1; for (let i = 0; i < 6 && b > 4; i++) { this.B.push(mkRT(Math.max(a, 2), Math.max(b, 2))); a >>= 1; b >>= 1; }
-    G.uRes.value.set(w, h); const s = [.38, .45, .5, .6][q]; Clouds.size(Math.max(8, w * s | 0), Math.max(8, h * s | 0)); this.uf.uAsp.value = w / h;
+    const d = new T3.DepthTexture(w, h, T3.FloatType); this.W = mkRT(w, h, { depthBuffer: true, depthTexture: d, samples: [0, 0, 2, 4][q], minFilter: T3.NearestFilter, magFilter: T3.NearestFilter });
+    this.Air = mkRT(w, h, { depthBuffer: true, samples: [0, 2, 4, 4][q] }); this.HDR = mkRT(w, h); this.LDR = new T3.WebGLRenderTarget(W, H, { depthBuffer: false }); this.G = mkRT(w >> 2, h >> 2); this.B = []; let a = w >> 1, b = h >> 1; for (let i = 0; i < 6 && b > 4; i++) { this.B.push(mkRT(Math.max(a, 2), Math.max(b, 2))); a >>= 1; b >>= 1; }
+    G.uRes.value.set(w, h); const s = [.33, .38, .42, .5][q]; Clouds.size(Math.max(8, w * s | 0), Math.max(8, h * s | 0)); this.uf.uAsp.value = w / h;
   },
   run() {
     const u = this.uc; u.tW.value = this.W.texture; u.tDepth.value = this.W.depthTexture; u.tC.value = Clouds.H0.textures[0]; u.tD.value = Clouds.H0.textures[1]; u.tAir.value = this.Air.texture; this.comp.draw(this.HDR);

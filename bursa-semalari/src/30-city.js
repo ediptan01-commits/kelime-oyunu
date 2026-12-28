@@ -56,16 +56,21 @@ const Roads = {
         o=vec4(cov,g,g*c.w,ln);}`
     });
     this.scene = new T3.Scene(); this.mesh = new T3.Mesh(g, this.mat); this.mesh.frustumCulled = false; this.scene.add(this.mesh);
-    this.RT = new T3.WebGLArrayRenderTarget(2048, 2048, 3, { depthBuffer: false, generateMipmaps: true, minFilter: T3.LinearMipmapLinearFilter, anisotropy: 8 });
+    this.RT = new T3.WebGLArrayRenderTarget(2048, 2048, 3, { depthBuffer: false, generateMipmaps: true, minFilter: T3.LinearMipmapLinearFilter, anisotropy: Main.an });
     G.tRd.value = this.RT.texture;
-    this.render(2, 0, 0, HALF); G.uR0.value.set(1e9, 0, 1600); G.uR1.value.set(1e9, 0, 9000);
+    this.render(2, 0, 0, HALF); this.RT.texture.generateMipmaps = false; G.uR0.value.set(1e9, 0, 1600); G.uR1.value.set(1e9, 0, 9000);
     this.lamps(); this.traffic(q);
   },
   render(k0, x, z, h) {
     const s = this.seg, d = this.dyn, e = h + 40; let n = 0;
     for (let i = 0; i < s.length; i += 8) { const a = s[i] - x, b = s[i + 1] - z, c = s[i + 2] - x, f = s[i + 3] - z; if ((a > e && c > e) || (a < -e && c < -e) || (b > e && f > e) || (b < -e && f < -e)) continue; for (let k = 0; k < 8; k++) d[n++] = s[i + k]; }
     this.g.instanceCount = n / 8; this.ib.clearUpdateRanges(); this.ib.addUpdateRange(0, n); this.ib.needsUpdate = true; this.uW.value.set(x, z, h); this.mat.uniforms.uPx.value = 2 * h / 2048;
-    R.setRenderTarget(this.RT, k0); R.setClearColor(0, 0); R.clear(); R.render(this.scene, fsCam);
+    R.setRenderTarget(this.RT, k0); R.setClearColor(0, 0); R.clear(); R.render(this.scene, fsCam); if (k0 < 2) this.mips(k0);
+  },
+  mips(k) { // yalnız değişen katmanın küçük kopyaları (üç katmanı birden üretmek takılma yapıyordu)
+    const g = R.getContext(), T = R.properties.get(this.RT.texture).__webglTexture, F = this.fb ||= [g.createFramebuffer(), g.createFramebuffer()]; g.bindFramebuffer(g.READ_FRAMEBUFFER, F[0]); g.bindFramebuffer(g.DRAW_FRAMEBUFFER, F[1]);
+    for (let l = 0, s = 2048; s > 1; l++, s >>= 1) { g.framebufferTextureLayer(g.READ_FRAMEBUFFER, g.COLOR_ATTACHMENT0, T, l, k); g.framebufferTextureLayer(g.DRAW_FRAMEBUFFER, g.COLOR_ATTACHMENT0, T, l + 1, k); g.blitFramebuffer(0, 0, s, s, 0, 0, s >> 1, s >> 1, g.COLOR_BUFFER_BIT, g.LINEAR); }
+    R.state.bindFramebuffer(g.FRAMEBUFFER, null); g.bindFramebuffer(g.FRAMEBUFFER, null); R.setRenderTarget(null);
   },
   update(c) { // kayan pencereler
     const a = G.uR0.value, b = G.uR1.value, ax = Math.round(c.x / 200) * 200, az = Math.round(c.z / 200) * 200, bx = Math.round(c.x / 1000) * 1000, bz = Math.round(c.z / 1000) * 1000;
@@ -131,7 +136,7 @@ const Buildings = {
        if(position.y<.5)q=vec3(position.x*w,base,position.z*d);else if(position.y<1.5)q=vec3(position.x*w,h,position.z*d);else q=vec3(position.x*(w*.5-d*.45),h+rh,0.);
        int f=int(aF+.5);vec3 n;if(f==0)n=vec3(0,0,1);else if(f==1)n=vec3(1,0,0);else if(f==2)n=vec3(0,0,-1);else if(f==3)n=vec3(-1,0,0);else{n=f==4?vec3(0,d*.5,rh):f==6?vec3(0,d*.5,-rh):f==5?vec3(rh,d*.45,0):vec3(-rh,d*.45,0);n=normalize(n);}
        float u=(f==0||f==2||f==4||f==6)?q.x*(f==0||f==4?1.:-1.)+w*.5:q.z*(f==1||f==5?-1.:1.)+d*.5;
-       vU=vec4(u,q.y,(f==0||f==2||f==4||f==6)?w:d,h);mat2 r=mat2(c,s,-s,c);q.xz=r*q.xz;n.xz=r*n.xz;vN=n;vB=vec4(iB.xyz,fract(iB.w));vF=ty+(f>3?10.:0.);vW=q+iA.xyz;vG=roads(iA.xz).gb;gl_Position=projectionMatrix*viewMatrix*vec4(curve(vW),1.);}`,
+       vU=vec4(u,q.y,(f==0||f==2||f==4||f==6)?w:d,h);mat2 r=mat2(c,s,-s,c);q.xz=r*q.xz;n.xz=r*n.xz;vN=n;vB=vec4(iB.xyz,fract(iB.w));vF=ty+(f>3?10.:0.);vW=q+iA.xyz;vG=uDepthOnly>.5?vec2(0):distance(iA.xyz,uCam)>2500.?textureLod(tRd,vec3(iA.xz/80000.+.5,2.),0.).gb:roads(iA.xz).gb;gl_Position=projectionMatrix*viewMatrix*vec4(curve(vW),1.);}`,
       LIT + /* glsl */`in vec3 vW,vN;in vec4 vU;flat in vec4 vB;flat in float vF;flat in vec2 vG;out vec4 o;
       void main(){if(uDepthOnly>.5){o=vec4(1);return;}
        float s=vB.w,ty=mod(vF,10.);vec3 n=normalize(vN),a,em=vec3(0);float dist=distance(vW,uCam),spec=0.,ao=1.;vec3 lc=mix(LED,SOD,vG.y/max(vG.x,.02));
@@ -155,19 +160,25 @@ const Buildings = {
         em+=a*lc*vG.x*uLamp*.17*exp(-max(v,0.)/7.);ao=mix(.45,1.,smoothstep(0.,12.,v));}
        o=vec4(shade(a,n,vW,ao,spec)+em,1.);}`, { side: T3.FrontSide });
     this.meshes = []; this.cells.forEach((L, i) => {
-      if (!L.length) return; const g = new T3.InstancedBufferGeometry(); g.setAttribute('position', pos); g.setAttribute('aF', face); g.setIndex(I); const ib = new T3.InstancedInterleavedBuffer(new Float32Array(L), 8); g.setAttribute('iA', new T3.InterleavedBufferAttribute(ib, 4, 0)); g.setAttribute('iB', new T3.InterleavedBufferAttribute(ib, 4, 4)); g.instanceCount = L.length / 8;
-      const x = (i % 32 + .5) * 2500 - HALF, z = (((i / 32) | 0) + .5) * 2500 - HALF, y = Terrain.h(x, z); g.boundingSphere = new T3.Sphere(new V3(x, y, z), 2100); const m = new T3.Mesh(g, this.mat); m.layers.enable(1); m.userData.c = g.boundingSphere.center; this.meshes.push(m); World.add(m);
+      if (!L.length) return; const g = new T3.InstancedBufferGeometry(); g.setAttribute('position', pos); g.setAttribute('aF', face); g.setIndex(I);
+      // büyükten küçüğe sırala: uzaktaki parçada yalnız görünecek kadar büyük binalar çizilir
+      const nb = L.length / 8, S = new Float32Array(nb), ord = new Uint32Array(nb); for (let k = 0; k < nb; k++) { ord[k] = k; S[k] = Math.max(L[k * 8 + 4], L[k * 8 + 5]) + L[k * 8 + 6] * 1.4; } ord.sort((a, b) => S[b] - S[a]); const F = new Float32Array(L.length); for (let k = 0; k < nb; k++) for (let q = 0; q < 8; q++) F[k * 8 + q] = L[ord[k] * 8 + q]; const cut = new Float32Array(nb); for (let k = 0; k < nb; k++) cut[k] = S[ord[k]];
+      const ib = new T3.InstancedInterleavedBuffer(F, 8); g.setAttribute('iA', new T3.InterleavedBufferAttribute(ib, 4, 0)); g.setAttribute('iB', new T3.InterleavedBufferAttribute(ib, 4, 4)); g.instanceCount = L.length / 8;
+      const x = (i % 32 + .5) * 2500 - HALF, z = (((i / 32) | 0) + .5) * 2500 - HALF, y = Terrain.h(x, z); g.boundingSphere = new T3.Sphere(new V3(x, y, z), 2100); const m = new T3.Mesh(g, this.mat); m.layers.enable(1); m.userData.c = g.boundingSphere.center; m.userData.cut = cut; this.meshes.push(m); World.add(m);
     }); this.cells = null;
   },
-  update(c, far) { for (const m of this.meshes) { const p = m.userData.c, d = Math.hypot(p.x - c.x, p.z - c.z, (p.y - c.y)); m.visible = d < far; m.renderOrder = -4 + d / 1e5; } }
+  update(c, far, px) { // px: bir metrenin 1 m uzakta kapladığı piksel; ~2.6 pikselden küçük kalan bina çizilmez
+    for (const m of this.meshes) { const p = m.userData.c, d = Math.hypot(p.x - c.x, p.z - c.z, (p.y - c.y)); m.visible = d < far; if (!m.visible) continue; m.renderOrder = -4 + d / 1e5;
+      const near = Math.max(0, d - 1500), C = m.userData.cut, s = near * 2.6 / px; let a = 0, b = C.length; while (a < b) { const k = (a + b) >> 1; C[k] > s ? a = k + 1 : b = k; } m.geometry.instanceCount = Math.max(a, 1); m.visible = a > 0; } }
 };
 
 // ── yakın gölge haritası
 const Shadow = {
   init(q) { this.on = q >= 2; const s = q >= 3 ? 4096 : 2048; this.rt = new T3.WebGLRenderTarget(this.on ? s : 4, this.on ? s : 4, { depthTexture: new T3.DepthTexture(this.on ? s : 4, this.on ? s : 4, T3.UnsignedIntType) }); this.dummy = new T3.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); this.dummy.needsUpdate = true; G.tSh.value = this.dummy; this.cam = new T3.OrthographicCamera(-1500, 1500, 1500, -1500, 10, 9000); this.cam.layers.set(1); },
   update(cam, fwd) {
-    const on = this.on && G.uKeyDir.value.y > .035 && G.uKeyE.value.x > .01 && cam.y - Terrain.h(cam.x, cam.z) < 3500; G.uShOn.value = on ? 1 : 0; G.tSh.value = this.dummy; if (!on) return;
+    const on = this.on && G.uKeySun.value > .5 && G.uKeyDir.value.y > .035 && cam.y - Terrain.h(cam.x, cam.z) < 3500; G.uShOn.value = on ? 1 : 0; G.tSh.value = this.dummy; if (!on) return;
     const half = 1500, L = G.uKeyDir.value, c = new V3(cam.x + fwd.x * half * .75, 0, cam.z + fwd.z * half * .75), t = half * 2 / this.rt.width; c.y = Terrain.h(c.x, c.z);
+    if (this.lc && this.lc.distanceTo(c) < 70 && this.ld.distanceTo(L) < .003) { G.tSh.value = this.rt.depthTexture; return; } this.lc = c.clone(); this.ld = L.clone(); // sahne durağan: harita ancak kayınca yenilenir
     const k = this.cam; k.up.set(0, 1, 0); k.position.copy(L).multiplyScalar(4500).add(c); k.lookAt(c); k.updateMatrixWorld(); const v = c.clone().applyMatrix4(k.matrixWorldInverse), ox = Math.round(v.x / t) * t - v.x, oy = Math.round(v.y / t) * t - v.y; k.position.add(new V3(ox, oy, 0).applyQuaternion(k.quaternion).negate()); k.updateMatrixWorld();
     G.uShM.value.multiplyMatrices(k.projectionMatrix, k.matrixWorldInverse); G.uDepthOnly.value = 1; R.setRenderTarget(this.rt); R.clear(); R.render(World, k); G.uDepthOnly.value = 0; G.tSh.value = this.rt.depthTexture;
   }
@@ -176,11 +187,11 @@ const Shadow = {
 // ── ağaçlar: kamerayı izleyen sonsuz ızgara
 const Trees = {
   build(q) {
-    const n = [0, 90, 170, 230][q], sp = 11; this.on = n > 0; if (!n) return; const g = new T3.InstancedBufferGeometry(), P = [], I = [], S = 5, rings = [[0, .02], [.16, .30], [.42, .5], [.74, .33], [1, 0]];
+    const n = [0, 76, 140, 210][q], sp = 11; this.on = n > 0; if (!n) return; const g = new T3.InstancedBufferGeometry(), P = [], I = [], S = 5, rings = [[0, .02], [.16, .30], [.42, .5], [.74, .33], [1, 0]];
     rings.forEach(([y], j) => { for (let i = 0; i < S; i++) P.push(Math.cos(i / S * 6.283 + j * .6), j, Math.sin(i / S * 6.283 + j * .6)); }); for (let j = 0; j < 4; j++) for (let i = 0; i < S; i++) { const a = j * S + i, b = j * S + (i + 1) % S; I.push(a, a + S, b, b, a + S, b + S); }
     g.setAttribute('position', new T3.Float32BufferAttribute(P, 3)); g.setIndex(I); const id = new Float32Array(n * n * 2); for (let i = 0; i < n * n; i++) { id[i * 2] = i % n - n / 2; id[i * 2 + 1] = ((i / n) | 0) - n / 2; } g.setAttribute('iG', new T3.InstancedBufferAttribute(id, 2)); g.instanceCount = n * n;
     this.mat = wmat(LIT + /* glsl */`in vec2 iG;out vec3 vW,vN,vC;out float vA;uniform vec2 uGr;uniform highp sampler2DArray tCl;
-      void main(){vec2 c=floor(uCam.xz/uGr.x)+iG;vec2 h=h22(c),h2=h22(c+71.3);vec2 p=(c+h)*uGr.x;vec2 uv=p/80000.+.5;vec4 m=textureLod(tMk,vec3(uv,0.),0.);vec4 r=roads(p);
+      void main(){vec2 c=floor(uCam.xz/uGr.x)+iG;vec2 h=h22(c),h2=h22(c+71.3);vec2 p=(c+h)*uGr.x;{vec2 e=p-uCam.xz;if(length(e)>uGr.x*uGr.y*.5||uDepthOnly<.5&&dot(e,uF.xz)<length(e)*.35*length(uF.xz)-30.&&uF.y>-.6){gl_Position=vec4(2,2,2,1);return;}}vec2 uv=p/80000.+.5;vec4 m=textureLod(tMk,vec3(uv,0.),0.);vec4 r=roads(p);
        float den=smoothstep(.15,.75,m.g)*.96+.045*(1.-m.g);den*=step(m.r,.3)*step(r.r,.15)*step(.5,max(abs(p.x+4638.)/760.,abs(p.y+3692.)/95.)-.5);float y=heightAt(p);den*=1.-smoothstep(1850.,2150.,y+h.x*200.);float d=length(p-uCam.xz);float fade=1.-smoothstep(uGr.x*uGr.y*.40,uGr.x*uGr.y*.5,d);
        float ex=step(h2.x,den)*fade;if(ex<.02){gl_Position=vec4(2,2,2,1);return;}
        float con=smoothstep(700.,1400.,y+(h2.y-.5)*700.);float H=mix(8.+7.*h.y,12.+12.*h.y,con)*(.5+.5*smoothstep(.1,.6,m.g))*ex;float R=mix(H*.46,H*.21,con);int j=int(position.y+.5);
