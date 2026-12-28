@@ -99,7 +99,7 @@ float bil(highp sampler2D t,vec2 u){vec2 i=floor(u),f=u-i;ivec2 m=textureSize(t,
 float heightAt(vec2 p){float e=max(abs(p.x),abs(p.y));float a=0.,b=0.,k=smoothstep(37000.,39900.,e);
  if(k<1.)a=bil(tHI,(p/80000.+.5)*2048.-.5);if(k>0.)b=bil(tHO,(p/320000.+.5)*512.-.5);return mix(a,b,k);}
 // yol pencereleri: 0 ve 1 yakın (R: kenara işaretli uzaklık), 2 ve 3 uzak (R: asfalt oranı); G ışık, B sıcaklık, A çizgi
-float rdC(float r,float f){return smoothstep(-f,f,(r-.5)*16.);}
+float rdD(float r){float w=(r-.5)*1.684211;return 1.5*w/max(1.-abs(w),.02);}float rdC(float r,float f){return smoothstep(-f,f,rdD(r));}
 vec4 roads(vec2 p){vec4 r=texture(tRd,vec3(p/80000.+.5,3.));vec2 a=(p-uR2.xy)/uR2.z;r=mix(texture(tRd,vec3(a*.5+.5,2.)),r,smoothstep(.85,.98,max(abs(a.x),abs(a.y))));
  a=(p-uR1.xy)/uR1.z;vec4 q=texture(tRd,vec3(a*.5+.5,1.));q.r=rdC(q.r,.6);r=mix(q,r,smoothstep(.85,.98,max(abs(a.x),abs(a.y))));
  a=(p-uR0.xy)/uR0.z;q=texture(tRd,vec3(a*.5+.5,0.));q.r=rdC(q.r,.1);return mix(q,r,smoothstep(.85,.98,max(abs(a.x),abs(a.y))));}

@@ -81,8 +81,8 @@ const Terrain = {
       float sd;vec2 lq;
       vec4 roadsG(vec2 p,float px){vec2 a=(p-uR2.xy)/uR2.z,b=(p-uR1.xy)/uR1.z,c=(p-uR0.xy)/uR0.z;float ka=smoothstep(.85,.98,max(abs(a.x),abs(a.y))),kb=smoothstep(.85,.98,max(abs(b.x),abs(b.y))),kc=smoothstep(.85,.98,max(abs(c.x),abs(c.y)));sd=-8.;
        vec4 r=vec4(0),q;if(kb>0.){if(ka>0.)r=TL(tRd,p,3.,80000.);if(ka<1.)r=mix(texture(tRd,vec3(a*.5+.5,2.)),r,ka);}
-       if(kb<1.&&kc>0.){q=texture(tRd,vec3(b*.5+.5,1.));sd=mix((q.r-.5)*16.,-8.,kb);q.r=rdC(q.r,max(.35,px));r=mix(q,r,kb);}
-       if(kc<1.){q=texture(tRd,vec3(c*.5+.5,0.));sd=mix((q.r-.5)*16.,sd,kc);q.r=rdC(q.r,max(.05,px*.7));r=mix(q,r,kc);}return r;}
+       if(kb<1.&&kc>0.){q=texture(tRd,vec3(b*.5+.5,1.));sd=mix(rdD(q.r),-8.,kb);q.r=rdC(q.r,max(.35,px));r=mix(q,r,kb);}
+       if(kc<1.){q=texture(tRd,vec3(c*.5+.5,0.));sd=mix(rdD(q.r),sd,kc);q.r=rdC(q.r,max(.05,px*.7));r=mix(q,r,kc);}return r;}
       vec3 nrm(vec4 t){vec2 e=t.xy*2.-1.;e=sign(e)*e*e;return vec3(e.x,sqrt(max(0.,1.-dot(e,e))),e.y);}
       vec3 water(vec3 P,vec3 V,float dist,vec3 deep,float sh){
         vec2 p=P.xz;float t=uTime;vec2 g=vec2(0);float a=1.;
@@ -117,7 +117,7 @@ const Terrain = {
         float line=snowLine();float sn=smoothstep(line-180.,line+420.,vW.y+(d3.r-.5)*900.+(d2.r-.5)*340.-n.z*260.-sl*900.);sn*=1.-tree*(.55+.3*crown)*(1.-smoothstep(.8,.94,uSnow)*(1.-.7*smoothstep(200.,1500.,dist)));
         a=mix(a,vec3(.80,.83,.88)*(.92+.16*d1.r),sn);
         // yer seviyesinde ince doku
-        float rs=rd.r*(1.-sn*.4),nr=1.-smoothstep(60.,240.,dist),urb=smoothstep(.10,.34,m.b),puddle=0.;
+        float rs=rd.r*(1.-sn*.4),nr=1.-smoothstep(60.,240.,dist),urb=smoothstep(.10,.34,m.b),puddle=0.,rk=0.;
         vec4 e1=vec4(.5),e2=vec4(.5);if(nr>0.){e1=TG(tN2,p,2.3);e2=TG(tN2,p,11.);
           vec3 soil=mix(a,mix(vec3(.13,.12,.105),vec3(.20,.185,.16),e2.r),urb*.55);vec3 gr=mix(soil,vec3(.088,.120,.036)*(.6+.9*e1.b),smoothstep(.42,.62,e2.a+.25*(1.-urb)*m.g)*(.75-.35*urb));gr*=.62+.76*e1.r;gr*=.8+.4*TG(tN2,p,.61).r;a=mix(a,mix(gr,a,sn),nr*(1.-sn*.8));n=normalize(n-vec3(TG(tN2,p+vec2(.05,0),2.3).r-e1.r,0.,TG(tN2,p+vec2(0,.05),2.3).r-e1.r)*nr*1.6*(1.-rs));}
         // kaldırım, bordür, banket
@@ -125,9 +125,9 @@ const Terrain = {
           float cb=urb*smoothstep(.36+px,.20,-sd)*(1.-rs);a=mix(a,vec3(.50,.49,.46)*(.8+.3*e1.r),cb*(1.-sn*.8));a*=1.-.45*urb*smoothstep(.10+px,.0,abs(sd+.0))*(1.-smoothstep(.1,.5,px));
           float bk=(1.-urb)*smoothstep(1.7,.2,-sd)*(1.-rs);a=mix(a,vec3(.20,.18,.15)*(.55+.9*e1.b),bk*.8*(1.-sn));}
         // asfalt
-        if(rs>0.){vec3 as=vec3(.078,.077,.080);if(nr>0.){float gn=TG(tN2,p,.37).b;float pt=smoothstep(.60,.63,TG(tN2,p,31.).r)*smoothstep(.4,.7,h21(floor(p/17.)));float ck=smoothstep(.011,.0,abs(TG(tN2,p,7.7).r-.5))*smoothstep(.52,.74,e2.a);
+        if(rs>0.){vec3 as=vec3(.112,.109,.106);if(nr>0.){float gn=TG(tN2,p,.37).b;float pt=smoothstep(.60,.63,TG(tN2,p,31.).r)*smoothstep(.4,.7,h21(floor(p/17.)));float ck=smoothstep(.011,.0,abs(TG(tN2,p,7.7).r-.5))*smoothstep(.52,.74,e2.a);
             as*=mix(1.,(.62+.76*gn)*(.82+.36*e2.r)*(1.-.32*pt)*(1.-.42*ck),nr);as*=1.+.35*smoothstep(1.4,.2,sd)*nr;puddle=smoothstep(.56,.66,e2.a+.12*smoothstep(1.5,.0,sd))*nr;}
-          else as*=.8+.4*d1.b;a=mix(a,mix(as,a,sn*.5),rs*.96);a=mix(a,vec3(.62)*(.72+.42*e1.r),rd.a*rs*(1.-sn*.7));}
+          else as*=.8+.4*d1.b;a=mix(a,mix(as,a,sn*.5),rs*.96);float mk=mix(rd.a,smoothstep(.22,.52,rd.a),1.-smoothstep(40.,90.,dist))*(.62+.5*smoothstep(.25,.5,TG(tN2,p,1.3).b));a=mix(a,vec3(.60)*(.80+.3*e1.r),sat(mk)*rs*(1.-sn*.7));}
         a*=mix(1.,mix(.6,.42,rs),uWet*(1.-sn));
         float nl=max(dot(n,uKeyDir),0.);if(nl>0.&&dist<900.)sh*=nearShadow(vW,vec3(0,1,0));
         // arabanın gölgesi ve altındaki karanlık
@@ -141,9 +141,9 @@ const Terrain = {
           // uzaktaki dış iller
           float of=smoothstep(36000.,40000.,ed)*m.b;if(of>0.)c+=SOD*of*uLamp*(.05+.5*smoothstep(.62,.8,TG(tN2,p,900.).g));}
         // ıslak zeminde parlama
-        if(uWet>.02&&rs>0.){float f=.02+.98*pow(1.-max(-V.y,0.),5.);vec3 rv=normalize(vec3(V.x+(d1.b-.5)*.06*(1.-puddle),abs(V.y)+.02,V.z));c=mix(c,sky(rv),sat(f*uWet*rs*mix(.32,.95,puddle)));if(uLamp>.01){vec3 L=vec3(0);vec2 dd=normalize(rv.xz);for(int i=1;i<5;i++){vec2 q=p+dd*9.*pow(1.9,float(i))*(.8+.4*e1.b);vec4 g=roads(q);L+=mix(LED,SOD,g.b/max(g.g,.02))*g.g*exp(-float(i)*.35);}c+=L*uLamp*uWet*rs*(.035+f)*.20;}}
+        if(uWet>.02&&rs>0.){float f=.02+.98*pow(1.-max(-V.y,0.),5.);vec3 rv=normalize(vec3(V.x+(d1.b-.5)*.06*(1.-puddle),abs(V.y)+.02,V.z));rk=sat(f*uWet*rs*mix(.32,.95,puddle));c=mix(c,sky(rv),rk);if(uLamp>.01){vec3 L=vec3(0);vec2 dd=normalize(rv.xz);for(int i=1;i<5;i++){vec2 q=p+dd*9.*pow(1.9,float(i))*(.8+.4*e1.b);vec4 g=roads(q);L+=mix(LED,SOD,g.b/max(g.g,.02))*g.g*exp(-float(i)*.35);}c+=L*uLamp*uWet*rs*(.035+f)*.20;}}
         if(wm>0.){vec3 deep;vec3 raw=TL(tCl,p,0.,80000.).rgb;raw=raw*raw/2.6;deep=mix(raw*vec3(.55,.85,.95),vec3(.006,.026,.038),ko);c=mix(c,water(vW,V,dist,deep,sh),wm);}
-        o=vec4(max(c,0.),1.);}`, { uniforms: this.u });
+        o=vec4(max(c,0.),1.+rk);}`, { uniforms: this.u });
     const mesh = new T3.Mesh(g, this.mat); mesh.frustumCulled = false; mesh.renderOrder = -3; World.add(mesh);
     this.TS = new T3.WebGLRenderTarget(1024, 1024, { depthBuffer: false }); this.TB = this.TS.clone(); G.tTS.value = this.TS.texture;
     this.pTS = new Pass(`in vec2 vUv;out vec4 o;void main(){vec2 p=(vUv-.5)*80000.;float h=heightAt(p)+4.,t=60.,s=1.;vec3 l=uKeyDir;for(int i=0;i<56;i++){vec2 q=p+l.xz*t;if(max(abs(q.x),abs(q.y))>79000.)break;
