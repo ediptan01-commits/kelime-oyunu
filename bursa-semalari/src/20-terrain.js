@@ -135,7 +135,7 @@ const Terrain = {
         // asfalt
         if(rs>0.){vec3 as=vec3(.112,.109,.106);if(nr>0.){vec4 gn=ph(p/3.4,0.);if(dist<38.){vec2 q=phB(p/3.4,0.,gn.a);n=normalize(n-vec3(q.x,0.,q.y)*1.1*rs*smoothstep(38.,15.,dist)*(1.-uWet*.8)*(1.-sn*.85));}float pt=smoothstep(.60,.63,TG(tN2,p,31.).r)*smoothstep(.4,.7,h21(floor(p/17.)));float ck=smoothstep(.011,.0,abs(TG(tN2,p,7.7).r-.5))*smoothstep(.52,.74,e2.a);
             as*=mix(vec3(1),gn.rgb*(.82+.36*e2.r)*(1.-.32*pt)*(1.-.42*ck),nr);as*=1.+.35*smoothstep(1.4,.2,sd)*nr;puddle=smoothstep(.56,.66,e2.a+.12*smoothstep(1.5,.0,sd))*nr;}
-          else as*=.8+.4*d1.b;a=mix(a,mix(as,a,sn*.5),rs*.96);float mk=mix(rd.a,smoothstep(.22,.52,rd.a),1.-smoothstep(40.,90.,dist))*(.62+.5*smoothstep(.25,.5,TG(tN2,p,1.3).b));a=mix(a,vec3(.60)*(.80+.3*e1.r),sat(mk)*rs*(1.-sn*.7));}
+          else as*=.8+.4*d1.b;a=mix(a,mix(as,a,sn*.5),rs*.96);float me=clamp(px*1.7,.03,.3),mk=mix(rd.a*.75,smoothstep(.5-me,.5+me,rd.a),1.-smoothstep(35.,85.,dist))*(.62+.5*smoothstep(.25,.5,TG(tN2,p,1.3).b));a=mix(a,vec3(.60)*(.80+.3*e1.r),sat(mk)*rs*(1.-sn*.7));}
         a*=mix(1.,mix(.6,.42,rs),uWet*(1.-sn));
         float nl=max(dot(n,uKeyDir),0.);if(nl>0.&&dist<900.)sh*=nearShadow(vW,vec3(0,1,0));
         // arabanın gölgesi ve altındaki karanlık

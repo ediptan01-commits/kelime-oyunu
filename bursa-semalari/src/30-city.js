@@ -62,16 +62,18 @@ const Roads = {
       vertexShader: `in vec4 aS,aC,aJ;uniform vec3 uW;uniform float uPx;out vec2 q;flat out vec4 c,j;flat out float hw,ln;void main(){float H[7]=float[7](${HW.map(v => v.toFixed(1)).join()});hw=H[int(aC.x)];c=aC;j=aJ;vec2 a=aS.xy,b=aS.zw,d=b-a;ln=length(d);d/=ln;vec2 n=vec2(-d.y,d.x);float e=max(hw+22.,uPx*2.5);
         float s=mix(-e,ln+e,position.x);q=vec2(s,position.y*e);vec2 p=a+d*s+n*q.y;gl_Position=vec4((p-uW.xy)/uW.z,0.,1.);}`,
       fragmentShader: `in vec2 q;flat in vec4 c,j;flat in float hw,ln;out vec4 o;uniform float uPx;
-       float bar(float x,float w){return 1.-smoothstep(w,w+uPx,abs(x));}
+       // yakın pencerede çizgiler kenara uzaklık olarak saklanır (0.5 = kenar): eğik çizgi tırtıklanmaz
+       float ed(float d){return uPx<.5?clamp(.5+d/(4.*uPx),0.,1.):step(0.,d);}
+       float bar(float x,float w){return uPx<.5?ed(w+.018-abs(x)):1.-smoothstep(w,w+uPx,abs(x));}
        void main(){float ex=max(max(-q.x,q.x-ln),0.);float r=length(vec2(ex,q.y));float cov;if(uPx<3.){float d=hw-r;cov=clamp(.5+.59375*d/(abs(d)+1.5),0.,1.);}else{float w=max(hw,uPx*.55);cov=clamp((w-r)/uPx+.5,0.,1.)*min(1.,hw/(uPx*.55));if(c.x>5.5)cov*=.6;}
         float S=c.x<3.5?34.:c.x<4.5?36.:c.x<5.5?38.:60.;float t=q.x+c.z;float fl=mod(t,S)-S*.5;float side=(mod(floor(t/S)+floor(.5),2.)<.5?-1.:1.)*hw*.72;
         float I=c.x<2.5?1.:c.x<4.5?.72:.5;float pool=.66/(1.+pow(length(vec2(fl,q.y-side))/8.5,2.5));float av=.34*exp(-r*r/(420.+uPx*uPx*2.));float g=mix(pool*exp(-ex*ex/60.)+av*.35,av,smoothstep(2.,7.,uPx))*I*c.y;
-        float m=0.;if(uPx<2.&&c.x<5.5&&ex<=0.){float y=q.y,ow=j.z,f=step(j.x,t)*step(t,j.y),lw=.06;
+        float m=0.;if(uPx<2.&&c.x<5.5&&ex<=0.){float y=q.y,ow=j.z,f=ed(min(t-j.x,j.y-t)),lw=.06;
           if(c.x<4.5){float nl=ow>.5?max(1.,floor(2.*hw/3.5+.5)):2.,L=2.*hw/nl,k=floor((y+hw)/L+.5);if(k>.5&&k<nl-.5){float yy=y+hw-k*L;float ds=smoothstep(.0,.1,fract(t/9.))*smoothstep(.45,.35,fract(t/9.));if(ow>.5)m=bar(yy,lw)*ds;else if(c.x<2.5)m=max(bar(yy-.16,lw),bar(yy+.16,lw));else m=bar(yy,lw)*(c.x<3.5?1.:ds);}
-            if(c.x<3.5)m=max(m,bar(abs(y)-hw+.35,lw*1.1));m*=f;}
+            if(c.x<3.5)m=max(m,bar(abs(y)-hw+.35,lw*1.1));m=min(m,f);}
           // yaya geçidi ve dur çizgisi
-          if(j.w>.5&&uPx<.5){float a0=t-j.x,b0=j.y-t;float za=step(-3.4,a0)*step(a0,-.4),zb=step(-3.4,b0)*step(b0,-.4);float st=smoothstep(.5,.5-uPx/1.1,abs(fract(y/1.1)-.5)*2.)*step(abs(y),hw-.3);float odd=mod(j.w,2.);if(odd>.5)m=max(m,za*st);if(j.w>1.5)m=max(m,zb*st);
-            float sa=step(.5,a0)*step(a0,.9)*(ow>.5?0.:step(y,0.)),sb=step(.5,b0)*step(b0,.9)*(ow>.5?1.:step(0.,y));float iy=step(abs(y),hw-.3);if(odd>.5)m=max(m,sa*iy);if(j.w>1.5)m=max(m,sb*iy);}
+          if(j.w>.5&&uPx<.5){float a0=t-j.x,b0=j.y-t;float za=ed(min(a0+3.4,-.4-a0)),zb=ed(min(b0+3.4,-.4-b0));float st=min(ed(.275-abs(fract(y/1.1)-.5)*1.1),ed(hw-.3-abs(y)));float odd=mod(j.w,2.);if(odd>.5)m=max(m,min(za,st));if(j.w>1.5)m=max(m,min(zb,st));
+            float sa=ed(min(a0-.5,.9-a0))*(ow>.5?0.:step(y,0.)),sb=ed(min(b0-.5,.9-b0))*(ow>.5?1.:step(0.,y));float iy=ed(hw-.3-abs(y));if(odd>.5)m=max(m,min(sa,iy));if(j.w>1.5)m=max(m,min(sb,iy));}
           m*=min(1.,.45/uPx+.15);}
         o=vec4(cov,g,g*c.w,m);}`
     });

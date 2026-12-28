@@ -25,7 +25,7 @@ const Main = {
   resize() { const W = innerWidth, H = innerHeight, d = Math.min(devicePixelRatio || 1, [1, 1.25, 1.5, 2][this.q]); R.setPixelRatio(1); const w = Math.max(16, W * d | 0), h = Math.max(16, H * d | 0); R.setSize(w, h, false); const B = [.5, .9, 1.6, 3.7][this.q] * 1e6, k = this.scale * Math.min([.8, .95, 1, 1][this.q], Math.sqrt(B / (w * h))); Post.size(Math.max(16, w * k | 0), Math.max(16, h * k | 0), w, h, this.q); Cam.c.aspect = W / H; },
   // kare süresine göre çözünürlük ayarı (yalnız Otomatik)
   smooth(dt) { // kare süresi titremesini hareketten ayıkla, toplam zamanı koru
-    if (dt > .12) { this.sd = Math.min(dt, .1); this.drift = 0; return dt; } this.sd += (dt - this.sd) * .15; const o = Math.max(0, this.sd + this.drift * .1); this.drift += dt - o; return o; },
+    if (dt > .12) { this.drift = 0; return dt; } this.sd += (dt - this.sd) * .15; const o = Math.max(dt * .3, this.sd + this.drift * .1); this.drift += dt - o; return o; },
   adapt(dt) { // ortanca kareye bakar: tek takılma kaliteyi oynatmaz; hedefi tek adımda bulur, sonra rahat bırakır
     if (document.hidden) { this.buf.length = 0; return; } const b = this.buf; b.push(dt * 1000); this.acc += dt; if (this.acc < .7 || b.length < 5) return; const ms = this.ms = [...b].sort((x, y) => x - y)[b.length >> 1]; b.length = 0; this.acc = 0;
     if (Game.paused && Game.on) $('#fps').textContent = Math.round(1000 / ms) + ' kare/sn'; if (this.qset >= 0 || this.lock) return; if (this.skip > 0) { this.skip--; return; }

@@ -4824,7 +4824,7 @@ const Terrain = {
         // asfalt
         if(rs>0.){vec3 as=vec3(.112,.109,.106);if(nr>0.){vec4 gn=ph(p/3.4,0.);if(dist<38.){vec2 q=phB(p/3.4,0.,gn.a);n=normalize(n-vec3(q.x,0.,q.y)*1.1*rs*smoothstep(38.,15.,dist)*(1.-uWet*.8)*(1.-sn*.85));}float pt=smoothstep(.60,.63,TG(tN2,p,31.).r)*smoothstep(.4,.7,h21(floor(p/17.)));float ck=smoothstep(.011,.0,abs(TG(tN2,p,7.7).r-.5))*smoothstep(.52,.74,e2.a);
             as*=mix(vec3(1),gn.rgb*(.82+.36*e2.r)*(1.-.32*pt)*(1.-.42*ck),nr);as*=1.+.35*smoothstep(1.4,.2,sd)*nr;puddle=smoothstep(.56,.66,e2.a+.12*smoothstep(1.5,.0,sd))*nr;}
-          else as*=.8+.4*d1.b;a=mix(a,mix(as,a,sn*.5),rs*.96);float mk=mix(rd.a,smoothstep(.22,.52,rd.a),1.-smoothstep(40.,90.,dist))*(.62+.5*smoothstep(.25,.5,TG(tN2,p,1.3).b));a=mix(a,vec3(.60)*(.80+.3*e1.r),sat(mk)*rs*(1.-sn*.7));}
+          else as*=.8+.4*d1.b;a=mix(a,mix(as,a,sn*.5),rs*.96);float me=clamp(px*1.7,.03,.3),mk=mix(rd.a*.75,smoothstep(.5-me,.5+me,rd.a),1.-smoothstep(35.,85.,dist))*(.62+.5*smoothstep(.25,.5,TG(tN2,p,1.3).b));a=mix(a,vec3(.60)*(.80+.3*e1.r),sat(mk)*rs*(1.-sn*.7));}
         a*=mix(1.,mix(.6,.42,rs),uWet*(1.-sn));
         float nl=max(dot(n,uKeyDir),0.);if(nl>0.&&dist<900.)sh*=nearShadow(vW,vec3(0,1,0));
         // arabanın gölgesi ve altındaki karanlık
@@ -4920,16 +4920,18 @@ const Roads = {
       vertexShader: `in vec4 aS,aC,aJ;uniform vec3 uW;uniform float uPx;out vec2 q;flat out vec4 c,j;flat out float hw,ln;void main(){float H[7]=float[7](${HW.map(v => v.toFixed(1)).join()});hw=H[int(aC.x)];c=aC;j=aJ;vec2 a=aS.xy,b=aS.zw,d=b-a;ln=length(d);d/=ln;vec2 n=vec2(-d.y,d.x);float e=max(hw+22.,uPx*2.5);
         float s=mix(-e,ln+e,position.x);q=vec2(s,position.y*e);vec2 p=a+d*s+n*q.y;gl_Position=vec4((p-uW.xy)/uW.z,0.,1.);}`,
       fragmentShader: `in vec2 q;flat in vec4 c,j;flat in float hw,ln;out vec4 o;uniform float uPx;
-       float bar(float x,float w){return 1.-smoothstep(w,w+uPx,abs(x));}
+       // yakın pencerede çizgiler kenara uzaklık olarak saklanır (0.5 = kenar): eğik çizgi tırtıklanmaz
+       float ed(float d){return uPx<.5?clamp(.5+d/(4.*uPx),0.,1.):step(0.,d);}
+       float bar(float x,float w){return uPx<.5?ed(w+.018-abs(x)):1.-smoothstep(w,w+uPx,abs(x));}
        void main(){float ex=max(max(-q.x,q.x-ln),0.);float r=length(vec2(ex,q.y));float cov;if(uPx<3.){float d=hw-r;cov=clamp(.5+.59375*d/(abs(d)+1.5),0.,1.);}else{float w=max(hw,uPx*.55);cov=clamp((w-r)/uPx+.5,0.,1.)*min(1.,hw/(uPx*.55));if(c.x>5.5)cov*=.6;}
         float S=c.x<3.5?34.:c.x<4.5?36.:c.x<5.5?38.:60.;float t=q.x+c.z;float fl=mod(t,S)-S*.5;float side=(mod(floor(t/S)+floor(.5),2.)<.5?-1.:1.)*hw*.72;
         float I=c.x<2.5?1.:c.x<4.5?.72:.5;float pool=.66/(1.+pow(length(vec2(fl,q.y-side))/8.5,2.5));float av=.34*exp(-r*r/(420.+uPx*uPx*2.));float g=mix(pool*exp(-ex*ex/60.)+av*.35,av,smoothstep(2.,7.,uPx))*I*c.y;
-        float m=0.;if(uPx<2.&&c.x<5.5&&ex<=0.){float y=q.y,ow=j.z,f=step(j.x,t)*step(t,j.y),lw=.06;
+        float m=0.;if(uPx<2.&&c.x<5.5&&ex<=0.){float y=q.y,ow=j.z,f=ed(min(t-j.x,j.y-t)),lw=.06;
           if(c.x<4.5){float nl=ow>.5?max(1.,floor(2.*hw/3.5+.5)):2.,L=2.*hw/nl,k=floor((y+hw)/L+.5);if(k>.5&&k<nl-.5){float yy=y+hw-k*L;float ds=smoothstep(.0,.1,fract(t/9.))*smoothstep(.45,.35,fract(t/9.));if(ow>.5)m=bar(yy,lw)*ds;else if(c.x<2.5)m=max(bar(yy-.16,lw),bar(yy+.16,lw));else m=bar(yy,lw)*(c.x<3.5?1.:ds);}
-            if(c.x<3.5)m=max(m,bar(abs(y)-hw+.35,lw*1.1));m*=f;}
+            if(c.x<3.5)m=max(m,bar(abs(y)-hw+.35,lw*1.1));m=min(m,f);}
           // yaya geçidi ve dur çizgisi
-          if(j.w>.5&&uPx<.5){float a0=t-j.x,b0=j.y-t;float za=step(-3.4,a0)*step(a0,-.4),zb=step(-3.4,b0)*step(b0,-.4);float st=smoothstep(.5,.5-uPx/1.1,abs(fract(y/1.1)-.5)*2.)*step(abs(y),hw-.3);float odd=mod(j.w,2.);if(odd>.5)m=max(m,za*st);if(j.w>1.5)m=max(m,zb*st);
-            float sa=step(.5,a0)*step(a0,.9)*(ow>.5?0.:step(y,0.)),sb=step(.5,b0)*step(b0,.9)*(ow>.5?1.:step(0.,y));float iy=step(abs(y),hw-.3);if(odd>.5)m=max(m,sa*iy);if(j.w>1.5)m=max(m,sb*iy);}
+          if(j.w>.5&&uPx<.5){float a0=t-j.x,b0=j.y-t;float za=ed(min(a0+3.4,-.4-a0)),zb=ed(min(b0+3.4,-.4-b0));float st=min(ed(.275-abs(fract(y/1.1)-.5)*1.1),ed(hw-.3-abs(y)));float odd=mod(j.w,2.);if(odd>.5)m=max(m,min(za,st));if(j.w>1.5)m=max(m,min(zb,st));
+            float sa=ed(min(a0-.5,.9-a0))*(ow>.5?0.:step(y,0.)),sb=ed(min(b0-.5,.9-b0))*(ow>.5?1.:step(0.,y));float iy=ed(hw-.3-abs(y));if(odd>.5)m=max(m,min(sa,iy));if(j.w>1.5)m=max(m,min(sb,iy));}
           m*=min(1.,.45/uPx+.15);}
         o=vec4(cov,g,g*c.w,m);}`
     });
@@ -5806,7 +5808,7 @@ const LB = 2.5; // dingil açıklığı
 const Drive = {
   p: new V3(), hdg: 0, vx: 0, vz: 0, vf: 0, vl: 0, yr: 0, steer: 0, thr: 0, brake: 0, hb: false, boost: 0, nit: 1, gear: 0, rpm: 850, kmh: 0, pitch: 0, roll: 0, bob: 0, bp: 0, br: 0, _b: [0, 0, 0], wh: [0, 0, 0, 0], ax: 0, ay: 0, vy: 0, air: false, airT: 0, slip: 0, lights: true, sig: 0, haz: false, pass: false, road: null, vdot: 0, hitT: 0, bump: 0, q: new T3.Quaternion(), f: new V3(0, 0, -1), r: new V3(1, 0, 0), shade: 1, stuck: 0,
   get x() { return this.p.x; }, get z() { return this.p.z; },
-  set(x, z, h) { this.p.set(x, Terrain.g(x, z), z); this.hdg = h; this.vx = this.vz = this.vf = this.vl = this.yr = this.steer = this.vy = this.boost = this.slip = 0; this.air = false; this.gear = 0; this.stuck = 0; this._b = [0, 0, 0]; this.fit(0); Clouds.reset = 1; Cam.snap = true; Street.scan = -9; Street.skl = [null, null]; },
+  set(x, z, h) { this.p.set(x, Terrain.g(x, z), z); this.hdg = h; this.vx = this.vz = this.vf = this.vl = this.yr = this.steer = this.vy = this.boost = this.slip = this.ax = this.ay = this.bv = this.bob = this.bp = this.br = 0; this.air = false; this.gear = 0; this.stuck = 0; this._b = [0, 0, 0]; this.fit(0); Clouds.reset = 1; Cam.snap = true; Street.scan = -9; Street.skl = [null, null]; },
   // yolun sağ şeridine, yol yönünde
   onRoad(n, h) { const s = Math.cos(h) * -n.dz + Math.sin(h) * n.dx >= 0 || Roads.lf[n.l] & 1 ? 1 : -1, dx = n.dx * s, dz = n.dz * s, o = Roads.lf[n.l] & 1 ? 0 : HW[n.k] * .5; this.set(n.x - dz * o, n.z + dx * o, Math.atan2(dx, -dz)); },
   rescue() { const n = Roads.nearest(this.x, this.z, 3000); if (n) { this.onRoad(n, this.hdg); Game.flash(); } },
@@ -5823,6 +5825,7 @@ const Drive = {
   },
   smax(v) { return Math.min(.58, Math.atan(9.8 * LB / Math.max(v * v, 1)) * 1.08); },
   step(dt, I) {
+    if (!(dt > 1e-5)) return; // süresi sıfır karede bölme yapma
     const v = Math.abs(this.vf), rn = this.road, gr = (rn ? 10.2 : 6.2) * (1 - Env.cur.rain * .22) * (1 - G.uSnow.value * 0) * (this.air ? 0 : 1); let thr = I.t, brk = I.b; if (this.vf < .6 && brk > 0 && !I.hb) { thr = -brk; brk = 0; } else if (this.vf < -.6 && thr > 0) { brk = thr; thr = 0; }
     this.thr = lerp(this.thr, Math.abs(thr), 1 - Math.exp(-dt * 9)); this.brake = Math.max(brk, I.hb && v > 1 ? .4 : 0); this.hb = !!I.hb;
     const bo = I.n && this.nit > .02 && thr > 0 && !this.air; this.boost = lerp(this.boost, bo ? 1 : 0, 1 - Math.exp(-dt * (bo ? 5 : 3))); this.nit = clamp(this.nit + (bo ? -dt / 6 : dt / 14), 0, 1); if (I.n && this.nit < .02) this.nlock = true;
@@ -5850,7 +5853,7 @@ const Drive = {
     const car = (a, stat) => { const dx = this.p.x - a.x, dz = this.p.z - a.z; if (dx * dx + dz * dz > (a.l / 2 + 3.2) ** 2 || Math.abs((a.y ?? this.p.y) - this.p.y) > 3) return; const cs = Math.cos(a.h), sn = Math.sin(a.h); for (const off of [1.32, 0, -1.32]) { const x = this.p.x + s * off - a.x, z = this.p.z - c * off - a.z, u = x * cs + z * sn, w = x * sn - z * cs, W = a.w / 2, L = a.l / 2, qu = clamp(u, -W, W), qw = clamp(w, -L, L); let nu = u - qu, nw = w - qw, d = Math.hypot(nu, nw), p; if (d > .84) continue; if (d > 1e-4) { nu /= d; nw /= d; p = .84 - d; } else if (W - Math.abs(u) < L - Math.abs(w)) { nu = Math.sign(u) || 1; nw = 0; p = W - Math.abs(u) + .84; } else { nu = 0; nw = Math.sign(w) || 1; p = L - Math.abs(w) + .84; } const nx = nu * cs + nw * sn, nz = nu * sn - nw * cs, av = stat ? [a.vx, a.vz] : [Math.sin(a.h) * a.v + a.vx, -Math.cos(a.h) * a.v + a.vz], vn = (this.vx - av[0]) * nx + (this.vz - av[1]) * nz, M = a.T === 4 ? 5 : a.T === 3 ? 2 : 1.1, k = M / (1 + M); this.p.x += nx * p * .8; this.p.z += nz * p * .8; if (vn < 0) { const j = -vn; a.vx -= nx * j * (1 - k) * 1.1; a.vz -= nz * j * (1 - k) * 1.1; a.vh = (a.vh || 0) + clamp((x * nz - z * nx) * j * .06 / M, -1.5, 1.5); if (!stat) { a.hit = 3 + Math.random() * 2; a.v *= .4; if (j > 2) Snd.horn(4, .8 + a.r * .4, .5); } this.impact(nx, nz, vn * k, off, .15); } } }; for (const a of Street.act.values()) car(a, false); for (const a of Street.pk) car(a, true);
     // direkler ve gövdeler
     const post = (x, z, rr, hard, i) => { const dx = this.p.x - x, dz = this.p.z - z; if (dx * dx + dz * dz > 9) return; const u = dx * c + dz * s, w = dx * s - dz * c, W = .85 + rr, L = 2.15 + rr; if (Math.abs(u) > W || Math.abs(w) > L) return; const v = Math.hypot(this.vx, this.vz); if (!hard && v > 6.5) { const f = Math.max(v, 1); Street.fall.set(i, { a: .03, w: Math.min(v * .12, 3), x: this.vx / f, z: this.vz / f }); Street.dirty = true; this.vx *= .84; this.vz *= .84; this.vf *= .84; this.vl *= .84; Snd.thud(.6); Cam.shake = 1.6; this.bump += 4; Street.spark(new V3(x, this.p.y + .6, z), 14); return; } let nx, nz, p, o; if (W - Math.abs(u) < L - Math.abs(w)) { const q = Math.sign(u) || 1; nx = c * q; nz = s * q; p = W - Math.abs(u); o = clamp(-w, -2, 2); } else { const q = Math.sign(w) || 1; nx = s * q; nz = -c * q; p = L - Math.abs(w); o = -q * 1.3; } this.p.x += nx * p; this.p.z += nz * p; const vn = this.vx * nx + this.vz * nz; if (vn < 0) this.impact(nx, nz, vn, o, .1); };
-    for (const [, i, x, z] of Street.poL) if (!Street.fall.has(i)) post(x, z, .1, false, i); const T = Street.trB?.array, n = Street.trM?.geometry.instanceCount || 0; for (let i = 0; i < n; i++) if (T[i * 8 + 3] > 2.5) post(T[i * 8], T[i * 8 + 2], .16, true);
+    for (const [, i, x, z] of Street.poL) if (!Street.fall.has(i)) post(x, z, .1, false, i); for (const e of Street.trS) { const T = e.ib.array; for (let i = 0; i < e.n; i++) if (T[i * 8 + 3] > 2.5) post(T[i * 8], T[i * 8 + 2], .16, true); }
   },
   after(dt, t) { // kare başına bir kez: zemin türü, iz, duman, sinyal
     const n = Roads.nearest(this.x, this.z, 40, 6); this.nr = n && n.d < 24 ? n : null; const rw = Props.rwy; this.road = n && n.d < HW[n.k] + 2.8 || rw && this.x > rw.x0 && this.x < rw.x1 && Math.abs(this.z - rw.z) < 24 ? 1 : 0; const v = Math.abs(this.vf), s = Math.sin(this.hdg), c = Math.cos(this.hdg);
@@ -6083,7 +6086,7 @@ const Main = {
   resize() { const W = innerWidth, H = innerHeight, d = Math.min(devicePixelRatio || 1, [1, 1.25, 1.5, 2][this.q]); R.setPixelRatio(1); const w = Math.max(16, W * d | 0), h = Math.max(16, H * d | 0); R.setSize(w, h, false); const B = [.5, .9, 1.6, 3.7][this.q] * 1e6, k = this.scale * Math.min([.8, .95, 1, 1][this.q], Math.sqrt(B / (w * h))); Post.size(Math.max(16, w * k | 0), Math.max(16, h * k | 0), w, h, this.q); Cam.c.aspect = W / H; },
   // kare süresine göre çözünürlük ayarı (yalnız Otomatik)
   smooth(dt) { // kare süresi titremesini hareketten ayıkla, toplam zamanı koru
-    if (dt > .12) { this.sd = Math.min(dt, .1); this.drift = 0; return dt; } this.sd += (dt - this.sd) * .15; const o = Math.max(0, this.sd + this.drift * .1); this.drift += dt - o; return o; },
+    if (dt > .12) { this.drift = 0; return dt; } this.sd += (dt - this.sd) * .15; const o = Math.max(dt * .3, this.sd + this.drift * .1); this.drift += dt - o; return o; },
   adapt(dt) { // ortanca kareye bakar: tek takılma kaliteyi oynatmaz; hedefi tek adımda bulur, sonra rahat bırakır
     if (document.hidden) { this.buf.length = 0; return; } const b = this.buf; b.push(dt * 1000); this.acc += dt; if (this.acc < .7 || b.length < 5) return; const ms = this.ms = [...b].sort((x, y) => x - y)[b.length >> 1]; b.length = 0; this.acc = 0;
     if (Game.paused && Game.on) $('#fps').textContent = Math.round(1000 / ms) + ' kare/sn'; if (this.qset >= 0 || this.lock) return; if (this.skip > 0) { this.skip--; return; }
