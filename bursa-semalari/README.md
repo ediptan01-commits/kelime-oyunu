@@ -2,13 +2,13 @@
 
 Tarayıcıda çalışan, tek dosyalık bir Bursa araba oyunu. `bursa-semalari.html` dosyasını açmak yeterli; internet gerekmez. (Klasör ve dosya adı, oyunun uçakla başlayan ilk sürümünden kaldı.)
 
-Üç kip var: şehirde gezi (16 yer), taksi vardiyası ve Uludağ tırmanışı.
+Üç kip var: şehirde gezi (17 yer), taksi vardiyası ve Uludağ tırmanışı.
 
 - `bursa-semalari.html`: oyunun kendisi (three.js, arazi, yol, bina ve yazı tipi içinde gömülü)
 - `src/`: kaynak kod. Araba `50-car.js`, trafik ve yol tarifi `55-street.js`, yayalar `56-people.js`, ağaç ve çimen `47-flora.js`, sürüş ve kipler `70-game.js`
 - `data/`: gömülen veri
 - `build.mjs`: `node build.mjs` ile tek dosyayı yeniden üretir
-- `tools/`: ham haritalardan `data/` üreten Python betikleri. Hazırlandıkları klasöre göre yazıldılar, tekrar çalıştırmak için yolları düzenlemek gerekir. Yolları `roads.py`, yollarla çakışan binaları `bld_clear.py` ve `bld_pack.py`, fotoğraf dokularını `doku.py` hazırlar.
+- `tools/`: ham haritalardan `data/` üreten Python betikleri. Hazırlandıkları klasöre göre yazıldılar, tekrar çalıştırmak için yolları düzenlemek gerekir. Yolları `roads.py`, bina hatlarını, tabelaları ve apartman adlarını `bina1.py`, `bina2.py`, `bina3.py`, park, ağaç ve mahalle katmanlarını `arazi.py`, fotoğraf dokularını `doku.py` hazırlar.
 
 ## Kontroller
 
@@ -32,7 +32,7 @@ Telefonda dokunmatik kumanda çıkar, oyun kolu da çalışır.
 
 ## Veri kaynakları
 
-Arazi: Copernicus / AWS Terrain Tiles. Görüntü: Sentinel-2 ve ESA WorldCover 2021. Yol ve binalar: Overture Maps, © OpenStreetMap katkıcıları (ODbL). Yüzey dokuları: Poly Haven (CC0). Yazı tipi: Archivo (OFL). 3B: three.js (MIT).
+Arazi: Copernicus / AWS Terrain Tiles. Görüntü: Sentinel-2 ve ESA WorldCover 2021. Yol, bina ve işletme adları: Overture Maps, © OpenStreetMap katkıcıları (ODbL). Yüzey dokuları: Poly Haven (CC0). Yazı tipi: Archivo (OFL). 3B: three.js (MIT).
 
 ## Performans notları
 
