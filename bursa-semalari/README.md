@@ -12,7 +12,7 @@ Tarayıcıda çalışan, tek dosyalık bir Bursa uçuş oyunu. `bursa-semalari.h
 
 | Tuş | İş |
 | --- | --- |
-| W S / ↑ ↓ | burun aşağı, yukarı |
+| W S / ↑ ↓ | alçal, yüksel (pistte W gaz) |
 | A D / ← → | yatış |
 | Q E | dümen |
 | Shift, Z | gaz artır, azalt |
@@ -22,6 +22,7 @@ Tarayıcıda çalışan, tek dosyalık bir Bursa uçuş oyunu. `bursa-semalari.h
 | T, B | saat, hava |
 | M | harita |
 | K, P | sinema, fotoğraf |
+| N | fareyle uçuş |
 
 Telefonda dokunmatik kumanda çıkar, oyun kolu da çalışır.
 

@@ -49,6 +49,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .fly #top,.fly #tl{opacity:1;visibility:visible}.nohud #top,.nohud #tl,.cine #tl,.cine #top,.photo #tl,.photo #top,.map #top,.paused #top{opacity:0;visibility:hidden}
 #top button{width:46px;height:46px;border-radius:8px;display:grid;place-items:center;filter:drop-shadow(0 1px 5px #061024)}#top button:hover{background:var(--glass)}
 svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#gl{outline:0}#coach{position:fixed;z-index:3;left:50%;bottom:max(26px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:6px;width:max-content;max-width:calc(100vw - 340px);background:var(--deep);padding:8px 10px 8px 18px;border-radius:8px;font-size:17px;font-weight:600;opacity:0;visibility:hidden;transition:.3s}#coach.on{opacity:1;visibility:visible}#coach button{min-height:40px;padding:0 12px;color:var(--sea);font-weight:700;white-space:nowrap}.touch #coach button{display:none}.touch #coach{bottom:auto;top:132px;padding:10px 16px;max-width:calc(100vw - 32px);text-align:center}@media(max-width:760px){#coach{max-width:calc(100vw - 32px);bottom:112px}}
 #toast{position:fixed;z-index:4;left:50%;bottom:21%;transform:translate(-50%,10px);opacity:0;transition:.4s;font-size:clamp(17px,2vw,21px);font-weight:600;text-align:center;text-shadow:0 1px 14px #061024,0 0 3px #061024;pointer-events:none;width:min(90vw,640px)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 #card{position:fixed;z-index:4;left:max(34px,env(safe-area-inset-left));top:18%;width:min(330px,calc(100vw - 40px));opacity:0;transform:translateX(-24px);transition:.6s;pointer-events:none;background:var(--deep);padding:20px 22px 22px;border-radius:4px 26px 4px 26px}
@@ -72,8 +73,9 @@ select{min-height:44px;padding:0 10px;font-size:16px;background:var(--deep);bord
 </style>
 </head>
 <body>
-<canvas id="gl"></canvas><canvas id="hud"></canvas>
+<canvas id="gl" tabindex="-1"></canvas><canvas id="hud"></canvas>
 <div id="load"><b>Bursa Semaları</b><div><i></i></div><span>Kabin hazırlanıyor</span></div>
+<div id="coach" role="status"><span></span><button type="button">Fareyle uç</button></div>
 <div id="warn" role="alert" hidden><span></span><button type="button">Kapat</button></div>
 <main id="title" class="panel">
   <div><h1>Bursa<br>Semaları</h1><p>Gerçek Uludağ, gerçek sokaklar, 256 bin gerçek bina. Işıklar yansın istersen saati geceye çek.</p></div>
@@ -86,7 +88,7 @@ select{min-height:44px;padding:0 10px;font-size:16px;background:var(--deep);bord
     <div class="sky"><div class="row"><label for="hour">Saati seç</label><span class="clk">18:24</span></div><input id="hour" type="range" min="0" max="24" step="0.05" value="18.4"><div class="wx" role="group" aria-label="Hava"></div></div>
     <p id="src">Arazi: Copernicus/AWS Terrain. Görüntü: Sentinel-2, ESA WorldCover 2021. Yol ve binalar: Overture Maps, © OpenStreetMap katkıcıları.</p>
   </div>
-  <div id="keys"><b>W S / ↑ ↓</b><span>burun aşağı, yukarı</span><b>A D / ← →</b><span>yatış</span><b>Q E</b><span>dümen</span><b>Shift, Z</b><span>gaz artır, azalt</span><b>Boşluk</b><span>turbo</span><b>C</b><span>kamera</span><b>G, F</b><span>takım, flap</span><b>T, B</b><span>saat, hava</span><b>M</b><span>harita</span><b>K, P</b><span>sinema, fotoğraf</span></div>
+  <div id="keys"><b>W S / ↑ ↓</b><span>alçal, yüksel (pistte W gaz)</span><b>A D / ← →</b><span>yatış</span><b>Q E</b><span>dümen</span><b>Shift, Z</b><span>gaz artır, azalt</span><b>Boşluk</b><span>turbo</span><b>C</b><span>kamera</span><b>G, F</b><span>takım, flap</span><b>T, B</b><span>saat, hava</span><b>M</b><span>harita</span><b>K, P</b><span>sinema, fotoğraf</span></div>
 </main>
 <div id="tl" class="panel"><span class="clk">18:24</span></div>
 <nav id="top" class="panel" aria-label="Uçuş">
@@ -104,7 +106,7 @@ select{min-height:44px;padding:0 10px;font-size:16px;background:var(--deep);bord
   <div class="tg" role="group" aria-label="Saat"><button type="button" data-hr="6.4">Gün doğumu</button><button type="button" data-hr="13">Öğle</button><button type="button" data-hr="17.75">Altın saat</button><button type="button" data-hr="18.75">Mavi saat</button><button type="button" data-hr="21.5">Gece</button></div>
   <div class="wx" role="group" aria-label="Hava"></div>
   <dl><dt>Seyir defteri</dt><dd id="found"></dd><dt>Zirve rotası, en iyi</dt><dd id="best"></dd><dt>En iyi iniş puanı</dt><dd id="land"></dd></dl>
-  <div id="pkeys"><b>W S / ↑ ↓</b><span>burun aşağı, yukarı</span><b>A D / ← →</b><span>yatış</span><b>Q E</b><span>dümen</span><b>Shift, Z</b><span>gaz artır, azalt</span><b>Boşluk</b><span>turbo</span><b>C</b><span>kamera</span><b>G, F</b><span>takım, flap</span><b>T, B</b><span>saat, hava</span><b>M</b><span>harita</span><b>K, P</b><span>sinema, fotoğraf</span></div>
+  <div id="pkeys"><b>W S / ↑ ↓</b><span>alçal, yüksel (pistte W gaz)</span><b>A D / ← →</b><span>yatış</span><b>Q E</b><span>dümen</span><b>Shift, Z</b><span>gaz artır, azalt</span><b>Boşluk</b><span>turbo</span><b>C</b><span>kamera</span><b>G, F</b><span>takım, flap</span><b>T, B</b><span>saat, hava</span><b>M</b><span>harita</span><b>K, P</b><span>sinema, fotoğraf</span></div>
   <div class="tg"><button type="button" id="bsnd">Ses</button><button type="button" id="bmus">Müzik</button><button type="button" id="binv">Ters dikey eksen</button><button type="button" id="bmf">Fareyle uçuş</button><button type="button" id="full">Tam ekran</button></div>
   <div class="tg" style="margin:8px 0 0"><label for="quality">Grafik</label><select id="quality"><option value="-1">Otomatik</option><option value="0">Düşük</option><option value="1">Orta</option><option value="2">Yüksek</option><option value="3">Ultra</option></select></div>
 </section></div>
