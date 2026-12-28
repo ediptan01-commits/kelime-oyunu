@@ -30,7 +30,7 @@ const G = {
   uSunDir: { value: new V3(0, 1, 0) }, uMoonDir: { value: new V3(0, 1, 0) }, uSunE: { value: new V3(10, 10, 10) }, uMoonE: { value: new V3() },
   uKeyDir: { value: new V3(0, 1, 0) }, uKeyE: { value: new V3() }, uKeySun: { value: 1 }, uHaze: { value: 1.6 }, uNightSky: { value: new V3() },
   tT: { value: null }, tMS: { value: null }, tSky: { value: null }, tAmb: { value: null }, tAP: { value: null },
-  tHI: { value: null }, tHO: { value: null }, tNr: { value: null }, tMk: { value: null }, tN2: { value: null },
+  tHI: { value: null }, tHO: { value: null }, tNr: { value: null }, tMk: { value: null }, tPh: { value: null }, tN2: { value: null },
   tTS: { value: null }, tSh: { value: null }, uShM: { value: new T3.Matrix4() }, uShOn: { value: 0 },
   tRd: { value: null }, uR0: { value: new V3() }, uR1: { value: new V3() }, uR2: { value: new V3() }, uHead: { value: new V4() }, uHeadD: { value: new V3(0, 0, -1) }, uCarS: { value: new V4() },
   uLamp: { value: 0 }, uLit: { value: 0 }, uSnow: { value: 0.55 }, uWet: { value: 0 }, uFlash: { value: new V4(0, 2000, 0, 0) }, uOver: { value: 0 },
@@ -49,7 +49,7 @@ const COMMON = /* glsl */`
 uniform float uTime,uOver,uHaze,uKeySun,uShOn,uLamp,uLit,uSnow,uWet,uCType,uMist,uFrame;
 uniform vec3 uCam,uF,uR,uU,uSunDir,uMoonDir,uSunE,uMoonE,uKeyDir,uKeyE,uNightSky,uR0,uR1,uR2,uHeadD;
 uniform vec2 uRes,uNF,uWind; uniform vec4 uCloud,uFlash,uPlane,uHead,uCarS; uniform mat4 uShM;
-uniform sampler2D tT,tMS,tSky,tAmb,tAP,tN2,tTS,tSh,tWea; uniform highp sampler2DArray tMk,tNr,tRd;
+uniform sampler2D tT,tMS,tSky,tAmb,tAP,tN2,tTS,tSh,tWea; uniform highp sampler2DArray tMk,tNr,tRd; uniform mediump sampler2DArray tPh;
 uniform highp sampler2D tHI,tHO; uniform highp sampler3D tN3,tD3;
 const float Rg=6360.,Rt=6460.;
 float remap(float x,float a,float b,float c,float d){return c+(x-a)/(b-a)*(d-c);}
@@ -99,6 +99,9 @@ float bil(highp sampler2D t,vec2 u){vec2 i=floor(u),f=u-i;ivec2 m=textureSize(t,
 float heightAt(vec2 p){float e=max(abs(p.x),abs(p.y));float a=0.,b=0.,k=smoothstep(37000.,39900.,e);
  if(k<1.)a=bil(tHI,(p/80000.+.5)*2048.-.5);if(k>0.)b=bil(tHO,(p/320000.+.5)*512.-.5);return mix(a,b,k);}
 // yol pencereleri: 0 ve 1 yakın (R: kenara işaretli uzaklık), 2 ve 3 uzak (R: asfalt oranı); G ışık, B sıcaklık, A çizgi
+// fotoğraf dokuları (Poly Haven, CC0): RGB ortalamaya oran, A yükseklik. 0 asfalt 1 kilit taşı 2 çim 3 toprak 4 yaprak 5 sıva 6 kiremit 7 kabuk 8 kaya
+vec4 ph(vec2 q,float l){vec4 t=texture(tPh,vec3(q,l));t.rgb*=t.rgb*4.;return t;}
+vec2 phB(vec2 q,float l,float h){return vec2(texture(tPh,vec3(q+vec2(.003,0),l)).a,texture(tPh,vec3(q+vec2(0,.003),l)).a)-h;}
 float rdD(float r){float w=(r-.5)*1.684211;return 1.5*w/max(1.-abs(w),.02);}float rdC(float r,float f){return smoothstep(-f,f,rdD(r));}
 vec4 roads(vec2 p){vec4 r=texture(tRd,vec3(p/80000.+.5,3.));vec2 a=(p-uR2.xy)/uR2.z;r=mix(texture(tRd,vec3(a*.5+.5,2.)),r,smoothstep(.85,.98,max(abs(a.x),abs(a.y))));
  a=(p-uR1.xy)/uR1.z;vec4 q=texture(tRd,vec3(a*.5+.5,1.));q.r=rdC(q.r,.6);r=mix(q,r,smoothstep(.85,.98,max(abs(a.x),abs(a.y))));

@@ -48,7 +48,8 @@ const Flora = {
    #endif
    vec3 leafLit(vec3 a,vec3 n,vec3 P,float ao,float tr){vec3 k=leafK(P);if(k.x>0.&&distance(P,uCam)<900.)k*=nearShadow(P,uKeyDir*.5);return leafC(a,n,P,ao,tr,k,leafG(P));}
    vec3 lfCol(float s,float con){return mix(mix(vec3(.082,.128,.026),vec3(.138,.150,.036),fract(s*7.)),vec3(.034,.066,.030),con);}
-   vec3 bark(vec3 P,float con){float b=texture(tN2,vec2(atan(P.x,P.z)*.0+P.x*1.7+P.z*1.7,P.y*.32)).b;return mix(vec3(.17,.145,.115),vec3(.125,.085,.06),con)*(.45+1.1*b);}`,
+   vec3 bark(vec3 P,float con){float b=texture(tN2,vec2(atan(P.x,P.z)*.0+P.x*1.7+P.z*1.7,P.y*.32)).b;return mix(vec3(.17,.145,.115),vec3(.125,.085,.06),con)*(.45+1.1*b);}
+   vec3 barkN(vec3 P,vec3 n,float con){vec4 t=ph(vec2(abs(n.x)>abs(n.z)?P.z:P.x,P.y)*vec2(1.1,.8),7.);return mix(vec3(.175,.150,.120),vec3(.135,.092,.066),con)*t.rgb*(.55+.9*t.a);}`,
   // güneş/ay ve lamba payı: yakın ağaçta piksel, uzak ağaç ve çimende köşe başına hesaplanır
   LK: /* glsl */`vec3 leafK(vec3 P){return uKeyE.x>0.?uKeyE*keyTr(P.y)*cloudShadow(P)*terrShadow(P):vec3(0);}vec3 leafG(vec3 P){if(uLamp<.01)return vec3(0);vec4 r=roads(P.xz);return mix(LED,SOD,r.b/max(r.g,.02))*r.g*uLamp*.62;}
    vec3 leafC(vec3 a,vec3 n,vec3 P,float ao,float tr,vec3 k,vec3 g){vec3 V=normalize(P-uCam);float d=dot(n,uKeyDir);
@@ -73,7 +74,7 @@ const Flora = {
      void main(){vec3 p=position,n=normal;float H=iA.w,s=iB.z,c=cos(s*40.),q=sin(s*40.);p.xz=mat2(c,q,-q,c)*p.xz;n.xz=mat2(c,q,-q,c)*n.xz;p*=vec3(iB.x,H,iB.x);n=normalize(n);vK=aK.x;vA=aK.y;vU=uv;vN=n;float wd=smoothstep(.2,1.,position.y);p.x+=(sin(uTime*1.1+iA.x*.3)*.010*H+sin(uTime*2.9+aK.x*1.7)*.022*step(-.5,aK.x))*wd;p.z+=sin(uTime*2.3+aK.x*2.9+iA.z)*.018*wd*step(-.5,aK.x);
      vC=lfC(s,uCon)*(.80+.42*fract(aK.x*.618+s))*2.;float line=snowLine();vC=mix(vC,vec3(1.5),smoothstep(line,line+400.,iA.y)*smoothstep(-.1,.5,n.y+.3*fract(aK.x*.37))*step(-.5,aK.x));vW=p+iA.xyz;gl_Position=projectionMatrix*viewMatrix*vec4(curve(vW),1.);}`,
       /* glsl */`in vec3 vW,vN,vC;in vec2 vU;in float vA;flat in float vK;out vec4 o;uniform float uCon;void main(){float a=1.;vec3 t=vec3(.5);if(vK>-.5){a=cut(lfA(vU));if(a<.03)discard;t=texture(tFl,vU).rgb;}if(uDepthOnly>.5){o=vec4(1);return;}
-       vec3 n=normalize(vN);if(vK<-.5){o=vec4(shade(bark(vW,uCon),n,vW,vA,0.)+bark(vW,uCon)*roads(vW.xz).g*uLamp*LED*.5,1.);return;}o=vec4(leafLit(vC*t*t*1.55+vC*t*.12,n,vW,vA,.62),a);}`, { uniforms: { uCon: { value: 0 } } });
+       vec3 n=normalize(vN);if(vK<-.5){o=vec4(shade(barkN(vW,n,uCon),n,vW,vA,0.)+barkN(vW,n,uCon)*roads(vW.xz).g*uLamp*LED*.5,1.);return;}o=vec4(leafLit(vC*t*t*1.55+vC*t*.12,n,vW,vA,.62),a);}`, { uniforms: { uCon: { value: 0 } } });
   },
   // çimen: kamerayı izleyen ızgara, yalnız toprak ve park zemininde
   grass(q) {
