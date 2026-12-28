@@ -77,8 +77,8 @@ const Clouds = {
 const Post = {
   init() {
     const t = () => ({ value: null });
-    this.uc = { tW: t(), tDepth: t(), tC: t(), tD: t(), tAir: t(), uFog: { value: 0 }, uAirFog: { value: new V3() }, uSunPx: { value: new V4() } };
-    this.comp = new Pass(CLOUDF + /* glsl */`in vec2 vUv;out vec4 o;uniform sampler2D tW,tDepth,tC,tD,tAir;uniform float uFog;
+    this.uc = { tW: t(), tDepth: t(), tC: t(), tD: t(), tAir: t(), uFog: { value: 0 }, uAirFog: { value: new V3() }, uSunPx: { value: new V4() }, uAirD: G.uAirD };
+    this.comp = new Pass(CLOUDF + /* glsl */`in vec2 vUv;out vec4 o;uniform sampler2D tW,tDepth,tC,tD,tAir;uniform float uFog,uAirD;
      vec3 stars(vec3 d){float a=uTime*.00004+.7;d.xz=mat2(cos(a),sin(a),-sin(a),cos(a))*d.xz;d.yz=mat2(.76,.65,-.65,.76)*d.yz;vec3 s=vec3(0);for(int l=0;l<2;l++){float k=l==0?95.:210.;vec3 p=d*k,i=floor(p),f=fract(p)-.5;float h=h31(i+float(l)*17.);if(h>.9){vec3 j=vec3(h31(i+3.),h31(i+5.),h31(i+9.))-.5;float r=length(f-j*.6);float m=pow((h-.9)*10.,l==0?9.:5.)*(l==0?1.:.22);float tw=.75+.25*sin(uTime*(3.+h*9.)+h*400.);s+=mix(vec3(1.,.75,.55),vec3(.7,.82,1.),h31(i+1.))*m*tw*smoothstep(.13,.0,r);}}
       vec3 mw=normalize(vec3(.35,.25,.9));float b=dot(d,mw);float w=exp(-b*b*22.);float n=texture(tN2,vec2(atan(d.z,d.x)*.9,b*1.4)).r*.6+texture(tN2,vec2(atan(d.z,d.x)*3.,b*4.)).a*.4;float dk=smoothstep(.45,.7,texture(tN2,vec2(atan(d.z,d.x)*2.1+.4,b*3.)).r)*exp(-b*b*120.);
       s=s*1.6+vec3(.55,.6,.8)*w*pow(n,2.2)*(1.-dk*.8)*.07;return s;}
@@ -90,7 +90,7 @@ const Post = {
       else{sd=lin(dz)*vl;vec4 ap=aerial(vUv,sd);c=texture(tW,vUv).rgb*ap.a+ap.rgb;}
       vec2 sz=vec2(textureSize(tC,0)),q=vUv*sz-.5,i=floor(q),f=q-i;vec4 C=vec4(0);float W=0.;for(int y=0;y<2;y++)for(int x=0;x<2;x++){ivec2 k=clamp(ivec2(i)+ivec2(x,y),ivec2(0),ivec2(sz)-1);float w=(x==0?1.-f.x:f.x)*(y==0?1.-f.y:f.y)+.002;float d=texelFetch(tD,k,0).g,sq=min(sd,6e4);w/=1.+40.*abs(d-sq)/max(min(d,sq),1.);w+=1e-6;C+=texelFetch(tC,k,0)*w;W+=w;}C/=W;
       c=c*C.a+C.rgb;
-      vec4 A=texture(tAir,vUv);c=c*(1.-A.a)+A.rgb;o=vec4(c,C.a);}`, this.uc);
+      vec4 A=texture(tAir,vUv);if(uAirD>0.&&A.a>0.&&sd<uAirD)A=vec4(0);c=c*(1.-A.a)+A.rgb;o=vec4(c,C.a);}`, this.uc);
     this.down = new Pass(`in vec2 vUv;out vec4 o;uniform sampler2D tI;uniform float uK;void main(){vec2 p=1./vec2(textureSize(tI,0));vec3 s=vec3(0);float W=0.;
       #define S(X,Y,Q) {vec3 c=min(textureLod(tI,vUv+vec2(X,Y)*p,0.).rgb,vec3(400.));float k=Q*(uK>.5?1./(1.+max(c.r,max(c.g,c.b))*.35):1.);s+=c*k;W+=k;}
       S(0,0,.125)S(-1,-1,.125)S(1,-1,.125)S(-1,1,.125)S(1,1,.125)S(-2,0,.0625)S(2,0,.0625)S(0,2,.0625)S(0,-2,.0625)S(-2,-2,.03125)S(2,-2,.03125)S(-2,2,.03125)S(2,2,.03125)o=vec4(s/W,1.);}`, { tI: t(), uK: { value: 0 } }, { raw: 1 });

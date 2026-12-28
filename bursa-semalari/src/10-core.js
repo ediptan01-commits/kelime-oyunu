@@ -32,10 +32,10 @@ const G = {
   tT: { value: null }, tMS: { value: null }, tSky: { value: null }, tAmb: { value: null }, tAP: { value: null },
   tHI: { value: null }, tHO: { value: null }, tNr: { value: null }, tMk: { value: null }, tN2: { value: null },
   tTS: { value: null }, tSh: { value: null }, uShM: { value: new T3.Matrix4() }, uShOn: { value: 0 },
-  tRd: { value: null }, uR0: { value: new V3() }, uR1: { value: new V3() },
+  tRd: { value: null }, uR0: { value: new V3() }, uR1: { value: new V3() }, uR2: { value: new V3() }, uHead: { value: new V4() }, uHeadD: { value: new V3(0, 0, -1) }, uCarS: { value: new V4() },
   uLamp: { value: 0 }, uLit: { value: 0 }, uSnow: { value: 0.55 }, uWet: { value: 0 }, uFlash: { value: new V4(0, 2000, 0, 0) }, uOver: { value: 0 },
   tN3: { value: null }, tD3: { value: null }, tWea: { value: null }, uCloud: { value: new V4(1300, 3300, .5, 1) }, uWind: { value: new V2() }, uCType: { value: 0 }, uMist: { value: 0 },
-  uPlane: { value: new V4() }
+  uPlane: { value: new V4() }, uAirD: { value: 0 }
 };
 
 const COMMON = /* glsl */`
@@ -47,8 +47,8 @@ const COMMON = /* glsl */`
 #define PI 3.14159265359
 #define sat(x) clamp(x,0.,1.)
 uniform float uTime,uOver,uHaze,uKeySun,uShOn,uLamp,uLit,uSnow,uWet,uCType,uMist,uFrame;
-uniform vec3 uCam,uF,uR,uU,uSunDir,uMoonDir,uSunE,uMoonE,uKeyDir,uKeyE,uNightSky,uR0,uR1;
-uniform vec2 uRes,uNF,uWind; uniform vec4 uCloud,uFlash,uPlane; uniform mat4 uShM;
+uniform vec3 uCam,uF,uR,uU,uSunDir,uMoonDir,uSunE,uMoonE,uKeyDir,uKeyE,uNightSky,uR0,uR1,uR2,uHeadD;
+uniform vec2 uRes,uNF,uWind; uniform vec4 uCloud,uFlash,uPlane,uHead,uCarS; uniform mat4 uShM;
 uniform sampler2D tT,tMS,tSky,tAmb,tAP,tN2,tTS,tSh,tWea; uniform highp sampler2DArray tMk,tNr,tRd;
 uniform highp sampler2D tHI,tHO; uniform highp sampler3D tN3,tD3;
 const float Rg=6360.,Rt=6460.;
@@ -85,8 +85,9 @@ vec2 skyUV(vec3 d){float r=Rg+max(uCam.y,5.)*.001;float be=acos(sqrt(r*r-Rg*Rg)/
  return vec2(atan(d.z,d.x)/(2.*PI),clamp(v,.004,.996));}
 vec3 sky(vec3 d){return textureLod(tSky,skyUV(d),0.).rgb+uNightSky*(1.+2.5*exp(-max(d.y,0.)*5.));}
 // ortam ışığı: 0 yukarı, 1 ufuk, 2 güneş tarafı ufuk, 3 zemin
-vec3 amb(vec3 n){vec3 u=texelFetch(tAmb,ivec2(0),0).rgb,h=texelFetch(tAmb,ivec2(1,0),0).rgb,s=texelFetch(tAmb,ivec2(2,0),0).rgb;
+vec3 amb0(vec3 n){vec3 u=texelFetch(tAmb,ivec2(0),0).rgb,h=texelFetch(tAmb,ivec2(1,0),0).rgb,s=texelFetch(tAmb,ivec2(2,0),0).rgb;
  vec2 k=normalize(uKeyDir.xz+1e-5);float f=.5+.5*dot(n.xz,k);vec3 a=mix(mix(h,s,f)*.5,u,n.y*.5+.5);a=mix(a,dot(a,vec3(.3,.5,.2))*vec3(.93,.97,1.06),uOver*.82);return a+uNightSky*1.3;}
+vec3 amb(vec3 n){return amb0(n)*1.35+uKeyE*uKeySun*max(uKeyDir.y,0.)*vec3(.021,.019,.016)*(1.15-.55*n.y)*(1.-.6*uOver);}
 float snowLine(){return mix(2900.,900.,uSnow)-1700.*smoothstep(.80,.94,uSnow);}
 vec4 aerial(vec2 uv,float dist){float w=sqrt(sat(dist/90000.))*32.-.5;float a=clamp(floor(w),0.,31.),b=min(a+1.,31.),f=sat(w-a);
  vec2 q=vec2(clamp(uv.x,.5/32.,31.5/32.),uv.y);vec4 A=textureLod(tAP,vec2((a+q.x)/32.,q.y),0.),B=textureLod(tAP,vec2((b+q.x)/32.,q.y),0.);
@@ -97,11 +98,15 @@ float bil(highp sampler2D t,vec2 u){vec2 i=floor(u),f=u-i;ivec2 m=textureSize(t,
  return mix(mix(texelFetch(t,a,0).r,texelFetch(t,ivec2(b.x,a.y),0).r,f.x),mix(texelFetch(t,ivec2(a.x,b.y),0).r,texelFetch(t,b,0).r,f.x),f.y);}
 float heightAt(vec2 p){float e=max(abs(p.x),abs(p.y));float a=0.,b=0.,k=smoothstep(37000.,39900.,e);
  if(k<1.)a=bil(tHI,(p/80000.+.5)*2048.-.5);if(k>0.)b=bil(tHO,(p/320000.+.5)*512.-.5);return mix(a,b,k);}
-// yol/ışık penceresi: R asfalt, G ışık, B sıcaklık, A çizgi
-vec4 roads(vec2 p){vec4 r=texture(tRd,vec3(p/80000.+.5,2.));vec2 a=(p-uR1.xy)/uR1.z,b=(p-uR0.xy)/uR0.z;
- r=mix(texture(tRd,vec3(a*.5+.5,1.)),r,smoothstep(.85,.98,max(abs(a.x),abs(a.y))));
- return mix(texture(tRd,vec3(b*.5+.5,0.)),r,smoothstep(.85,.98,max(abs(b.x),abs(b.y))));}
-float cityGlow(vec2 p,float l){vec2 u=p/80000.+.5;float e=max(abs(p.x),abs(p.y));float g=textureLod(tRd,vec3(u,2.),l).g*(1.-smoothstep(37000.,40000.,e));
+// yol pencereleri: 0 ve 1 yakın (R: kenara işaretli uzaklık), 2 ve 3 uzak (R: asfalt oranı); G ışık, B sıcaklık, A çizgi
+float rdC(float r,float f){return smoothstep(-f,f,(r-.5)*16.);}
+vec4 roads(vec2 p){vec4 r=texture(tRd,vec3(p/80000.+.5,3.));vec2 a=(p-uR2.xy)/uR2.z;r=mix(texture(tRd,vec3(a*.5+.5,2.)),r,smoothstep(.85,.98,max(abs(a.x),abs(a.y))));
+ a=(p-uR1.xy)/uR1.z;vec4 q=texture(tRd,vec3(a*.5+.5,1.));q.r=rdC(q.r,.6);r=mix(q,r,smoothstep(.85,.98,max(abs(a.x),abs(a.y))));
+ a=(p-uR0.xy)/uR0.z;q=texture(tRd,vec3(a*.5+.5,0.));q.r=rdC(q.r,.1);return mix(q,r,smoothstep(.85,.98,max(abs(a.x),abs(a.y))));}
+// oyuncunun farları
+vec3 headL(vec3 P,vec3 n){if(uHead.w<.01)return vec3(0);vec3 d=P-uHead.xyz;float l=length(d);if(l>150.)return vec3(0);d/=max(l,.01);vec3 r=normalize(cross(uHeadD,vec3(0,1,0)));float f=dot(d,uHeadD);if(f<.2)return vec3(0);
+ float x=dot(d,r)/f,y=(d.y-uHeadD.y)/f;float b=exp(-x*x*7.)*smoothstep(.035+.05*sat(x),-.03,y)*exp(-y*y*9.)+.05*exp(-(x*x+y*y)*5.);return vec3(1.,.91,.74)*uHead.w*b*(.25+.75*max(dot(n,-d),0.))*42./(14.+l*l*.16)*smoothstep(150.,60.,l);}
+float cityGlow(vec2 p,float l){vec2 u=p/80000.+.5;float e=max(abs(p.x),abs(p.y));float g=textureLod(tRd,vec3(u,3.),l).g*(1.-smoothstep(37000.,40000.,e));
  return g+textureLod(tMk,vec3(p/320000.+.5,1.),max(l-2.,0.)).b*.30*smoothstep(36000.,40000.,e);}
 const vec3 SOD=vec3(1.,.50,.16),LED=vec3(1.,.80,.56);
 // ── bulut
@@ -114,10 +119,8 @@ float cloudCheap(vec3 p,float h){if(h<=0.||h>=1.)return 0.;vec2 w=textureLod(tWe
 float cloudShadow(vec3 p){float H=uCloud.y-uCloud.x;float ly=max(uKeyDir.y,.10);float s=0.;
  for(int i=0;i<2;i++){float h=.22+.3*float(i);float y=uCloud.x+H*h;if(y<p.y)continue;vec3 q=p+uKeyDir*((y-p.y)/ly);s+=cloudCheap(q,h);}
  return mix(1.,exp(-s*3.4*uCloud.w),.80);}
-float nearShadow(vec3 p,vec3 n){if(uShOn<.5)return 1.;vec4 q=uShM*vec4(p+n*1.2,1.);vec3 s=q.xyz*.5+.5;float e=max(abs(q.x),abs(q.y));if(e>.98||s.z>1.)return 1.;
- float r=0.;vec2 px=1./vec2(textureSize(tSh,0));float a=ign(FC.xy)*6.283;mat2 m=mat2(cos(a),sin(a),-sin(a),cos(a));
- for(int i=0;i<4;i++){vec2 o=m*(vec2(i&1,i>>1)-.5)*2.2;r+=step(s.z-.0006,textureLod(tSh,s.xy+o*px,0.).r);}
- return mix(r*.25,1.,smoothstep(.8,.98,e));}
+float nearShadow(vec3 p,vec3 n){if(uShOn<.5)return 1.;vec4 q=uShM*vec4(p+n*.55,1.);vec3 s=q.xyz*.5+.5;float e=max(abs(q.x),abs(q.y));if(e>.98||s.z>1.)return 1.;
+ vec2 S=vec2(textureSize(tSh,0)),t=s.xy*S-.5,i=floor(t),f=t-i;float z=s.z-.00034,a=0.;for(int y=-1;y<=2;y++)for(int x=-1;x<=2;x++){vec2 o=vec2(x,y),w=1.-abs(o-f)*.5;a+=step(z,texelFetch(tSh,ivec2(i+o),0).r)*max(w.x,0.)*max(w.y,0.);}return mix(a*.25,1.,smoothstep(.86,.98,e));}
 float terrShadow(vec3 p){float e=max(abs(p.x),abs(p.z));return mix(textureLod(tTS,p.xz/80000.+.5,0.).r,1.,smoothstep(37000.,40000.,e));}
 vec3 flashL(vec3 p){vec3 d=uFlash.xyz-p;return vec3(.65,.75,1.)*uFlash.w*exp(-length(d)/5200.);}
 `;
