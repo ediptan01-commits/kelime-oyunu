@@ -30,9 +30,9 @@ const G = {
   uSunDir: { value: new V3(0, 1, 0) }, uMoonDir: { value: new V3(0, 1, 0) }, uSunE: { value: new V3(10, 10, 10) }, uMoonE: { value: new V3() },
   uKeyDir: { value: new V3(0, 1, 0) }, uKeyE: { value: new V3() }, uKeySun: { value: 1 }, uHaze: { value: 1.6 }, uNightSky: { value: new V3() },
   tT: { value: null }, tMS: { value: null }, tSky: { value: null }, tAmb: { value: null }, tAP: { value: null },
-  tHI: { value: null }, tHO: { value: null }, tNI: { value: null }, tNO: { value: null }, tMI: { value: null }, tMO: { value: null }, tN2: { value: null },
+  tHI: { value: null }, tHO: { value: null }, tNr: { value: null }, tMk: { value: null }, tN2: { value: null },
   tTS: { value: null }, tSh: { value: null }, uShM: { value: new T3.Matrix4() }, uShOn: { value: 0 },
-  tR0: { value: null }, tR1: { value: null }, tR2: { value: null }, uR0: { value: new V3() }, uR1: { value: new V3() },
+  tRd: { value: null }, uR0: { value: new V3() }, uR1: { value: new V3() },
   uLamp: { value: 0 }, uLit: { value: 0 }, uSnow: { value: 0.55 }, uWet: { value: 0 }, uFlash: { value: new V4(0, 2000, 0, 0) }, uOver: { value: 0 },
   tN3: { value: null }, tD3: { value: null }, tWea: { value: null }, uCloud: { value: new V4(1300, 3300, .5, 1) }, uWind: { value: new V2() }, uCType: { value: 0 }, uMist: { value: 0 },
   uPlane: { value: new V4() }
@@ -49,7 +49,7 @@ const COMMON = /* glsl */`
 uniform float uTime,uOver,uHaze,uKeySun,uShOn,uLamp,uLit,uSnow,uWet,uCType,uMist,uFrame;
 uniform vec3 uCam,uF,uR,uU,uSunDir,uMoonDir,uSunE,uMoonE,uKeyDir,uKeyE,uNightSky,uR0,uR1;
 uniform vec2 uRes,uNF,uWind; uniform vec4 uCloud,uFlash,uPlane; uniform mat4 uShM;
-uniform sampler2D tT,tMS,tSky,tAmb,tAP,tMI,tMO,tNI,tNO,tN2,tTS,tSh,tR0,tR1,tR2,tWea;
+uniform sampler2D tT,tMS,tSky,tAmb,tAP,tN2,tTS,tSh,tWea; uniform highp sampler2DArray tMk,tNr,tRd;
 uniform highp sampler2D tHI,tHO; uniform highp sampler3D tN3,tD3;
 const float Rg=6360.,Rt=6460.;
 float remap(float x,float a,float b,float c,float d){return c+(x-a)/(b-a)*(d-c);}
@@ -62,13 +62,13 @@ vec3 curve(vec3 p){vec2 d=p.xz-uCam.xz;p.y-=dot(d,d)/12742000.;return p;}
 // ── atmosfer (km)
 vec2 tUV(float r,float mu){float H=sqrt(Rt*Rt-Rg*Rg),rho=sqrt(max(r*r-Rg*Rg,0.));float q=r*r*(mu*mu-1.)+Rt*Rt;
  float d=max(0.,-r*mu+sqrt(max(q,0.)));float a=Rt-r,b=rho+H;return vec2((d-a)/(b-a),rho/H);}
-vec3 trLUT(float r,float mu){float m=-sqrt(max(0.,1.-Rg*Rg/(r*r)));return texture(tT,tUV(r,mu)).rgb*smoothstep(-.006,.006,mu-m);}
+vec3 trLUT(float r,float mu){float m=-sqrt(max(0.,1.-Rg*Rg/(r*r)));return textureLod(tT,tUV(r,mu),0.).rgb*smoothstep(-.006,.006,mu-m);}
 vec3 keyTr(float alt){return uKeySun>.5?trLUT(Rg+max(alt,1.)*.001,uKeyDir.y):vec3(1);}
 void medium(float h,out vec3 sR,out float sM,out vec3 ext){sR=vec3(5.802,13.558,33.1)*1e-3*exp(-h/8.);sM=3.996e-3*uHaze*exp(-h/1.2);
  ext=sR+sM*1.11+vec3(.650,1.881,.085)*1e-3*max(0.,1.-abs(h-25.)/15.);}
 float sph(vec3 o,vec3 d,float R){float b=dot(o,d),c=dot(o,o)-R*R,q=b*b-c;if(q<0.)return -1.;q=sqrt(q);return -b-q>0.?-b-q:(-b+q>0.?-b+q:-1.);}
 float hg(float c,float g){float k=1.+g*g-2.*g*c;return (1.-g*g)/(4.*PI*k*sqrt(k));}
-vec3 msLUT(float r,float mu){return texture(tMS,vec2(mu*.5+.5,(r-Rg)/(Rt-Rg))).rgb;}
+vec3 msLUT(float r,float mu){return textureLod(tMS,vec2(mu*.5+.5,(r-Rg)/(Rt-Rg)),0.).rgb;}
 vec3 scatter(vec3 o,vec3 d,float tm,int N,out vec3 T){
  vec3 L=vec3(0);T=vec3(1);float cs=dot(d,uSunDir),cm=dot(d,uMoonDir);
  float pRs=3./(16.*PI)*(1.+cs*cs),pRm=3./(16.*PI)*(1.+cm*cm),pMs=mix(hg(cs,.8),hg(cs,.35),.35),pMm=hg(cm,.7);float t=0.;
@@ -98,11 +98,11 @@ float bil(highp sampler2D t,vec2 u){vec2 i=floor(u),f=u-i;ivec2 m=textureSize(t,
 float heightAt(vec2 p){float e=max(abs(p.x),abs(p.y));float a=0.,b=0.,k=smoothstep(37000.,39900.,e);
  if(k<1.)a=bil(tHI,(p/80000.+.5)*2048.-.5);if(k>0.)b=bil(tHO,(p/320000.+.5)*512.-.5);return mix(a,b,k);}
 // yol/ışık penceresi: R asfalt, G ışık, B sıcaklık, A çizgi
-vec4 roads(vec2 p){vec4 r=texture(tR2,p/80000.+.5);vec2 a=(p-uR1.xy)/uR1.z,b=(p-uR0.xy)/uR0.z;
- r=mix(texture(tR1,a*.5+.5),r,smoothstep(.85,.98,max(abs(a.x),abs(a.y))));
- return mix(texture(tR0,b*.5+.5),r,smoothstep(.85,.98,max(abs(b.x),abs(b.y))));}
-float cityGlow(vec2 p,float l){vec2 u=p/80000.+.5;float e=max(abs(p.x),abs(p.y));float g=textureLod(tR2,u,l).g*(1.-smoothstep(37000.,40000.,e));
- return g+textureLod(tMO,p/320000.+.5,max(l-3.,0.)).b*.30*smoothstep(36000.,40000.,e);}
+vec4 roads(vec2 p){vec4 r=texture(tRd,vec3(p/80000.+.5,2.));vec2 a=(p-uR1.xy)/uR1.z,b=(p-uR0.xy)/uR0.z;
+ r=mix(texture(tRd,vec3(a*.5+.5,1.)),r,smoothstep(.85,.98,max(abs(a.x),abs(a.y))));
+ return mix(texture(tRd,vec3(b*.5+.5,0.)),r,smoothstep(.85,.98,max(abs(b.x),abs(b.y))));}
+float cityGlow(vec2 p,float l){vec2 u=p/80000.+.5;float e=max(abs(p.x),abs(p.y));float g=textureLod(tRd,vec3(u,2.),l).g*(1.-smoothstep(37000.,40000.,e));
+ return g+textureLod(tMk,vec3(p/320000.+.5,1.),max(l-2.,0.)).b*.30*smoothstep(36000.,40000.,e);}
 const vec3 SOD=vec3(1.,.50,.16),LED=vec3(1.,.80,.56);
 // ── bulut
 float cAlt(vec3 p){vec2 d=p.xz-uCam.xz;return p.y+dot(d,d)/12742000.;}
@@ -116,9 +116,9 @@ float cloudShadow(vec3 p){float H=uCloud.y-uCloud.x;float ly=max(uKeyDir.y,.10);
  return mix(1.,exp(-s*3.4*uCloud.w),.80);}
 float nearShadow(vec3 p,vec3 n){if(uShOn<.5)return 1.;vec4 q=uShM*vec4(p+n*1.2,1.);vec3 s=q.xyz*.5+.5;float e=max(abs(q.x),abs(q.y));if(e>.98||s.z>1.)return 1.;
  float r=0.;vec2 px=1./vec2(textureSize(tSh,0));float a=ign(FC.xy)*6.283;mat2 m=mat2(cos(a),sin(a),-sin(a),cos(a));
- for(int i=0;i<4;i++){vec2 o=m*(vec2(i&1,i>>1)-.5)*2.2;r+=step(s.z-.0006,texture(tSh,s.xy+o*px).r);}
+ for(int i=0;i<4;i++){vec2 o=m*(vec2(i&1,i>>1)-.5)*2.2;r+=step(s.z-.0006,textureLod(tSh,s.xy+o*px,0.).r);}
  return mix(r*.25,1.,smoothstep(.8,.98,e));}
-float terrShadow(vec3 p){float e=max(abs(p.x),abs(p.z));return mix(texture(tTS,p.xz/80000.+.5).r,1.,smoothstep(37000.,40000.,e));}
+float terrShadow(vec3 p){float e=max(abs(p.x),abs(p.z));return mix(textureLod(tTS,p.xz/80000.+.5,0.).r,1.,smoothstep(37000.,40000.,e));}
 vec3 flashL(vec3 p){vec3 d=uFlash.xyz-p;return vec3(.65,.75,1.)*uFlash.w*exp(-length(d)/5200.);}
 `;
 
@@ -130,10 +130,11 @@ class Pass {
   constructor(frag, u = {}, o = {}) {
     this.u = u;
     this.mat = new T3.ShaderMaterial({ glslVersion: T3.GLSL3, vertexShader: o.vert || FSV, fragmentShader: (o.raw ? '' : '#define FRAG\n' + COMMON) + frag, uniforms: { ...G, ...u }, depthTest: false, depthWrite: false, blending: o.blending ?? T3.NoBlending, ...(o.mat || {}) });
-    this.mesh = new T3.Mesh(fsGeo, this.mat); this.mesh.frustumCulled = false; this.scene = new T3.Scene(); this.scene.add(this.mesh);
+    this.mesh = new T3.Mesh(fsGeo, this.mat); this.mesh.frustumCulled = false; this.scene = new T3.Scene(); this.scene.add(this.mesh); Pass.all.push(this);
   }
   draw(rt = null, layer = 0) { R.setRenderTarget(rt, layer); R.render(this.scene, fsCam); }
 }
+Pass.all = [];
 const mkRT = (w, h, o = {}) => new T3.WebGLRenderTarget(w, h, { type: T3.HalfFloatType, format: T3.RGBAFormat, minFilter: T3.LinearFilter, magFilter: T3.LinearFilter, depthBuffer: false, generateMipmaps: false, ...o });
 const wmat = (vs, fs, o = {}) => new T3.ShaderMaterial({ glslVersion: T3.GLSL3, vertexShader: COMMON + vs, fragmentShader: '#define FRAG\n' + COMMON + fs, ...o, uniforms: { ...G, ...(o.uniforms || {}) } });
 

@@ -19,19 +19,25 @@ const Terrain = {
       let ao = 0; if (x >= R4 && y >= R4 && x < n - R4 && y < n - R4) ao = (h[k - R4] + h[k + R4] + h[k - R4 * n] + h[k + R4 * n]) / 4 - h[k];
       a[k * 4] = e(nx * q); a[k * 4 + 1] = e(nz * q); a[k * 4 + 2] = clamp(1 - ao / (R4 * cell) * 2.2, .25, 1) * 255; a[k * 4 + 3] = 255;
     }
-    const t = new T3.DataTexture(a, n, n, T3.RGBAFormat); t.minFilter = T3.LinearMipmapLinearFilter; t.magFilter = T3.LinearFilter; t.generateMipmaps = true; t.anisotropy = 8; t.needsUpdate = true; return t;
+    const c = document.createElement('canvas'); c.width = c.height = n; c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(a.buffer), n, n), 0, 0); return c;
   },
   tex(img) { const t = new T3.Texture(img); t.flipY = false; t.colorSpace = T3.NoColorSpace; t.minFilter = T3.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 8; t.needsUpdate = true; return t; },
+  // iç ve dış haritayı tek doku dizisinde topla: ekran kartlarının çoğunda aşama başına sınır 16 doku
+  stack(...im) {
+    const n = 2048, a = new Uint8Array(n * n * 4 * im.length), cv = document.createElement('canvas'); cv.width = cv.height = n; const c = cv.getContext('2d', { willReadFrequently: true }); c.imageSmoothingQuality = 'high';
+    im.forEach((m, i) => { c.drawImage(m, 0, 0, n, n); a.set(c.getImageData(0, 0, n, n).data, i * n * n * 4); });
+    const t = new T3.DataArrayTexture(a, n, n, im.length); t.format = T3.RGBAFormat; t.minFilter = T3.LinearMipmapLinearFilter; t.magFilter = T3.LinearFilter; t.generateMipmaps = true; t.anisotropy = 8; t.onUpdate = () => { t.image.data = null; t.onUpdate = null; }; t.needsUpdate = true; return t;
+  },
   async load(step) {
     const ft = (a, n) => { const t = new T3.DataTexture(a, n, n, T3.RedFormat, T3.FloatType); t.needsUpdate = true; return t; };
     this.HI = Data.height(await Data.inflate('hin'), 2048, 1); this.HO = Data.height(await Data.inflate('hout'), 512, 2); await step('Uludağ yükseltiliyor');
     // düz alanlarda 1 m basamakları yumuşat
     { const h = this.HI, n = 2048, s = h.slice(); for (let y = 1; y < n - 1; y++) for (let x = 1, k = y * n + 1; x < n - 1; x++, k++) { const m = (s[k - 1] + s[k + 1] + s[k - n] + s[k + n] + s[k - n - 1] + s[k - n + 1] + s[k + n - 1] + s[k + n + 1]) / 8, d = Math.abs(s[k - 1] - s[k + 1]) + Math.abs(s[k - n] - s[k + n]); if (d < 9) h[k] = lerp((s[k] + 2 * m) / 3, s[k], d / 9); } }
-    G.tHI.value = ft(this.HI, 2048); G.tHO.value = ft(this.HO, 512); G.tNI.value = this.normals(this.HI, 2048, 80000 / 2048); G.tNO.value = this.normals(this.HO, 512, 625); await step('Ova ve kıyılar çiziliyor');
+    G.tHI.value = ft(this.HI, 2048); G.tHO.value = ft(this.HO, 512); G.tNr.value = this.stack(this.normals(this.HI, 2048, 80000 / 2048), this.normals(this.HO, 512, 625)); await step('Ova ve kıyılar çiziliyor');
     const [ci, cc, co, mi, mo] = await Promise.all(['cin', 'ccity', 'cout', 'mask', 'masko'].map(k => Data.image(k))); this.img = ci;
     const cv = document.createElement('canvas'); cv.width = cv.height = 1024; const c = cv.getContext('2d', { willReadFrequently: true }); c.drawImage(mi, 0, 0, 1024, 1024); this.M = c.getImageData(0, 0, 1024, 1024).data;
     c.drawImage(mo, 0, 0, 1024, 1024); this.MO = c.getImageData(0, 0, 1024, 1024).data;
-    G.tMI.value = this.tex(mi); G.tMO.value = this.tex(mo); this.u = { tCI: { value: this.tex(ci) }, tCC: { value: this.tex(cc) }, tCO: { value: this.tex(co) } }; await step('Uydu görüntüsü seriliyor');
+    G.tMk.value = this.stack(mi, mo); this.u = { tCl: { value: this.stack(ci, co) }, tCC: { value: this.tex(cc) } }; await step('Uydu görüntüsü seriliyor');
   },
   noise() { // döşenebilir 2B gürültü: R fbm, G hücre, B ince, A fbm2
     this.n2 = new T3.WebGLRenderTarget(512, 512, { wrapS: T3.RepeatWrapping, wrapT: T3.RepeatWrapping, generateMipmaps: true, minFilter: T3.LinearMipmapLinearFilter, depthBuffer: false, anisotropy: 8 });
@@ -56,7 +62,7 @@ const Terrain = {
     const g = new T3.BufferGeometry(); g.setAttribute('position', new T3.BufferAttribute(new Float32Array(P), 3)); g.setIndex(I);
     this.mat = wmat(/* glsl */`out vec3 vW;void main(){float c=18.*exp2(position.y);vec2 g=position.xz,org=floor(uCam.xz/(2.*c))*2.*c,p=org+g*c;vec2 d=abs(p-uCam.xz)/(c*64.);
        float m=smoothstep(.68,.93,max(d.x,d.y));p-=mod(g,2.)*c*m;vW=vec3(p.x,heightAt(p),p.y);gl_Position=projectionMatrix*viewMatrix*vec4(curve(vW),1.);}`,
-      /* glsl */`in vec3 vW;out vec4 o;uniform sampler2D tCI,tCC,tCO;
+      /* glsl */`in vec3 vW;out vec4 o;uniform highp sampler2DArray tCl;uniform sampler2D tCC;
       vec3 nrm(vec4 t){vec2 e=t.xy*2.-1.;e=sign(e)*e*e;return vec3(e.x,sqrt(max(0.,1.-dot(e,e))),e.y);}
       vec3 water(vec3 P,vec3 V,float dist,vec3 deep,float sh){
         vec2 p=P.xz;float t=uTime;vec2 g=vec2(0);float a=1.;
@@ -72,8 +78,8 @@ const Terrain = {
         return c;}
       void main(){vec2 p=vW.xz;vec3 E=curve(vW)-uCam;float dist=length(E);vec3 V=E/dist;float ed=max(abs(p.x),abs(p.y)),ko=smoothstep(38600.,39900.,ed);
         vec2 ui=p/80000.+.5,uo=p/320000.+.5;float kc=1.-smoothstep(11200.,11950.,ed);
-        vec3 a=texture(tCI,ui).rgb;a=mix(a,texture(tCC,p/24000.+.5).rgb,kc);a=mix(a,texture(tCO,uo).rgb,ko);a=a*a/2.6;
-        vec4 m=mix(texture(tMI,ui),texture(tMO,uo),ko);vec4 nt=mix(texture(tNI,ui),texture(tNO,uo),ko);vec3 n=nrm(nt);float ao=nt.b;
+        vec3 a=texture(tCl,vec3(ui,0.)).rgb;a=mix(a,texture(tCC,p/24000.+.5).rgb,kc);a=mix(a,texture(tCl,vec3(uo,1.)).rgb,ko);a=a*a/2.6;
+        vec4 m=mix(texture(tMk,vec3(ui,0.)),texture(tMk,vec3(uo,1.)),ko);vec4 nt=mix(texture(tNr,vec3(ui,0.)),texture(tNr,vec3(uo,1.)),ko);vec3 n=nrm(nt);float ao=nt.b;
         float cs=cloudShadow(vW),ts=terrShadow(vW),sh=cs*ts;
         float wm=smoothstep(.42,.58,m.r);
         vec4 rd=roads(p);
@@ -104,7 +110,7 @@ const Terrain = {
           float of=smoothstep(36000.,40000.,ed)*m.b;c+=SOD*of*uLamp*(.05+.5*smoothstep(.62,.8,texture(tN2,p/900.).g));}
         // ıslak zeminde parlama
         if(uWet>.02){float f=pow(1.-max(-V.y,0.),4.);c+=sky(normalize(vec3(V.x,abs(V.y)+.02,V.z)))*f*uWet*.35*rs;}
-        if(wm>0.){vec3 deep=mix(vec3(.004,.022,.032),texture(tCI,ui).rgb,step(9000.,-1.));vec3 raw=texture(tCI,ui).rgb;raw=raw*raw/2.6;deep=mix(raw*vec3(.55,.85,.95),vec3(.006,.026,.038),ko);c=mix(c,water(vW,V,dist,deep,sh),wm);}
+        if(wm>0.){vec3 deep=mix(vec3(.004,.022,.032),texture(tCl,vec3(ui,0.)).rgb,step(9000.,-1.));vec3 raw=texture(tCl,vec3(ui,0.)).rgb;raw=raw*raw/2.6;deep=mix(raw*vec3(.55,.85,.95),vec3(.006,.026,.038),ko);c=mix(c,water(vW,V,dist,deep,sh),wm);}
         o=vec4(max(c,0.),1.);}`, { uniforms: this.u });
     const mesh = new T3.Mesh(g, this.mat); mesh.frustumCulled = false; mesh.renderOrder = -5; World.add(mesh);
     this.TS = new T3.WebGLRenderTarget(1024, 1024, { depthBuffer: false }); G.tTS.value = this.TS.texture;

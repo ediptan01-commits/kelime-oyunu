@@ -56,21 +56,21 @@ const Roads = {
         o=vec4(cov,g,g*c.w,ln);}`
     });
     this.scene = new T3.Scene(); this.mesh = new T3.Mesh(g, this.mat); this.mesh.frustumCulled = false; this.scene.add(this.mesh);
-    const S = q >= 2 ? 2048 : 1024, mk = s => new T3.WebGLRenderTarget(s, s, { depthBuffer: false, generateMipmaps: true, minFilter: T3.LinearMipmapLinearFilter, anisotropy: 8 });
-    this.R0 = mk(S); this.R1 = mk(2048); this.R2 = mk(2048); G.tR0.value = this.R0.texture; G.tR1.value = this.R1.texture; G.tR2.value = this.R2.texture;
-    this.render(this.R2, 0, 0, HALF); G.uR0.value.set(1e9, 0, 1600); G.uR1.value.set(1e9, 0, 9000);
+    this.RT = new T3.WebGLArrayRenderTarget(2048, 2048, 3, { depthBuffer: false, generateMipmaps: true, minFilter: T3.LinearMipmapLinearFilter, anisotropy: 8 });
+    G.tRd.value = this.RT.texture;
+    this.render(2, 0, 0, HALF); G.uR0.value.set(1e9, 0, 1600); G.uR1.value.set(1e9, 0, 9000);
     this.lamps(); this.traffic(q);
   },
-  render(rt, x, z, h) {
+  render(k0, x, z, h) {
     const s = this.seg, d = this.dyn, e = h + 40; let n = 0;
     for (let i = 0; i < s.length; i += 8) { const a = s[i] - x, b = s[i + 1] - z, c = s[i + 2] - x, f = s[i + 3] - z; if ((a > e && c > e) || (a < -e && c < -e) || (b > e && f > e) || (b < -e && f < -e)) continue; for (let k = 0; k < 8; k++) d[n++] = s[i + k]; }
-    this.g.instanceCount = n / 8; this.ib.clearUpdateRanges(); this.ib.addUpdateRange(0, n); this.ib.needsUpdate = true; this.uW.value.set(x, z, h); this.mat.uniforms.uPx.value = 2 * h / rt.width;
-    R.setRenderTarget(rt); R.setClearColor(0, 0); R.clear(); R.render(this.scene, fsCam);
+    this.g.instanceCount = n / 8; this.ib.clearUpdateRanges(); this.ib.addUpdateRange(0, n); this.ib.needsUpdate = true; this.uW.value.set(x, z, h); this.mat.uniforms.uPx.value = 2 * h / 2048;
+    R.setRenderTarget(this.RT, k0); R.setClearColor(0, 0); R.clear(); R.render(this.scene, fsCam);
   },
   update(c) { // kayan pencereler
     const a = G.uR0.value, b = G.uR1.value, ax = Math.round(c.x / 200) * 200, az = Math.round(c.z / 200) * 200, bx = Math.round(c.x / 1000) * 1000, bz = Math.round(c.z / 1000) * 1000;
-    if (Math.max(Math.abs(a.x - c.x), Math.abs(a.y - c.z)) > 380) { a.set(ax, az, 1600); this.render(this.R0, ax, az, 1600); }
-    else if (Math.max(Math.abs(b.x - c.x), Math.abs(b.y - c.z)) > 1800) { b.set(bx, bz, 9000); this.render(this.R1, bx, bz, 9000); }
+    if (Math.max(Math.abs(a.x - c.x), Math.abs(a.y - c.z)) > 380) { a.set(ax, az, 1600); this.render(0, ax, az, 1600); }
+    else if (Math.max(Math.abs(b.x - c.x), Math.abs(b.y - c.z)) > 1800) { b.set(bx, bz, 9000); this.render(1, bx, bz, 9000); }
   },
   lamps() {
     const extra = [], add = (x, z, h, col, I) => extra.push(x, Terrain.h(x, z) + h, z, .05, col, I);
@@ -179,15 +179,15 @@ const Trees = {
     const n = [0, 90, 170, 230][q], sp = 11; this.on = n > 0; if (!n) return; const g = new T3.InstancedBufferGeometry(), P = [], I = [], S = 5, rings = [[0, .02], [.16, .30], [.42, .5], [.74, .33], [1, 0]];
     rings.forEach(([y], j) => { for (let i = 0; i < S; i++) P.push(Math.cos(i / S * 6.283 + j * .6), j, Math.sin(i / S * 6.283 + j * .6)); }); for (let j = 0; j < 4; j++) for (let i = 0; i < S; i++) { const a = j * S + i, b = j * S + (i + 1) % S; I.push(a, a + S, b, b, a + S, b + S); }
     g.setAttribute('position', new T3.Float32BufferAttribute(P, 3)); g.setIndex(I); const id = new Float32Array(n * n * 2); for (let i = 0; i < n * n; i++) { id[i * 2] = i % n - n / 2; id[i * 2 + 1] = ((i / n) | 0) - n / 2; } g.setAttribute('iG', new T3.InstancedBufferAttribute(id, 2)); g.instanceCount = n * n;
-    this.mat = wmat(LIT + /* glsl */`in vec2 iG;out vec3 vW,vN,vC;out float vA;uniform vec2 uGr;uniform sampler2D tCI;
-      void main(){vec2 c=floor(uCam.xz/uGr.x)+iG;vec2 h=h22(c),h2=h22(c+71.3);vec2 p=(c+h)*uGr.x;vec2 uv=p/80000.+.5;vec4 m=textureLod(tMI,uv,0.);vec4 r=roads(p);
+    this.mat = wmat(LIT + /* glsl */`in vec2 iG;out vec3 vW,vN,vC;out float vA;uniform vec2 uGr;uniform highp sampler2DArray tCl;
+      void main(){vec2 c=floor(uCam.xz/uGr.x)+iG;vec2 h=h22(c),h2=h22(c+71.3);vec2 p=(c+h)*uGr.x;vec2 uv=p/80000.+.5;vec4 m=textureLod(tMk,vec3(uv,0.),0.);vec4 r=roads(p);
        float den=smoothstep(.15,.75,m.g)*.96+.045*(1.-m.g);den*=step(m.r,.3)*step(r.r,.15)*step(.5,max(abs(p.x+4638.)/760.,abs(p.y+3692.)/95.)-.5);float y=heightAt(p);den*=1.-smoothstep(1850.,2150.,y+h.x*200.);float d=length(p-uCam.xz);float fade=1.-smoothstep(uGr.x*uGr.y*.40,uGr.x*uGr.y*.5,d);
        float ex=step(h2.x,den)*fade;if(ex<.02){gl_Position=vec4(2,2,2,1);return;}
        float con=smoothstep(700.,1400.,y+(h2.y-.5)*700.);float H=mix(8.+7.*h.y,12.+12.*h.y,con)*(.5+.5*smoothstep(.1,.6,m.g))*ex;float R=mix(H*.46,H*.21,con);int j=int(position.y+.5);
        float Y[5]=float[5](0.,.16,.42,.74,1.);float B[5]=float[5](.06,.75,1.,.78,.0);float C[5]=float[5](.1,1.,.66,.33,.0);float rr=mix(B[j],C[j],con)*R*(.8+.4*h21(c+position.xz));
        vec3 q=vec3(position.x*rr,Y[j]*H,position.z*rr);vN=normalize(vec3(position.x,mix((Y[j]-.42)*2.2,.45,con),position.z));vA=mix(.35,1.,Y[j]);vW=vec3(p.x,y-.4,p.y)+q;
-       vec3 b=textureLod(tCI,uv,1.).rgb;b=b*b/2.6;vC=mix(b*1.25,mix(vec3(.040,.062,.018),vec3(.016,.034,.016),con),.6)*(.65+.7*h2.y);float line=snowLine();vC=mix(vC,vec3(.7,.74,.8),smoothstep(line,line+500.,y)*.65*Y[j]);
-       gl_Position=projectionMatrix*viewMatrix*vec4(curve(vW),1.);}`, LIT + `in vec3 vW,vN,vC;in float vA;out vec4 o;void main(){if(uDepthOnly>.5){o=vec4(1);return;}vec3 n=normalize(vN);vec4 r=roads(vW.xz);vec3 c=shade(vC*(.75+.5*texture(tN2,vW.xz/7.+vW.y/9.).g),n,vW,vA,0.);c+=vC*mix(LED,SOD,.5)*r.g*uLamp*1.6;o=vec4(c,1.);}`, { uniforms: { uGr: { value: new V2(sp, n) }, tCI: Terrain.u.tCI }, side: T3.DoubleSide });
+       vec3 b=textureLod(tCl,vec3(uv,0.),1.).rgb;b=b*b/2.6;vC=mix(b*1.25,mix(vec3(.040,.062,.018),vec3(.016,.034,.016),con),.6)*(.65+.7*h2.y);float line=snowLine();vC=mix(vC,vec3(.7,.74,.8),smoothstep(line,line+500.,y)*.65*Y[j]);
+       gl_Position=projectionMatrix*viewMatrix*vec4(curve(vW),1.);}`, LIT + `in vec3 vW,vN,vC;in float vA;out vec4 o;void main(){if(uDepthOnly>.5){o=vec4(1);return;}vec3 n=normalize(vN);vec4 r=roads(vW.xz);vec3 c=shade(vC*(.75+.5*texture(tN2,vW.xz/7.+vW.y/9.).g),n,vW,vA,0.);c+=vC*mix(LED,SOD,.5)*r.g*uLamp*1.6;o=vec4(c,1.);}`, { uniforms: { uGr: { value: new V2(sp, n) }, tCl: Terrain.u.tCl }, side: T3.DoubleSide });
     this.mesh = new T3.Mesh(g, this.mat); this.mesh.frustumCulled = false; this.mesh.layers.enable(1); this.mesh.renderOrder = -4.5; World.add(this.mesh);
   },
   update(agl) { if (this.on) this.mesh.visible = agl < 1500; }

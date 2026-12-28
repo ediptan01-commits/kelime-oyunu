@@ -13,12 +13,13 @@ html,body{height:100%;overflow:hidden;background:#0a1428;color:var(--ink);font:1
 canvas{display:block}
 #gl,#hud{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
 #hud{pointer-events:none}
+#warn{position:fixed;z-index:12;left:50%;top:12px;transform:translateX(-50%);width:min(620px,calc(100vw - 24px));background:#6d1f16;color:#fff;padding:12px 14px;border-radius:8px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;display:flex;gap:12px;align-items:start;-webkit-user-select:text;user-select:text}#warn[hidden]{display:none}#warn span{flex:1}#warn button{min-height:32px;font-weight:700}
 button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--sea);outline-offset:3px}
 #load{position:fixed;inset:0;z-index:9;display:grid;place-content:center;gap:18px;text-align:center;background:linear-gradient(#0a1428 0,#16305e 55%,#c0563f 92%,#f0a35c);transition:opacity 1.4s;padding:24px}
 #load b{font-size:clamp(34px,8vw,72px);font-weight:800;font-stretch:125%;line-height:1;letter-spacing:-.02em}
 #load div{height:3px;width:min(320px,70vw);margin:auto;background:rgba(255,255,255,.2)}#load i{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}
-.ready #load{opacity:0;pointer-events:none}#load.err{opacity:1}
+#load.done{opacity:0;visibility:hidden;pointer-events:none;transition:opacity 1.4s,visibility 0s 1.4s}#load.err{opacity:1;visibility:visible;pointer-events:auto;transition:none}
 .panel{position:fixed;z-index:3;transition:opacity .5s,visibility .5s}
 #title{inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:max(28px,env(safe-area-inset-top)) max(36px,env(safe-area-inset-right)) max(26px,env(safe-area-inset-bottom)) max(36px,env(safe-area-inset-left));background:linear-gradient(90deg,rgba(6,12,28,.72),rgba(6,12,28,.25) 48%,transparent 70%);overflow:auto;pointer-events:none}
 #title>*{pointer-events:auto}
@@ -40,6 +41,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .wx [aria-pressed=true]{color:var(--ink);font-weight:700;text-decoration:underline 3px var(--sea);text-underline-offset:7px}
 #keys{position:absolute;right:max(36px,env(safe-area-inset-right));bottom:26px;display:grid;grid-template-columns:auto auto;gap:5px 14px;font-size:14px;color:rgba(246,243,236,.9);text-shadow:0 1px 8px #061024}
 #keys b{text-align:right;font-weight:700}
+#pkeys{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:14px 0 4px;font-size:14px;color:rgba(246,243,236,.85)}#pkeys b{font-weight:700;color:var(--ink)}.touch #pkeys{display:none}
 #title #src{margin:0;position:absolute;right:max(36px,env(safe-area-inset-right));top:max(28px,env(safe-area-inset-top));max-width:44ch;font-size:13px;text-align:right;color:rgba(246,243,236,.72);text-shadow:0 1px 8px #061024}
 .fly #title{opacity:0;visibility:hidden}
 #top{top:max(10px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));display:flex;gap:2px;opacity:0;visibility:hidden}
@@ -72,6 +74,7 @@ select{min-height:44px;padding:0 10px;font-size:16px;background:var(--deep);bord
 <body>
 <canvas id="gl"></canvas><canvas id="hud"></canvas>
 <div id="load"><b>Bursa Semaları</b><div><i></i></div><span>Kabin hazırlanıyor</span></div>
+<div id="warn" role="alert" hidden><span></span><button type="button">Kapat</button></div>
 <main id="title" class="panel">
   <div><h1>Bursa<br>Semaları</h1><p>Gerçek Uludağ, gerçek sokaklar, 256 bin gerçek bina. Işıklar yansın istersen saati geceye çek.</p></div>
   <div>
@@ -101,6 +104,7 @@ select{min-height:44px;padding:0 10px;font-size:16px;background:var(--deep);bord
   <div class="tg" role="group" aria-label="Saat"><button type="button" data-hr="6.4">Gün doğumu</button><button type="button" data-hr="13">Öğle</button><button type="button" data-hr="17.75">Altın saat</button><button type="button" data-hr="18.75">Mavi saat</button><button type="button" data-hr="21.5">Gece</button></div>
   <div class="wx" role="group" aria-label="Hava"></div>
   <dl><dt>Seyir defteri</dt><dd id="found"></dd><dt>Zirve rotası, en iyi</dt><dd id="best"></dd><dt>En iyi iniş puanı</dt><dd id="land"></dd></dl>
+  <div id="pkeys"><b>W S / ↑ ↓</b><span>burun aşağı, yukarı</span><b>A D / ← →</b><span>yatış</span><b>Q E</b><span>dümen</span><b>Shift, Z</b><span>gaz artır, azalt</span><b>Boşluk</b><span>turbo</span><b>C</b><span>kamera</span><b>G, F</b><span>takım, flap</span><b>T, B</b><span>saat, hava</span><b>M</b><span>harita</span><b>K, P</b><span>sinema, fotoğraf</span></div>
   <div class="tg"><button type="button" id="bsnd">Ses</button><button type="button" id="bmus">Müzik</button><button type="button" id="binv">Ters dikey eksen</button><button type="button" id="bmf">Fareyle uçuş</button><button type="button" id="full">Tam ekran</button></div>
   <div class="tg" style="margin:8px 0 0"><label for="quality">Grafik</label><select id="quality"><option value="-1">Otomatik</option><option value="0">Düşük</option><option value="1">Orta</option><option value="2">Yüksek</option><option value="3">Ultra</option></select></div>
 </section></div>
