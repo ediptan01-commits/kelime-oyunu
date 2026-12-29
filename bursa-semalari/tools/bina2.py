@@ -4,9 +4,9 @@ LAT0,LON0=40.20,29.06; KX=111320*math.cos(math.radians(LAT0)); KY=111035.
 def sv(n,b): open('p/'+n,'wb').write(b); print(n,len(b)//1024,'KB')
 def defl(b): c=zlib.compressobj(9,zlib.DEFLATED,-15); return c.compress(b)+c.flush()
 P=lambda g:shapely.transform(shapely.from_wkb(g),lambda a:(a-[LON0,LAT0])*[KX,-KY])
-# 2. adım: kat sayısı tahmini, yola taşan parçaları kırp (python bina2.py parça toplam)
+# 2. adım: yola taşan parçaları kırp (python bina2.py parça toplam)
 # --- buildings
-b=pq.read_table('d/bld.parquet').to_pandas(); g=P(b.geometry); b['nm']=b.names.map(lambda x:(x or {}).get('primary') or '')
+b=pq.read_table('d/bldx.parquet').to_pandas(); g=P(b.geometry); b['nm']=b.names.map(lambda x:(x or {}).get('primary') or '')
 a=shapely.area(g); r=shapely.oriented_envelope(g)
 C=[]; 
 co=shapely.get_coordinates(shapely.get_exterior_ring(r)); n=shapely.get_num_coordinates(shapely.get_exterior_ring(r)); off=np.r_[0,np.cumsum(n)]
@@ -22,11 +22,10 @@ D=np.histogram2d(z,x,bins=400,range=[[-40000,40000]]*2,weights=np.minimum(a,900)
 iz=np.clip(((z+40000)/200).astype(int),0,399); ix=np.clip(((x+40000)/200).astype(int),0,399); den=D[iz,ix]
 rng=np.random.default_rng(7); u=rng.random(len(a))
 cls=b['class'].fillna('').values.astype(str)
-fl=np.where(a<60,1+u*1.2,np.where(a<110,1.4+u*1.8+den*7,np.where(a<200,1.9+u*2+den*10,2.4+u*2.4+den*12))); fl=np.where((a>170)&(a<900)&(den>.12)&(u>.93),fl+4,fl)
-old=(np.hypot(x-300,z-1700)<1300); fl=np.where(old,np.minimum(fl,4.4),fl)
-h=np.clip(np.round(fl),1,14)*3.1
-ind=(a>1400)|np.isin(cls,['industrial','warehouse','greenhouse','retail']); h=np.where(ind,8+u*5,h)
-h=np.where(np.isin(cls,['apartments']),np.maximum(h,5*3.1+np.round(u*4)*3.1),h); h=np.where(np.isin(cls,['house','detached']),np.minimum(h,7),h)
+ht=b.ht.values # ölçüme dayalı yükseklik (yuk5_birlestir.py)
+h=np.clip(np.round(ht/3.1),1,25)*3.1
+ind=(a>1400)|np.isin(cls,['industrial','warehouse','greenhouse','retail']); h=np.where(ind,np.clip(ht,5,14),h)
+h=np.where(np.isin(cls,['house','detached']),np.minimum(h,7),h)
 h=np.where(np.isin(cls,['roof','shelter','shed']),4,h)
 h=np.where(b.num_floors.notna(),b.num_floors.fillna(0)*3.1,h); h=np.where(b.height.notna(),b.height.fillna(0),h)
 tall=np.where((b.height.fillna(0)>=100)&(a<1500))[0]; print('chimneys',[(round(x[i]),round(z[i]),float(h[i]),round(a[i])) for i in tall])

@@ -148,7 +148,7 @@ const Buildings = {
       }
     }
     this.grid = new Grid(50).fill(n, i => { const o = i * 7; if (!all[o + 4]) return null; const e = Math.hypot(all[o + 4], all[o + 5]) / 2; return [all[o] - e, all[o + 2] - e, all[o] + e, all[o + 2] + e]; });
-    await step('305 bin bina parçası yerleştiriliyor');
+    await step('414 bin bina parçası yerleştiriliyor');
   },
   // (x,z,r) dairesi binaya giriyorsa f(nx,nz,derinlik,yükseklik)
   hit(x, z, r, f) { const A = this.all; this.grid.each(x - r, z - r, x + r, z + r, i => { const o = i * 7, c = Math.cos(A[o + 3]), s = Math.sin(A[o + 3]), dx = x - A[o], dz = z - A[o + 2], u = c * dx + s * dz, v = -s * dx + c * dz, W = A[o + 4] / 2, D = A[o + 5] / 2, qu = clamp(u, -W, W), qv = clamp(v, -D, D); let nu = u - qu, nv = v - qv, d = Math.hypot(nu, nv), p; if (d > r) return; if (d > 1e-4) { nu /= d; nv /= d; p = r - d; } else { const a = W - Math.abs(u), b = D - Math.abs(v); if (a < b) { nu = Math.sign(u) || 1; nv = 0; p = a + r; } else { nu = 0; nv = Math.sign(v) || 1; p = b + r; } } f(c * nu - s * nv, s * nu + c * nv, p, A[o + 1] + A[o + 6], i); }); },

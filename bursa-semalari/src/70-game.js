@@ -158,7 +158,7 @@ const Game = {
     this.on = true; this.paused = this.photo = this.sinema = false; document.body.className = 'fly' + (Input.touch ? ' touch' : ''); Snd.start(); Input.k = {}; Input.used = 0; Input.focus(); Cam.mode = 0; Cam.yaw = Cam.pit = 0; this.mode = mode; this.T = this.C = null; this.skip.clear(); Nav.clear(); Marker.hide(); Drive.pass = false; Drive.nit = 1; Drive.lights = true; Car.setPaint(Car.paint, mode === 'taksi');
     if (mode === 'taksi') { this.spot(-60, 1560, 1.6); this.T = { n: 0, cash: 0, st: 0 }; this.fare(); }
     else if (mode === 'zirve') { const b = PLACES.find(p => p.id === 'oteller').s, a = Roads.nearest(1979, 3202, 600), r = Nav.path(a, b); const u0 = Math.max(0, r.L - 9000), q = r.at(u0), q2 = r.at(u0 + 8), h = Math.atan2(q2[0] - q[0], -(q2[1] - q[1])), n = Roads.nearest(q[0], q[1], 60); Drive.onRoad(n, h); const dx = n.dx * Math.sin(h) - n.dz * Math.cos(h); if (dx < 0) Drive.set(q[0], q[1], h); Nav.r = r; r.u = u0; r.name = 'Oteller Bölgesi'; r.tx = b.x; r.tz = b.z; r.o = {}; r.away = 0; Nav.rb = -9; this.C = { t: 0, cd: 3.6, u0, L: r.L - u0, i: 0, N: 8, sp: [] }; Marker.at(b.x, b.z, 5); }
-    else { this.spot(330, 1905, -1.5); this.nextPlace(); } this.flash(); UI.sync();
+    else { this.spot(228, 1830, 1.65); this.nextPlace(); } this.flash(); UI.sync();
   },
   spot(x, z, h) { const n = Roads.nearest(x, z, 500); Drive.onRoad(n, h); },
   goto(x, z) { const n = Roads.nearest(x, z, 4000); if (!n) return; Drive.onRoad(n, Drive.hdg); this.flash(); if (Nav.r && !this.C) { const r = Nav.r; Nav.go(r.tx, r.tz, r.name, Drive, r.o); } },

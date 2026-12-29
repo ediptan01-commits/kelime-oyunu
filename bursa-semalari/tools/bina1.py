@@ -2,7 +2,7 @@
 import sys, numpy as np, shapely, math, pyarrow.parquet as pq
 part,N=int(sys.argv[1]),int(sys.argv[2])
 LAT0,LON0=40.20,29.06; KX=111320*math.cos(math.radians(LAT0)); KY=111035.
-b=pq.read_table('d/bld.parquet',columns=['geometry']).to_pandas(); g=shapely.transform(shapely.from_wkb(b.geometry),lambda a:(a-[LON0,LAT0])*[KX,-KY]); A=shapely.area(g)
+b=pq.read_table('d/bldx.parquet',columns=['geometry']).to_pandas(); g=shapely.transform(shapely.from_wkb(b.geometry),lambda a:(a-[LON0,LAT0])*[KX,-KY]); A=shapely.area(g)
 r=shapely.oriented_envelope(g); co=shapely.get_coordinates(shapely.get_exterior_ring(r)); n=shapely.get_num_coordinates(shapely.get_exterior_ring(r)); off=np.r_[0,np.cumsum(n)]
 p0,p1,p2=co[off[:-1]],co[off[:-1]+1],co[off[:-1]+2]; cx=(p0+p2)/2; e1=p1-p0; e2=p2-p1; w=np.hypot(*e1.T); d=np.hypot(*e2.T); an=np.arctan2(e1[:,1],e1[:,0]); f=A/np.maximum(w*d,1e-6)
 def big(M): # en büyük dolu dikdörtgen

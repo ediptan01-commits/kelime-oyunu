@@ -83,7 +83,7 @@ for (j,e),L in row.items():
     if any(cat[i] not in UP or True for i in g0): shop[j]=True
 print('tabela',len(out),'dukkanli bina',shop.sum())
 # gerçek apartman, site, okul ve kurum adları (bina kaydından ve yer kaydından)
-b=pq.read_table('d/bld.parquet',columns=['names','class','geometry']).to_pandas(); bn=np.array([(v or {}).get('primary') or '' for v in b.names]); AP=r'(?i)\\bapt?\\b|apart|sitesi|\\bsite\\b|blok|konut|rezidans|evleri|plaza'.replace('\\\\','\\')
+b=pq.read_table('d/bldx.parquet',columns=['names','class','geometry']).to_pandas(); bn=np.array([(v or {}).get('primary') or '' for v in b.names]); AP=r'(?i)\\bapt?\\b|apart|sitesi|\\bsite\\b|blok|konut|rezidans|evleri|plaza'.replace('\\\\','\\')
 t2=pq.read_table('d/pl2.parquet').to_pandas(); t2['n']=[v['primary'] for v in t2.names]; t2=t2[t2.n.str.contains(AP)&t2.basic_category.isin(['condominium','real_estate_service','housing_or_property_service','lodging','apartment'])&~t2.n.str.contains('(?i)şantiye|emlak|inşaat|satış|yönetim|armutlu')]
 ctr=shapely.get_coordinates(shapely.centroid(shapely.from_wkb(b.geometry[bn!='']))); c2_=shapely.get_coordinates(shapely.from_wkb(t2.geometry)); AL=[]
 for (lo,la),n_,cl in list(zip(ctr,bn[bn!=''],b['class'][bn!='']))+[(p,n_,'apartments') for p,n_ in zip(c2_,t2.n)]:

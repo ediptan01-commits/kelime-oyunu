@@ -8,7 +8,7 @@ Tarayıcıda çalışan, tek dosyalık bir Bursa araba oyunu. `bursa-semalari.ht
 - `src/`: kaynak kod. Araba `50-car.js`, trafik ve yol tarifi `55-street.js`, yayalar `56-people.js`, ağaç ve çimen `47-flora.js`, sürüş ve kipler `70-game.js`
 - `data/`: gömülen veri
 - `build.mjs`: `node build.mjs` ile tek dosyayı yeniden üretir
-- `tools/`: ham haritalardan `data/` üreten Python betikleri. Hazırlandıkları klasöre göre yazıldılar, tekrar çalıştırmak için yolları düzenlemek gerekir. Yolları `roads.py`, bina hatlarını, tabelaları ve apartman adlarını `bina1.py`, `bina2.py`, `bina3.py`, park, ağaç ve mahalle katmanlarını `arazi.py`, PBR malzemelerini (renk, yükseklik, normal, pürüzlülük, girinti gölgesi) `doku_indir.py` ve `doku.py` hazırlar.
+- `tools/`: ham haritalardan `data/` üreten Python betikleri. Hazırlandıkları klasöre göre yazıldılar, tekrar çalıştırmak için yolları düzenlemek gerekir. Yolları `roads.py`, eksik binaları ve bina yüksekliklerini `yuk0_indir.py`–`yuk5_birlestir.py`, bina hatlarını, tabelaları ve apartman adlarını `bina1.py`, `bina2.py`, `bina3.py`, park, ağaç ve mahalle katmanlarını `arazi.py`, PBR malzemelerini (renk, yükseklik, normal, pürüzlülük, girinti gölgesi) `doku_indir.py` ve `doku.py` hazırlar.
 
 ## Kontroller
 
@@ -32,7 +32,7 @@ Telefonda dokunmatik kumanda çıkar, oyun kolu da çalışır.
 
 ## Veri kaynakları
 
-Arazi: Copernicus / AWS Terrain Tiles. Görüntü: Sentinel-2 ve ESA WorldCover 2021. Yol, bina ve işletme adları: Overture Maps, © OpenStreetMap katkıcıları (ODbL). Yüzey dokuları: Poly Haven (CC0). Yazı tipi: Archivo (OFL). 3B: three.js (MIT).
+Arazi: Copernicus / AWS Terrain Tiles. Görüntü: Sentinel-2 ve ESA WorldCover 2021. Yol, bina ve işletme adları: Overture Maps, © OpenStreetMap katkıcıları (ODbL). Overture'da bulunmayan binalar ve bina yükseklikleri: 3D-GloBFP, Che ve ark. 2024 (CC BY 4.0, zenodo.org/records/11391077; yükseklikler ayarlandı); GHSL GHS-BUILT-H R2023A, Avrupa Komisyonu JRC. Yüzey dokuları: Poly Haven (CC0). Yazı tipi: Archivo (OFL). 3B: three.js (MIT).
 
 ## Performans notları
 
