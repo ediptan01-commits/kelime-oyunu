@@ -29,10 +29,11 @@ const Terrain = {
     const t = new T3.DataArrayTexture(a, n, n, im.length); t.format = T3.RGBAFormat; t.minFilter = T3.LinearMipmapLinearFilter; t.magFilter = T3.LinearFilter; t.generateMipmaps = true; t.anisotropy = Main.an; t.onUpdate = () => { t.image.data = null; t.onUpdate = null; }; t.needsUpdate = true; return t;
   },
   // 3×3 fotoğraf paftası → 9 katmanlı dizi (RGB renk oranı, A yükseklik)
-  photo(im, hi) {
-    const n = Main.q > 1 ? 1024 : 512, a = new Uint8Array(n * n * 36), cv = document.createElement('canvas'); cv.width = cv.height = n; const c = cv.getContext('2d', { willReadFrequently: true }), s = im.width / 3; c.imageSmoothingQuality = 'high';
-    for (let i = 0; i < 9; i++) { const o = i * n * n * 4; c.drawImage(im, i % 3 * s, (i / 3 | 0) * s, s, s, 0, 0, n, n); a.set(c.getImageData(0, 0, n, n).data, o); c.drawImage(hi, i % 3 * s, (i / 3 | 0) * s, s, s, 0, 0, n, n); const d = c.getImageData(0, 0, n, n).data; for (let k = 0; k < d.length; k += 4) a[o + k + 3] = d[k]; }
-    const t = new T3.DataArrayTexture(a, n, n, 9); t.format = T3.RGBAFormat; t.wrapS = t.wrapT = T3.RepeatWrapping; t.minFilter = T3.LinearMipmapLinearFilter; t.magFilter = T3.LinearFilter; t.generateMipmaps = true; t.anisotropy = Main.an; t.onUpdate = () => { t.image.data = null; t.onUpdate = null; }; t.needsUpdate = true; return t;
+  photo(im, hi, nx, ny, ra) {
+    const n = Main.q > 1 ? 1024 : 512, a = new Uint8Array(n * n * 96), cv = document.createElement('canvas'); cv.width = cv.height = n; const c = cv.getContext('2d', { willReadFrequently: true }), s = im.width / 4; c.imageSmoothingQuality = 'high';
+    const get = (m, x, y, w) => { c.drawImage(m, x, y, w, w, 0, 0, n, n); return c.getImageData(0, 0, n, n).data; }, put = (d, o) => { for (let k = 0; k < d.length; k += 4) a[o + k] = d[k]; }, r = ra.width / 4;
+    for (let i = 0; i < 12; i++) { const o = i * n * n * 4, p = o + n * n * 48, x = i % 4, y = i >> 2; a.set(get(im, x * s, y * s, s), o); put(get(hi, x * s, y * s, s), o + 3); put(get(nx, x * s, y * s, s), p); put(get(ny, x * s, y * s, s), p + 1); put(get(ra, x * r, y * r, r), p + 2); put(get(ra, x * r, (y + 3) * r, r), p + 3); }
+    const t = new T3.DataArrayTexture(a, n, n, 24); t.format = T3.RGBAFormat; t.wrapS = t.wrapT = T3.RepeatWrapping; t.minFilter = T3.LinearMipmapLinearFilter; t.magFilter = T3.LinearFilter; t.generateMipmaps = true; t.anisotropy = Main.an; t.onUpdate = () => { t.image.data = null; t.onUpdate = null; }; t.needsUpdate = true; return t;
   },
   // çizilen üçgenin tam yüksekliği: tekerlek zemine otursun
   g(x, z) { const u = x / 5, v = z / 5, i = Math.floor(u), j = Math.floor(v), f = u - i, g = v - j, X = i * 5, Z = j * 5, b = this.h(X + 5, Z), c = this.h(X, Z + 5); if (f + g < 1) { const a = this.h(X, Z); return a + (b - a) * f + (c - a) * g; } const d = this.h(X + 5, Z + 5); return d + (c - d) * (1 - f) + (b - d) * (1 - g); },
@@ -55,7 +56,7 @@ const Terrain = {
     const [ci, cc, co, mi, mo] = await Promise.all(['cin', 'ccity', 'cout', 'mask', 'masko'].map(k => Data.image(k))); this.img = ci;
     const cv = document.createElement('canvas'); cv.width = cv.height = 1024; const c = cv.getContext('2d', { willReadFrequently: true }); c.drawImage(mi, 0, 0, 1024, 1024); this.M = c.getImageData(0, 0, 1024, 1024).data;
     c.drawImage(mo, 0, 0, 1024, 1024); this.MO = c.getImageData(0, 0, 1024, 1024).data;
-    G.tMk.value = this.stack(mi, mo, await Data.image('kul')); this.u = { tCl: { value: this.stack(ci, co) }, tCC: { value: this.tex(cc) } }; G.tPh.value = this.photo(...await Promise.all([Data.image('foto'), Data.image('fotoh')])); await step('Uydu görüntüsü seriliyor');
+    G.tMk.value = this.stack(mi, mo, await Data.image('kul')); this.u = { tCl: { value: this.stack(ci, co) }, tCC: { value: this.tex(cc) } }; G.tPh.value = this.photo(...await Promise.all([...['foto', 'fotoh', 'fotonx', 'fotony', 'fotor'].map(k => Data.image(k))])); await step('Uydu görüntüsü seriliyor');
   },
   noise() { // döşenebilir 2B gürültü: R fbm, G hücre, B ince, A fbm2
     this.n2 = new T3.WebGLRenderTarget(512, 512, { wrapS: T3.RepeatWrapping, wrapT: T3.RepeatWrapping, generateMipmaps: true, minFilter: T3.LinearMipmapLinearFilter, depthBuffer: false, anisotropy: 8 });
@@ -112,7 +113,7 @@ const Terrain = {
         float px=max(length(dFdx(p)),length(dFdy(p)))*.6;vec4 rd=ko<1.?roadsG(p,px):vec4(0);wm*=1.-rd.r;
         float lum=dot(a,vec3(.3,.6,.1));a=max(mix(vec3(lum),a,1.35),vec3(.004));
         float nf=exp(-dist/2600.),mf=exp(-dist/16000.);bool B1=dist<9000.,B2=dist<42000.;vec4 d1=vec4(.5),d2=vec4(.5),d3=TG(tN2,p,4100.);if(B1)d1=TG(tN2,p,46.);if(B2)d2=TG(tN2,p,390.);
-        float tree=smoothstep(.25,.8,m.g);
+        float tree=smoothstep(.25,.8,m.g),ro=.92,mao=1.;
         a*=mix(1.,.62+.76*d1.r,nf*.9)*mix(1.,.7+.6*d2.r,mf*.8);
         // orman örtüsü
         float crown=.45;if(tree>.01&&dist<24000.)crown=TG(tN2,p,170.).g;a*=mix(1.,.45+.85*crown,tree*exp(-dist/7000.));a=mix(a,a*vec3(.80,.95,.72),tree*.5);
@@ -131,22 +132,25 @@ const Terrain = {
           vec3 gr=mix(mix(a,mix(vec3(.15,.132,.108),vec3(.215,.192,.158),e2.r),.35+.35*urb)*g3.rgb,vec3(.112,.128,.046)*(.72+.5*e1.b)*g2.rgb,gm);float gl=gm>.5?2.:3.;if(lf>.02){vec4 g4=ph(p/1.9,4.);lf=smoothstep(.15,.75,lf+(g4.a-.5)*.35);gr=mix(gr,vec3(.105,.078,.046)*g4.rgb,lf);if(lf>.5)gl=4.;}gr*=.78+.44*e2.g;
           {float hw=max(pP,smoothstep(.38,.56,TG(tN2,p,37.).r*.6+e2.r*.4)*yd*.95);if(hw>.01){float kd=smoothstep(.47,.53,TG(tN2,p,260.).g);vec3 hs=mix(vec3(.235,.225,.21)*ph(p/3.6,5.).rgb*ph(p/3.4,0.).rgb,vec3(.25,.235,.215)*ph(p/1.75,1.).rgb,kd)*(.8+.4*e2.g);gr=mix(gr,hs,hw);if(hw>.5)gl=kd>.5?1.:0.;}}
           if(sP>.01)gr=mix(gr,vec3(.065,.135,.045)*mix(vec3(1),g2.rgb,.4),sP);
-          a=mix(a,mix(gr,a,sn),nr*(1.-sn*.8));if(dist<55.){float k=gl>3.5?1.9:gl>2.5?3.3:gl>1.5?2.4:gl>.5?1.75:3.4;vec2 q=p/k;vec2 gb=phB(q,gl,gl>2.5&&gl<3.5?g3.a:gl>1.5&&gl<2.5?g2.a:ph(q,gl).a);n=normalize(n-vec3(gb.x,0.,gb.y)*2.4*(1.-rs)*(1.-sn)*smoothstep(55.,25.,dist)*step(.0,-sd-2.*urb));}}
+          a=mix(a,mix(gr,a,sn),nr*(1.-sn*.8));if(dist<55.){float k=gl>3.5?1.9:gl>2.5?3.3:gl>1.5?2.4:gl>.5?1.75:3.4;vec4 pb=pm(p/k,gl);float kk=(1.-rs)*(1.-sn)*smoothstep(55.,25.,dist)*step(.0,-sd-2.*urb);n=normalize(n+vec3(pb.x,0.,pb.y)*1.25*kk);ro=mix(ro,pb.z,kk);mao=mix(1.,pb.w,kk);}}
         // kaldırım, bordür, banket
-        if(sd>-4.5){float wk=urb*(1.-smoothstep(1.95-px,2.05+px,-sd))*(1.-rs);vec2 tq=p/1.75;vec4 pt=ph(tq,1.);vec3 pv=mix(vec3(.265,.252,.232),vec3(.285,.165,.125),step(.62,h21(floor(p/90.)))*.8)*pt.rgb*(.85+.3*e2.r);if(dist<45.&&wk>.3){vec2 q=phB(tq,1.,pt.a);n=normalize(n-vec3(q.x,0.,q.y)*2.2*(1.-sn*.85)*smoothstep(45.,20.,dist));}a=mix(a,mix(pv,a,sn*.85),wk);
+        if(sd>-4.5){float wk=urb*(1.-smoothstep(1.95-px,2.05+px,-sd))*(1.-rs);vec2 tq=p/1.75;vec4 pt=ph(tq,1.);vec3 pv=mix(vec3(.265,.252,.232),vec3(.285,.165,.125),step(.62,h21(floor(p/90.)))*.8)*pt.rgb*(.85+.3*e2.r);ro=mix(ro,.80,wk);if(dist<45.&&wk>.3){vec4 q=pm(tq,1.);float kk=(1.-sn*.85)*smoothstep(45.,20.,dist);n=normalize(n+vec3(q.x,0.,q.y)*1.5*kk);ro=mix(ro,q.z*.88,kk);mao=mix(1.,q.w,kk);}a=mix(a,mix(pv,a,sn*.85),wk);
           float cb=urb*smoothstep(.36+px,.20,-sd)*(1.-rs);a=mix(a,vec3(.44,.43,.405)*(nr>0.?ph(p/1.3,5.).rgb*ph(p/3.4,0.).rgb:vec3(1)),cb*(1.-sn*.8));a*=1.-.45*urb*smoothstep(.10+px,.0,abs(sd+.0))*(1.-smoothstep(.1,.5,px));
           float bk=(1.-urb)*smoothstep(1.7,.2,-sd)*(1.-rs);a=mix(a,vec3(.20,.18,.15)*(.55+.9*e1.b),bk*.8*(1.-sn));}
         // asfalt
-        if(rs>0.){vec3 as=vec3(.112,.109,.106);if(nr>0.){vec4 gn=ph(p/3.4,0.);if(dist<38.){vec2 q=phB(p/3.4,0.,gn.a);n=normalize(n-vec3(q.x,0.,q.y)*1.1*rs*smoothstep(38.,15.,dist)*(1.-uWet*.8)*(1.-sn*.85));}float pt=smoothstep(.60,.63,TG(tN2,p,31.).r)*smoothstep(.4,.7,h21(floor(p/17.)));float ck=smoothstep(.011,.0,abs(TG(tN2,p,7.7).r-.5))*smoothstep(.52,.74,e2.a);
-            as*=mix(vec3(1),gn.rgb*(.82+.36*e2.r)*(1.-.32*pt)*(1.-.42*ck),nr);as*=1.+.35*smoothstep(1.4,.2,sd)*nr;puddle=smoothstep(.56,.66,e2.a+.12*smoothstep(1.5,.0,sd))*nr;}
-          else as*=.8+.4*d1.b;a=mix(a,mix(as,a,sn*.5),rs*.96);float me=clamp(px*1.7,.03,.3),mk=mix(rd.a*.75,smoothstep(.5-me,.5+me,rd.a),1.-smoothstep(35.,85.,dist))*(.62+.5*smoothstep(.25,.5,TG(tN2,p,1.3).b));a=mix(a,vec3(.60)*(.80+.3*e1.r),sat(mk)*rs*(1.-sn*.7));}
-        a*=mix(1.,mix(.6,.42,rs),uWet*(1.-sn));
+        if(rs>0.){vec3 as=vec3(.112,.109,.106);if(nr>0.){vec4 gn=ph(p/3.4,0.);ro=mix(ro,.80,rs);if(dist<38.){vec4 q=pm(p/3.4,0.);float kk=rs*smoothstep(38.,15.,dist);n=normalize(n+vec3(q.x,0.,q.y)*1.5*kk*(1.-uWet*.8)*(1.-sn*.85));ro=mix(ro,q.z*.86,kk);mao=mix(mao,q.w,kk);}float pt=smoothstep(.60,.63,TG(tN2,p,31.).r)*smoothstep(.4,.7,h21(floor(p/17.)));float ck=smoothstep(.011,.0,abs(TG(tN2,p,7.7).r-.5))*smoothstep(.52,.74,e2.a);
+            as*=mix(vec3(1),gn.rgb*(.82+.36*e2.r)*(1.-.32*pt)*(1.-.42*ck),nr);as*=1.+.35*smoothstep(1.4,.2,sd)*nr;ro-=.10*pt*rs;puddle=smoothstep(.56,.66,e2.a+.12*smoothstep(1.5,.0,sd))*nr;}
+          else as*=.8+.4*d1.b;a=mix(a,mix(as,a,sn*.5),rs*.96);float me=clamp(px*1.7,.03,.3),mk=mix(rd.a*.75,smoothstep(.5-me,.5+me,rd.a),1.-smoothstep(35.,85.,dist))*(.62+.5*smoothstep(.25,.5,TG(tN2,p,1.3).b));{float mw=sat(mk)*rs*(1.-sn*.7);a=mix(a,vec3(.60)*(.80+.3*e1.r),mw);ro=mix(ro,.52,mw);}}
+        a*=mix(1.,mix(.6,.42,rs),uWet*(1.-sn));ro=mix(ro,mix(ro*.62,mix(.38,.08,puddle),rs),uWet*(1.-sn));ro=mix(ro,.60,sn);
         float nl=max(dot(n,uKeyDir),0.);if(nl>0.&&dist<900.)sh*=nearShadow(vW,vec3(0,1,0));
         // arabanın gölgesi ve altındaki karanlık
         float ca=1.;if(dist<60.){vec2 cd=vec2(sin(uCarS.w),-cos(uCarS.w)),cr=vec2(-cd.y,cd.x);vec3 q=vW+uKeyDir*((uCarS.y+.62-vW.y)/max(uKeyDir.y,.12))-uCarS.xyz;vec2 l=abs(vec2(dot(q.xz,cr),dot(q.xz,cd)))-vec2(.62,1.85);float k=length(max(l,0.))+min(max(l.x,l.y),0.);sh*=1.-.92*smoothstep(.30,-.02,k);
           q=vW-uCarS.xyz;l=abs(vec2(dot(q.xz,cr),dot(q.xz,cd)))-vec2(.66,1.9);k=length(max(l,0.));ca=1.-.86*exp(-k*4.2)*smoothstep(1.2,.0,uCarS.y-vW.y);}
         vec3 kl=uKeyE*keyTr(vW.y);
-        vec3 c=a/PI*kl*nl*sh+a*amb(n)*mix(.45,1.,ao)*ca;c+=a*headL(vW,vec3(0,1,0));
+        vec3 hd=headL(vW,vec3(0,1,0)),F0=vec3(.04);float nv=abs(dot(n,V))+1e-3,a2=ro2(ro,n);
+        vec3 c=a/PI*kl*nl*sh+a*amb(n)*mix(.45,1.,ao)*ca*mao;c+=a*hd;
+        if(nl*sh>0.)c+=min(kl*nl*sh*ggx(n,-V,uKeyDir,a2,F0),vec3(40.))*mix(.25,.70,nr);if(hd.r>.001){float hw=uWet*rs;c+=min(hd*PI*ggx(normalize(mix(vec3(0,1,0),n,smoothstep(45.,12.,dist))),-V,normalize(uHead.xyz-vW),max(a2,mix(.35,.04,hw)),F0),hd*mix(.06,.5,hw));}
+        if(dist<1500.){vec3 er=reflect(V,n);er.y=abs(er.y);c+=envL(er,ro,.4*urb)*envF(F0,ro,nv)*spO(nv,mao*mix(.6,1.,ao),ro)*ca*(1.-uWet*rs*.8)*mix(.25,1.,nr)*smoothstep(1500.,500.,dist);}
         c+=sn*(1.-ao*.6)*.02*amb(vec3(0,1,0));
         c+=a*flashL(vW)*(.3+.7*max(dot(n,normalize(uFlash.xyz-vW)),0.));
         if(uLamp>.01){vec3 lc=mix(LED,SOD,rd.b/max(rd.g,.02));c+=(min(a,vec3(.30))*.8+.012)*(1.-.45*uWet*rs)*lc*rd.g*uLamp*ca*mix(1.1,.72,smoothstep(3000.,14000.,dist));

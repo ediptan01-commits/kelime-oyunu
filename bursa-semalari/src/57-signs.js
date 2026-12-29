@@ -23,7 +23,7 @@ const Signs = {
         else if(t<1.5||t>3.5){float y=u.y*vB.y,x=u.x*vB.x;if(f&&y>1.98){a=slot(vec2(u.x,(y-1.98)/.37),.5);em=a*sat(uLit*3.)*.35;}
           else if(f){float e=min(min(x,vB.x-x),1.98-y),m=abs(x-vB.x*.62);vec3 c=s<.4?vec3(.30,.30,.29):s<.7?vec3(.10,.055,.03):vec3(.035,.045,.05);float gl=step(.07,e)*step(.045,m)*step(.62,y);float br=step(abs(fract(x/.16)-.5)*.16,.011)*step(.3,s);gl*=1.-br;a=mix(c*(y<.62?.8:1.),vec3(.02,.024,.026),gl);sp=gl;a=mix(a,vec3(.5),step(abs(x-vB.x*.55),.018)*step(abs(y-1.02),.16));em=gl*vec3(1.,.72,.42)*step(.45,fract(s*7.))*uLit*.55;}else a=vec3(.25);}
         else if(t<2.5){a=f?slot(u,.45):vec3(.3);sp=.15;}else a=vec3(.20,.21,.22);
-        o=vec4(shade(a,n,vW,.85,sp)+em+a*mix(LED,SOD,r.b/max(r.g,.02))*r.g*uLamp*.30,1.);}`, { uniforms: { tSg: { value: t }, uSl: { value: new V2(rows, 0) } } })); M.frustumCulled = false; M.renderOrder = -4.2; World.add(M);
+        gRo=t<.5?.34:t<1.5||t>3.5?.42:t<2.5?.30:.46;gMe=t>2.5&&t<3.5?.75:0.;o=vec4(shade(a,n,vW,.85,sp)+em+a*mix(LED,SOD,r.b/max(r.g,.02))*r.g*uLamp*.30,1.);}`, { uniforms: { tSg: { value: t }, uSl: { value: new V2(rows, 0) } } })); M.frustumCulled = false; M.renderOrder = -4.2; World.add(M);
   },
   // yazıyı göze çiz
   draw(slot, e) {

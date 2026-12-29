@@ -43,8 +43,12 @@ const COMMON = /* glsl */`
 #define FC gl_FragCoord
 #else
 #define FC vec4(0.)
+#define DXY(n) 0.
 #endif
 #define PI 3.14159265359
+#ifndef DXY
+#define DXY(n) (dot(dFdx(n),dFdx(n))+dot(dFdy(n),dFdy(n)))
+#endif
 #define sat(x) clamp(x,0.,1.)
 uniform float uTime,uOver,uHaze,uKeySun,uShOn,uLamp,uLit,uSnow,uWet,uCType,uMist,uFrame;
 uniform vec3 uCam,uF,uR,uU,uSunDir,uMoonDir,uSunE,uMoonE,uKeyDir,uKeyE,uNightSky,uR0,uR1,uR2,uHeadD;
@@ -99,9 +103,9 @@ float bil(highp sampler2D t,vec2 u){vec2 i=floor(u),f=u-i;ivec2 m=textureSize(t,
 float heightAt(vec2 p){float e=max(abs(p.x),abs(p.y));float a=0.,b=0.,k=smoothstep(37000.,39900.,e);
  if(k<1.)a=bil(tHI,(p/80000.+.5)*2048.-.5);if(k>0.)b=bil(tHO,(p/320000.+.5)*512.-.5);return mix(a,b,k);}
 // yol pencereleri: 0 ve 1 yakın (R: kenara işaretli uzaklık), 2 ve 3 uzak (R: asfalt oranı); G ışık, B sıcaklık, A çizgi
-// fotoğraf dokuları (Poly Haven, CC0): RGB ortalamaya oran, A yükseklik. 0 asfalt 1 kilit taşı 2 çim 3 toprak 4 yaprak 5 sıva 6 kiremit 7 kabuk 8 kaya
+// fotoğraf dokuları (Poly Haven, CC0): RGB ortalamaya oran, A yükseklik. 0 asfalt 1 kilit taşı 2 çim 3 toprak 4 yaprak 5 sıva 6 kiremit 7 kabuk 8 kaya 9 tuğla 10 beton 11 oluklu sac; +12: normal xy, pürüzlülük, girinti gölgesi
 vec4 ph(vec2 q,float l){vec4 t=texture(tPh,vec3(q,l));t.rgb*=t.rgb*4.;return t;}
-vec2 phB(vec2 q,float l,float h){return vec2(texture(tPh,vec3(q+vec2(.003,0),l)).a,texture(tPh,vec3(q+vec2(0,.003),l)).a)-h;}
+vec4 pm(vec2 q,float l){vec4 t=texture(tPh,vec3(q,l+12.));t.xy=t.xy*2.-1.004;return t;}
 float rdD(float r){float w=(r-.5)*1.684211;return 1.5*w/max(1.-abs(w),.02);}float rdC(float r,float f){return smoothstep(-f,f,rdD(r));}
 vec4 roads(vec2 p){vec4 r=texture(tRd,vec3(p/80000.+.5,3.));vec2 a=(p-uR2.xy)/uR2.z;r=mix(texture(tRd,vec3(a*.5+.5,2.)),r,smoothstep(.85,.98,max(abs(a.x),abs(a.y))));
  a=(p-uR1.xy)/uR1.z;vec4 q=texture(tRd,vec3(a*.5+.5,1.));q.r=rdC(q.r,.6);r=mix(q,r,smoothstep(.85,.98,max(abs(a.x),abs(a.y))));
@@ -111,6 +115,16 @@ vec3 headL(vec3 P,vec3 n){if(uHead.w<.01)return vec3(0);vec3 d=P-uHead.xyz;float
  float x=dot(d,r)/f,y=(d.y-uHeadD.y)/f;float b=exp(-x*x*7.)*smoothstep(.035+.05*sat(x),-.03,y)*exp(-y*y*9.)+.05*exp(-(x*x+y*y)*5.);return vec3(1.,.91,.74)*uHead.w*b*(.25+.75*max(dot(n,-d),0.))*42./(14.+l*l*.16)*smoothstep(150.,60.,l);}
 float cityGlow(vec2 p,float l){vec2 u=p/80000.+.5;float e=max(abs(p.x),abs(p.y));float g=textureLod(tRd,vec3(u,3.),l).g*(1.-smoothstep(37000.,40000.,e));
  return g+textureLod(tMk,vec3(p/320000.+.5,1.),max(l-2.,0.)).b*.30*smoothstep(36000.,40000.,e);}
+// ── PBR: Cook-Torrance, GGX dağılımı, Smith görünürlüğü, Schlick Fresnel; V kameraya, L ışığa
+vec3 ggx(vec3 n,vec3 V,vec3 L,float a2,vec3 F0){vec3 h=normalize(V+L);float nh=sat(dot(n,h)),nv=abs(dot(n,V))+1e-3,nl=sat(dot(n,L)),lh=sat(dot(L,h)),d=nh*nh*(a2-1.)+1.,f=1.-lh;f*=f*f*f*f;
+ return (F0+(1.-F0)*f)*(a2/(PI*d*d))*(.5/max(nl*sqrt(nv*nv*(1.-a2)+a2)+nv*sqrt(nl*nl*(1.-a2)+a2),1e-4));}
+// ortam yansımasının ön toplanmış BRDF payı (Karis yaklaşımı)
+vec3 envF(vec3 F0,float ro,float nv){vec4 r=ro*vec4(-1.,-.0275,-.572,.022)+vec4(1.,.0425,1.04,-.04);float a=min(r.x*r.x,exp2(-9.28*nv))*r.x+r.y;return F0*(-1.04*a+r.z)+(1.04*a+r.w);}
+// pürüzlülüğe göre bulanıklaşan çevre: parlakta gökyüzü, matta ortam ışığı; hz: ufku kapatan şehir
+vec3 envL(vec3 r,float ro,float hz){vec3 b=amb(r);if(ro>.62)return b;vec3 g=amb(vec3(r.x,-.6,r.z))*.8,s=sky(normalize(vec3(r.x,abs(r.y)+.012,r.z)));s=mix(g,s,smoothstep(-.03,.03+.30*hz,r.y));return mix(s,b,smoothstep(.12,.62,ro));}
+// normaldeki piksel altı kıpırtıyı pürüzlülüğe katar: titreyen parlama olmaz
+float ro2(float ro,vec3 n){float a=max(ro*ro,.0016);return min(1.,a*a+min(.5*DXY(n),.16));}
+float spO(float nv,float ao,float ro){return sat(pow(nv+ao,exp2(-16.*ro-1.))-1.+ao);}
 const vec3 SOD=vec3(1.,.50,.16),LED=vec3(1.,.80,.56);
 // ── bulut
 float cAlt(vec3 p){vec2 d=p.xz-uCam.xz;return p.y+dot(d,d)/12742000.;}

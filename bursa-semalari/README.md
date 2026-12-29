@@ -8,7 +8,7 @@ Tarayıcıda çalışan, tek dosyalık bir Bursa araba oyunu. `bursa-semalari.ht
 - `src/`: kaynak kod. Araba `50-car.js`, trafik ve yol tarifi `55-street.js`, yayalar `56-people.js`, ağaç ve çimen `47-flora.js`, sürüş ve kipler `70-game.js`
 - `data/`: gömülen veri
 - `build.mjs`: `node build.mjs` ile tek dosyayı yeniden üretir
-- `tools/`: ham haritalardan `data/` üreten Python betikleri. Hazırlandıkları klasöre göre yazıldılar, tekrar çalıştırmak için yolları düzenlemek gerekir. Yolları `roads.py`, bina hatlarını, tabelaları ve apartman adlarını `bina1.py`, `bina2.py`, `bina3.py`, park, ağaç ve mahalle katmanlarını `arazi.py`, fotoğraf dokularını `doku.py` hazırlar.
+- `tools/`: ham haritalardan `data/` üreten Python betikleri. Hazırlandıkları klasöre göre yazıldılar, tekrar çalıştırmak için yolları düzenlemek gerekir. Yolları `roads.py`, bina hatlarını, tabelaları ve apartman adlarını `bina1.py`, `bina2.py`, `bina3.py`, park, ağaç ve mahalle katmanlarını `arazi.py`, PBR malzemelerini (renk, yükseklik, normal, pürüzlülük, girinti gölgesi) `doku_indir.py` ve `doku.py` hazırlar.
 
 ## Kontroller
 
