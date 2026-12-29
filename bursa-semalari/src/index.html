@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Bursa Sokakları</title>
-<meta name="claude:search" content="Tarayıcıda çalışan 3B araba sürme oyunu: Bursa’nın gerçek arazisi, sokakları ve binaları üzerinde, gece şehir ışıkları ve hacimsel bulutlar altında klasik bir sedanla gezilir. Üç kip vardır: şehirde serbest gezi, taksi vardiyası ve Uludağ tırmanışı. Sokak adıyla yol tarifi, saat ve hava seçimi. Araba oyunu, driving game.">
+<meta name="claude:search" content="Tarayıcıda çalışan 3B açık dünya oyunu: Bursa’nın gerçek arazisi, sokakları ve binaları üzerinde yürünür, arabaya binilir, gerçek dükkânlardan paket alınıp apartmanlara götürülür, yolcu taşınır, Uludağ’a tırmanılır. Cüzdan, yakıt, hasar ve oyuncunun yeri kaydedilir. Saat ve hava seçilebilir. Araba oyunu, open world, driving game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <style>
 /*FONTS*/
@@ -27,7 +27,7 @@ h1{font-size:clamp(48px,min(8.6vw,15vh),124px);font-weight:820;font-stretch:125%
 #title p{max-width:34ch;margin-top:14px;font-size:clamp(16px,1.5vw,19px);color:rgba(246,243,236,.9)}
 .go{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin:14px 0 12px -14px}
 .go button{padding:6px 14px;min-height:48px;font-size:clamp(20px,2.1vw,27px);font-weight:700;text-align:left;border-radius:6px;transition:background .2s,color .2s}
-.go button span{display:block;font-size:15px;font-weight:450;color:rgba(246,243,236,.78)}
+.go button b{font-weight:700}.go [hidden]{display:none}.go button span{display:block;font-size:15px;font-weight:450;color:rgba(246,243,236,.78)}
 .go button:hover{background:var(--ink);color:var(--deep)}.go button:hover span{color:#39435a}
 .sky .row,.sky input{max-width:520px}.bar{display:flex;flex-wrap:wrap;align-items:center;gap:0 28px}.bar .paint{margin-top:4px}
 .sky .row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px}
@@ -51,6 +51,8 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #gl{outline:0}#coach{position:fixed;z-index:3;left:50%;bottom:max(26px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:6px;width:max-content;max-width:calc(100vw - 340px);background:var(--deep);padding:8px 10px 8px 18px;border-radius:8px;font-size:17px;font-weight:600;opacity:0;visibility:hidden;transition:.3s}#coach.on{opacity:1;visibility:visible}#coach button{min-height:40px;padding:0 12px;color:var(--sea);font-weight:700;white-space:nowrap}.touch #coach button{display:none}.touch #coach{bottom:auto;top:44%;padding:10px 16px;max-width:calc(100vw - 32px);text-align:center}@media(max-width:760px){#coach{max-width:calc(100vw - 32px);bottom:170px}}
 #toast{position:fixed;z-index:4;left:50%;bottom:21%;transform:translate(-50%,10px);opacity:0;transition:.4s;font-size:clamp(17px,2vw,21px);font-weight:600;text-align:center;text-shadow:0 1px 14px #061024,0 0 3px #061024;pointer-events:none;width:min(90vw,640px)}
+#act{position:fixed;z-index:4;left:50%;bottom:max(92px,calc(env(safe-area-inset-bottom) + 92px));transform:translateX(-50%);display:flex;align-items:center;gap:12px;min-height:48px;max-width:min(560px,calc(100vw - 32px));padding:8px 20px 8px 10px;border-radius:10px;background:var(--ink);color:var(--deep);font-size:17px;font-weight:650;line-height:1.2;text-align:left;opacity:0;visibility:hidden;transition:opacity .2s}#act.on{opacity:1;visibility:visible}#act b{min-width:32px;height:32px;display:grid;place-items:center;border-radius:6px;background:var(--deep);color:var(--ink)}.touch #act{bottom:auto;top:50%;padding:12px 20px}.touch #act b,.paused #act,.map #act,.photo #act{display:none}
+.iy{display:none}.foot .iy{display:inline}.foot .ic{display:none}#inbin{position:fixed;z-index:3;right:max(20px,env(safe-area-inset-right));bottom:calc(max(26px,env(safe-area-inset-bottom)) + 186px);width:64px;height:52px;border-radius:16px;background:rgba(246,243,236,.9);color:var(--deep);font-size:15px;font-weight:750;touch-action:none}.foot .thr [data-hold=Space],.foot .thr [data-hold=ArrowDown],.foot .thr .gas{display:none}.foot .thr button:nth-child(3){grid-row:2/4;height:auto}.foot #joy{height:158px;border-radius:79px}@media(max-width:460px){.foot #joy{height:142px}}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 #card{position:fixed;z-index:4;left:max(34px,env(safe-area-inset-left));top:18%;width:min(330px,calc(100vw - 40px));opacity:0;transform:translateX(-24px);transition:.6s;pointer-events:none;background:var(--deep);padding:20px 22px 22px;border-radius:4px 26px 4px 26px}
 #card.on{opacity:1;transform:none}#card h2{font-size:26px;line-height:1.08;font-weight:780;font-stretch:112%;margin-bottom:8px}#card small{display:block;font-size:14px;font-weight:700;color:var(--sea);margin-top:10px}#card small:empty{display:none}#card p{font-size:16px}
@@ -80,17 +82,16 @@ select{min-height:44px;padding:0 10px;font-size:16px;background:var(--deep);bord
 <div id="coach" role="status"><span></span><button type="button">Fareyle sür</button></div>
 <div id="warn" role="alert" hidden><span></span><button type="button">Kapat</button></div>
 <main id="title" class="panel">
-  <div><h1>Bursa<br>Sokakları</h1><p>Gerçek sokaklar, 343 bin gerçek bina, 35 bin gerçek tabela, tepede Uludağ. Saati geceye çek, şehrin ışıkları altında sür.</p></div>
+  <div><h1>Bursa<br>Sokakları</h1><p>Gerçek sokaklar, 343 bin gerçek bina, 35 bin gerçek tabela, tepede Uludağ. Yürü, arabaya bin, iş yap, istediğin yere git.</p></div>
   <div>
     <div class="go">
-      <button type="button" data-go="gez">Şehirde gez<span>Ulu Cami’den başla, 17 yeri bul</span></button>
-      <button type="button" data-go="taksi">Taksi vardiyası<span>Yolcuyu al, vaktinde ve sarsmadan bırak</span></button>
-      <button type="button" data-go="zirve">Uludağ tırmanışı<span>Oteller’e son 9 kilometre, süreye karşı</span></button>
+      <button type="button" data-go="devam"><b>Başla</b><span>Güneştepe’den, arabanın yanından</span></button>
+      <button type="button" id="yeni" hidden><b>Baştan başla</b><span>Cüzdan ve mahalle defteri sıfırlanır</span></button>
     </div>
     <div class="sky"><div class="row"><label for="hour">Saati seç</label><span class="clk">18:24</span></div><input id="hour" type="range" min="0" max="24" step="0.05" value="18.4"><div class="bar"><div class="wx" role="group" aria-label="Hava"></div><div class="paint" role="group" aria-label="Arabanın rengi"></div></div></div>
     <p id="src">Arazi: Copernicus/AWS Terrain. Görüntü: Sentinel-2, ESA WorldCover 2021. Yol, bina ve işletme adları: Overture Maps, © OpenStreetMap katkıcıları. Eksik binalar ve yükseklikler: 3D-GloBFP (CC BY 4.0), GHSL. PBR malzemeler: Poly Haven.</p>
   </div>
-  <div id="keys"><b>W ↑</b><span>gaz</span><b>S ↓</b><span>fren, geri</span><b>A D / ← →</b><span>direksiyon</span><b>Boşluk</b><span>el freni</span><b>Shift</b><span>turbo</span><b>C</b><span>kamera</span><b>M</b><span>harita</span><b>N</b><span>sıradaki yer</span><b>R</b><span>yola dön</span><b>H, L</b><span>korna, farlar</span><b>T, B</b><span>saat, hava</span><b>O</b><span>radyo</span><b>K, P</b><span>sinema, fotoğraf</span></div>
+  <div id="keys"><b>W A S D</b><span>yürü, sür</span><b>F</b><span>arabaya bin, in</span><b>E</b><span>paket, benzin, tamir</span><b>Shift</b><span>koş, turbo</span><b>Boşluk</b><span>zıpla, el freni</span><b>Fare</b><span>etrafa bak</span><b>M</b><span>harita ve işler</span><b>G</b><span>arabanı getir</span><b>X</b><span>işi bırak</span><b>N</b><span>görülecek yer</span><b>C</b><span>kamera</span><b>R</b><span>yola dön</span><b>H, L</b><span>korna, farlar</span><b>T, B</b><span>saat, hava</span><b>O</b><span>radyo</span><b>K, P</b><span>sinema, fotoğraf</span></div>
 </main>
 <div id="tl" class="panel"><span class="clk">18:24</span></div>
 <nav id="top" class="panel" aria-label="Sürüş">
@@ -102,19 +103,20 @@ select{min-height:44px;padding:0 10px;font-size:16px;background:var(--deep);bord
 </nav>
 <div id="hood" role="status"></div>
 <div id="toast" role="status"></div>
+<button type="button" id="act"><b></b><span></span></button>
 <div id="card" role="status"><h2></h2><p></p><small></small></div>
 <div id="pause" class="panel"><section>
   <h2>Mola</h2>
-  <div class="go"><button type="button" id="resume">Yola devam</button><button type="button" id="omap">Haritadan yer seç</button><button type="button" id="quit">Ana ekrana dön</button></div>
+  <div class="go"><button type="button" id="resume">Yola devam</button><button type="button" id="omap">Haritadan yer seç</button><button type="button" id="drop" hidden>İşi bırak</button><button type="button" id="quit">Ana ekrana dön</button></div>
   <div class="tg" role="group" aria-label="Saat"><button type="button" data-hr="6.4">Gün doğumu</button><button type="button" data-hr="13">Öğle</button><button type="button" data-hr="17.75">Altın saat</button><button type="button" data-hr="18.75">Mavi saat</button><button type="button" data-hr="21.5">Gece</button></div>
   <div class="wx" role="group" aria-label="Hava"></div>
-  <dl><dt>Gezi defteri</dt><dd id="found"></dd><dt>Uludağ tırmanışı, en iyi</dt><dd id="best"></dd><dt>En dolu kasa</dt><dd id="land"></dd><dt>Kare hızı</dt><dd id="fps"></dd></dl>
-  <div id="pkeys"><b>W ↑</b><span>gaz</span><b>S ↓</b><span>fren, geri</span><b>A D / ← →</b><span>direksiyon</span><b>Boşluk</b><span>el freni</span><b>Shift</b><span>turbo</span><b>C</b><span>kamera</span><b>M</b><span>harita</span><b>N</b><span>sıradaki yer</span><b>R</b><span>yola dön</span><b>H, L</b><span>korna, farlar</span><b>T, B</b><span>saat, hava</span><b>O</b><span>radyo</span><b>K, P</b><span>sinema, fotoğraf</span></div>
+  <dl><dt>Cüzdan</dt><dd id="cuz"></dd><dt>Yapılan iş</dt><dd id="isler"></dd><dt>Mahalle defteri</dt><dd id="mah"></dd><dt>Görülecek yerler</dt><dd id="found"></dd><dt>Uludağ tırmanışı, en iyi</dt><dd id="best"></dd><dt>En iyi taksi vardiyası</dt><dd id="land"></dd><dt>Kare hızı</dt><dd id="fps"></dd></dl>
+  <div id="pkeys"><b>W A S D</b><span>yürü, sür</span><b>F</b><span>arabaya bin, in</span><b>E</b><span>paket, benzin, tamir</span><b>Shift</b><span>koş, turbo</span><b>Boşluk</b><span>zıpla, el freni</span><b>Fare</b><span>etrafa bak</span><b>M</b><span>harita ve işler</span><b>G</b><span>arabanı getir</span><b>X</b><span>işi bırak</span><b>N</b><span>görülecek yer</span><b>C</b><span>kamera</span><b>R</b><span>yola dön</span><b>H, L</b><span>korna, farlar</span><b>T, B</b><span>saat, hava</span><b>O</b><span>radyo</span><b>K, P</b><span>sinema, fotoğraf</span></div>
   <div class="tg"><button type="button" id="bsnd">Ses</button><button type="button" id="bmus">Radyo</button><button type="button" id="bmf">Fareyle sür</button><button type="button" id="full">Tam ekran</button></div>
   <div class="tg" style="margin:8px 0 0"><label for="quality">Grafik</label><select id="quality"><option value="-1">Otomatik</option><option value="0">Düşük</option><option value="1">Orta</option><option value="2">Yüksek</option><option value="3">Ultra</option></select><div class="paint" role="group" aria-label="Arabanın rengi"></div></div>
 </section></div>
 <div id="map" class="panel"><canvas id="mapc" aria-label="Bursa haritası"></canvas><p id="mhint">Bir yere ya da sokağa dokun</p><div id="mpin" hidden><div><b></b><span></span></div><button type="button" id="mgo">Yol tarifi al</button><button type="button" id="mtp">Oraya ışınlan</button></div><button type="button" id="mapx">Kapat</button></div>
-<div id="touch"><div id="joy"><div id="nub"></div></div><div class="thr"><button type="button" data-key="KeyR">Yola dön</button><button type="button" data-hold="Space">El freni</button><button type="button" data-hold="ShiftLeft">Turbo</button><button type="button" data-hold="ArrowDown">Fren</button><button type="button" data-hold="ArrowUp" class="gas">Gaz</button></div></div>
+<div id="touch"><div id="joy"><div id="nub"></div></div><div class="thr"><button type="button" data-key="KeyR">Yola dön</button><button type="button" data-hold="Space">El freni</button><button type="button" data-hold="ShiftLeft"><span class="ic">Turbo</span><span class="iy">Koş</span></button><button type="button" data-hold="ArrowDown">Fren</button><button type="button" data-hold="ArrowUp" class="gas">Gaz</button></div><button type="button" id="inbin" data-key="KeyF"><span class="ic">İn</span><span class="iy">Bin</span></button></div>
 <!--DATA-->
 <script>/*THREE*/</script>
 <script>
